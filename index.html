@@ -39,9 +39,6 @@ body{
 ::-webkit-scrollbar-thumb{background:var(--ink-muted);border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:var(--ink)}
 
-/* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: НАВИГАЦИЯ
-   ══════════════════════════════════════════════════════════════ */
 nav{
   position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:60;
   display:flex;align-items:center;gap:14px;
@@ -83,10 +80,6 @@ nav a.nl.active{color:var(--bg);background:var(--ink)}
 section{scroll-margin-top:calc(var(--nav-h) + 20px);position:relative}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,60px);min-width:0}
 
-/* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: ГЕРОЙ
-   Картинка проекта месяца загружается из images/{id}.jpg
-   ══════════════════════════════════════════════════════════════ */
 header.hero{padding:calc(var(--nav-h) + 56px) 0 40px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}
 .kicker{
@@ -124,6 +117,7 @@ h1 em{font-style:normal;font-weight:500}
   padding:24px;
   position:relative;
 }
+/* Контейнер для картинки проекта месяца */
 .hero-art .img-wrap{
   width:100%;aspect-ratio:4/3;
   border-radius:2px;overflow:hidden;
@@ -134,13 +128,12 @@ h1 em{font-style:normal;font-weight:500}
   width:100%;height:100%;object-fit:cover;
   display:block;
 }
-/* Фолбэк, если картинки нет */
-.hero-art .fallback{
+.hero-art .img-wrap .fallback{
   position:absolute;inset:0;
   display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,var(--bg-soft),var(--line));
 }
-.hero-art .fallback svg{width:40%;height:40%;opacity:.6}
+.hero-art .img-wrap .fallback svg{width:40%;height:40%;opacity:.6}
 .hero-art .tag{
   position:absolute;top:36px;left:36px;
   display:inline-flex;align-items:center;gap:8px;
@@ -158,9 +151,6 @@ h1 em{font-style:normal;font-weight:500}
 .hero-art .cap b{font-family:var(--disp);font-size:14px;font-weight:500}
 .hero-art .cap small{color:var(--ink-muted);font-size:12px;display:block;margin-top:2px}
 
-/* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: ЗАГОЛОВКИ СЕКЦИЙ
-   ══════════════════════════════════════════════════════════════ */
 .sec-head{
   padding:80px 0 32px;
   display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;
@@ -174,9 +164,6 @@ h1 em{font-style:normal;font-weight:500}
 .sec-head p{color:var(--ink-soft);max-width:520px;font-size:14px;margin-top:8px;line-height:1.6}
 .sec-head .grow{flex:1;min-width:200px}
 
-/* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: ПАНЕЛЬ ФИЛЬТРОВ
-   ══════════════════════════════════════════════════════════════ */
 .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 0 16px}
 .search{position:relative;flex:1;min-width:210px}
 .search input{
@@ -214,10 +201,6 @@ select.sort:focus{outline:none;border-color:var(--ink)}
 .chip-f.fav.on{background:var(--ink)}
 .count-line{font-size:12px;color:var(--ink-muted);padding:4px 0 8px;font-variant-numeric:tabular-nums}
 
-/* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: СЕТКА ПРОЕКТОВ
-   Маленькие карточки с SVG-иконками
-   ══════════════════════════════════════════════════════════════ */
 .pgrid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -236,14 +219,27 @@ select.sort:focus{outline:none;border-color:var(--ink)}
   overflow:hidden;
 }
 .pcard:hover{border-color:var(--ink);transform:translateY(-2px)}
+/* Контейнер для миниатюры проекта в карточке */
 .pcard .icon{
   aspect-ratio:1/1;
-  display:flex;align-items:center;justify-content:center;
   background:var(--bg-soft);
   position:relative;
   border-bottom:1px solid var(--line);
+  overflow:hidden;
 }
-.pcard .icon svg{width:56%;height:56%}
+.pcard .icon img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .3s ease;
+}
+.pcard:hover .icon img{transform:scale(1.05)}
+.pcard .icon .fallback{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--bg-soft),var(--line));
+}
+.pcard .icon .fallback svg{width:56%;height:56%}
 .pcard .status{
   position:absolute;top:10px;left:10px;
   display:inline-flex;align-items:center;gap:5px;
@@ -251,6 +247,7 @@ select.sort:focus{outline:none;border-color:var(--ink)}
   text-transform:uppercase;color:var(--ink-muted);
   padding:3px 8px;border-radius:999px;
   background:var(--bg);border:1px solid var(--line);
+  z-index:2;
 }
 .status .dot{width:5px;height:5px;border-radius:50%;display:inline-block}
 .status.done .dot{background:#2A7A3A}
@@ -297,9 +294,6 @@ select.sort:focus{outline:none;border-color:var(--ink)}
 .empty b{font-family:var(--disp);font-size:16px;color:var(--ink);display:block;margin-bottom:8px;font-weight:500}
 .more-wrap{display:flex;justify-content:center;padding:32px 0 8px}
 
-/* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: ПРОЦЕСС
-   ══════════════════════════════════════════════════════════════ */
 .process{
   background:var(--bg-soft);
   border-top:1px solid var(--line);
@@ -331,9 +325,6 @@ select.sort:focus{outline:none;border-color:var(--ink)}
 }
 .step p{font-size:13px;color:var(--ink-soft);line-height:1.6}
 
-/* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: О БРЕНДЕ + ПАЛИТРА ПРЯЖИ
-   ══════════════════════════════════════════════════════════════ */
 .about{padding:80px 0}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
 .about h2{
@@ -383,9 +374,6 @@ select.sort:focus{outline:none;border-color:var(--ink)}
 .yarnrow small{font-size:11px;color:var(--ink-muted)}
 .yarnrow code{margin-left:auto;font-size:11px;color:var(--ink-muted);font-family:ui-monospace,Consolas,monospace}
 
-/* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: КОНТАКТЫ
-   ══════════════════════════════════════════════════════════════ */
 .contact{padding:80px 0;text-align:center;border-top:1px solid var(--line)}
 .contact h2{
   font-family:var(--disp);font-weight:300;
@@ -412,9 +400,7 @@ footer{
 footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 
 /* ══════════════════════════════════════════════════════════════
-   РАЗДЕЛ: DRAWER (ПАНЕЛЬ ПРОЕКТА)
-   Большое превью — <img> из images/{id}.jpg
-   GPU-ускорение: will-change + translate3d
+   DRAWER: ПАНЕЛЬ ПРОЕКТА
    ══════════════════════════════════════════════════════════════ */
 .scrim{
   position:fixed;inset:0;
@@ -473,10 +459,7 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 .dbody .preview-wrap img{
   width:100%;height:100%;object-fit:cover;
   display:block;
-  opacity:0;
-  transition:opacity .3s ease;
 }
-.dbody .preview-wrap img.loaded{opacity:1}
 .dbody .preview-wrap .fallback{
   position:absolute;inset:0;
   display:flex;align-items:center;justify-content:center;
@@ -533,9 +516,6 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 .reveal{opacity:0;transform:translateY(16px);transition:.5s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
-/* ══════════════════════════════════════════════════════════════
-   АДАПТИВНОСТЬ
-   ══════════════════════════════════════════════════════════════ */
 @media(max-width:1024px){
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
   .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -594,10 +574,6 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   <a class="btn primary" id="navCta" href="#projects">Магазин</a>
 </nav>
 
-<!-- ══════════════════════════════════════════════════════════════
-     РАЗДЕЛ: ГЕРОЙ
-     Картинка проекта месяца — <img src="images/{id}.jpg">
-     ══════════════════════════════════════════════════════════════ -->
 <header class="hero wrap" id="top">
   <div class="hero-grid">
     <div>
@@ -618,9 +594,7 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
     <div class="hero-art">
       <span class="tag"><i></i>Проект месяца</span>
       <a class="artlink" id="heroLink" href="#projects" style="text-decoration:none;display:block">
-        <div class="img-wrap" id="heroImgWrap">
-          <!-- Картинка вставляется через JS: images/{id}.jpg -->
-        </div>
+        <div class="img-wrap" id="heroImgWrap"></div>
       </a>
       <div class="cap">
         <div><b id="heroTitle">—</b><br><small id="heroMeta">—</small></div>
@@ -630,9 +604,6 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   </div>
 </header>
 
-<!-- ══════════════════════════════════════════════════════════════
-     РАЗДЕЛ: ПРОЕКТЫ
-     ══════════════════════════════════════════════════════════════ -->
 <section id="projects" class="wrap">
   <div class="sec-head reveal">
     <div class="grow">
@@ -669,9 +640,6 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   <div class="more-wrap"><button class="btn ghost big" id="moreBtn">Показать ещё</button></div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     РАЗДЕЛ: ПРОЦЕСС
-     ══════════════════════════════════════════════════════════════ -->
 <section id="process" class="process">
   <div class="wrap">
     <div class="sec-head reveal" style="border-top:none;padding-top:0"><div class="grow">
@@ -730,9 +698,6 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     РАЗДЕЛ: О БРЕНДЕ + ПАЛИТРА ПРЯЖИ
-     ══════════════════════════════════════════════════════════════ -->
 <section id="about" class="about">
   <div class="wrap about-grid">
     <div class="reveal">
@@ -761,9 +726,6 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════════
-     РАЗДЕЛ: КОНТАКТЫ
-     ══════════════════════════════════════════════════════════════ -->
 <section id="contact" class="contact wrap">
   <div class="reveal">
     <h2>Хочешь свою вещь?</h2>
@@ -782,10 +744,6 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 
 <footer class="wrap"><b>zhestkaya</b> · вязаные проекты ручной работы · Санкт-Петербург · <span id="year"></span></footer>
 
-<!-- ══════════════════════════════════════════════════════════════
-     РАЗДЕЛ: DRAWER (ПАНЕЛЬ ПРОЕКТА)
-     Большое превью — <img src="images/{id}.jpg">
-     ══════════════════════════════════════════════════════════════ -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Карточка проекта">
   <div class="dhead">
@@ -795,10 +753,7 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
     <button class="icon-btn" id="dClose" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="dbody">
-    <!-- Большое превью проекта -->
-    <div class="preview-wrap" id="dPreviewWrap">
-      <!-- <img> вставляется через JS: images/{id}.jpg -->
-    </div>
+    <div class="preview-wrap" id="dPreviewWrap"></div>
     <div>
       <div class="dcat" id="dCat"></div>
       <div class="dtitle" id="dTitle"></div>
@@ -826,20 +781,12 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
    НАСТРОЙКИ: ВНЕШНИЕ ССЫЛКИ И ПУТЬ К КАРТИНКАМ
    Картинки проектов лежат в папке images/ рядом с index.html.
    Формат имени файла: {id}.jpg (например, images/aran-fisherman.jpg)
-   Поддерживаются также .png, .webp — см. функцию projectImageSrc().
    ══════════════════════════════════════════════════════════════ */
 var SHOP_URL = 'https://zhestkaya.ru/shop';
 var CONTACT_URL = 'https://t.me/zhestkaya';
-var IMAGES_PATH = 'images/';   /* Папка с картинками проектов */
-var IMAGE_EXT = '.jpg';        /* Расширение файлов картинок */
+var IMAGES_PATH = 'images/';
+var IMAGE_EXT = '.jpg';
 
-/* ══════════════════════════════════════════════════════════════
-   СПИСОК ПРОЕКТОВ
-   Чтобы добавить проект:
-   1. Добавь запись в массив PROJECTS
-   2. Положи картинку в images/{id}.jpg
-   3. Создай файл projects/{id}.html (страница проекта)
-   ══════════════════════════════════════════════════════════════ */
 var PROJECTS = [
   {id:'scarf_check',title:'Рыбацкий свитер',category:'Свитеры',type:'sweater',pattern:'cable',palette:['#EDE3CE','#D8CBB4','#C8A96A'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:4,hours:52,grams:820,date:'2026-11-18',status:'done',tags:['араны','косы','унисекс','горло'],featured:true,desc:'Классика Аранских островов: центральная коса, жгуты и соты, двойное высокое горло. Скошенное плечо, прямой корпус.',note:'Блокировка паром обязательна — иначе косы «плывут». Стирка 30°, сушить горизонтально.'},
   {id:'hoodie-graphite',title:'Худи с утяжками',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязаное худи со спущенным плечом, карманом-кенгуру и капюшоном на кулиске. Шнур с металлическими эглетами.',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
@@ -856,9 +803,7 @@ var PROJECTS = [
 ];
 
 /* ══════════════════════════════════════════════════════════════
-   SVG-ИКОНКИ ДЛЯ КАРТОЧЕК ПРОЕКТОВ
-   Используются в маленьких карточках сетки.
-   Цвета берутся из палитры проекта.
+   SVG-ИКОНКИ ДЛЯ ФОЛБЭКА (если картинки нет)
    ══════════════════════════════════════════════════════════════ */
 var ICONS = {
   sweater: function(c1,c2,c3){
@@ -901,41 +846,35 @@ function iconFor(type,p){
    ФУНКЦИИ ДЛЯ РАБОТЫ С КАРТИНКАМИ ИЗ ПАПКИ images/
    ══════════════════════════════════════════════════════════════ */
 
-/* Возвращает путь к картинке проекта: images/{id}.jpg */
+/* Возвращает путь к картинке проекта */
 function projectImageSrc(id){
   return IMAGES_PATH + id + IMAGE_EXT;
 }
 
-/* Создаёт <img> с фолбэком на SVG-иконку, если картинки нет */
+/* Создаёт <img> элемент с фолбэком на SVG-иконку */
 function createProjectImage(proj, big){
-  var wrap = document.createElement('div');
-  wrap.className = big ? 'preview-wrap' : 'img-wrap';
-
   var img = document.createElement('img');
   img.src = projectImageSrc(proj.id);
   img.alt = proj.title;
   img.loading = big ? 'eager' : 'lazy';
   img.decoding = 'async';
 
-  /* Когда картинка загрузилась — плавное появление */
-  img.onload = function(){ img.classList.add('loaded'); };
-
-  /* Фолбэк: если картинки нет — показываем SVG-иконку в цветах палитры */
+  /* Если картинка не загрузилась — показываем SVG-иконку */
   img.onerror = function(){
-    img.style.display = 'none';
-    var fb = document.createElement('div');
-    fb.className = 'fallback';
-    fb.innerHTML = iconFor(proj.type, proj.palette);
-    wrap.appendChild(fb);
+    this.style.display = 'none';
+    /* Находим родительский контейнер и добавляем фолбэк */
+    var parent = this.parentNode;
+    if(parent && !parent.querySelector('.fallback')){
+      var fb = document.createElement('div');
+      fb.className = 'fallback';
+      fb.innerHTML = iconFor(proj.type, proj.palette);
+      parent.appendChild(fb);
+    }
   };
 
-  wrap.appendChild(img);
-  return wrap;
+  return img;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   УТИЛИТЫ
-   ══════════════════════════════════════════════════════════════ */
 var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var STATUS={done:{t:'Готово',c:'done'},wip:{t:'В работе',c:'wip'},plan:{t:'Схема',c:'plan'}};
@@ -949,9 +888,6 @@ var view=[];
 
 function cats(){var m={};PROJECTS.forEach(function(p){m[p.category]=(m[p.category]||0)+1;});return m;}
 
-/* ══════════════════════════════════════════════════════════════
-   ЧИПЫ-ФИЛЬТРЫ ПО КАТЕГОРИЯМ
-   ══════════════════════════════════════════════════════════════ */
 function buildChips(){
   var m=cats(),box=$('#chips');if(!box)return;
   box.innerHTML='';
@@ -976,9 +912,6 @@ function syncChips(){
   });
 }
 
-/* ══════════════════════════════════════════════════════════════
-   ФИЛЬТРАЦИЯ И СОРТИРОВКА
-   ══════════════════════════════════════════════════════════════ */
 function filtered(){
   var q=state.q.trim().toLowerCase();
   var arr=PROJECTS.filter(function(p){
@@ -999,23 +932,83 @@ function filtered(){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   РЕНДЕР СЕТКИ КАРТОЧЕК
+   РЕНДЕР КАРТОЧЕК ПРОЕКТОВ
+   Теперь используется DOM API вместо innerHTML для корректной
+   обработки загрузки изображений.
    ══════════════════════════════════════════════════════════════ */
-function cardHTML(p){
+function createCardElement(p){
   var st=STATUS[p.status]||STATUS.done;
-  return '<div class="icon">'+iconFor(p.type,p.palette)+
-    '<span class="status '+st.c+'"><span class="dot"></span>'+st.t+'</span>'+
-    '<button class="fav-btn'+(favs[p.id]?' on':'')+'" data-fav="'+p.id+'" aria-label="В избранное">'+
-      '<svg viewBox="0 0 24 24" fill="'+(favs[p.id]?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.4C5 7.6 7.2 5.5 9.8 5.5c1.6 0 2.9.8 4.2 2.4 1.3-1.6 2.6-2.4 4.2-2.4C20.8 5.5 23 7.6 23 10.6 23 15.4 12 20 12 20Z"/></svg>'+
-    '</button></div>'+
-    '<div class="body">'+
-      '<div class="cat">'+p.category+'</div>'+
-      '<h3>'+p.title+'</h3>'+
-      '<div class="desc">'+p.desc+'</div>'+
-      '<div class="foot"><div class="swatches">'+p.palette.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</div>'+
-      '<div class="meta-s"><span><b>'+p.hours+'</b>ч</span><span>'+p.size+'</span></div></div>'+
-    '</div>';
+  var el=document.createElement('a');
+  el.className='pcard';
+  el.dataset.id=p.id;
+  el.href='projects/'+p.id+'.html';
+  el.setAttribute('aria-label','Открыть проект: '+p.title);
+
+  /* Контейнер для картинки/иконки */
+  var iconDiv=document.createElement('div');
+  iconDiv.className='icon';
+
+  /* Статус */
+  var statusSpan=document.createElement('span');
+  statusSpan.className='status '+st.c;
+  statusSpan.innerHTML='<span class="dot"></span>'+st.t;
+  iconDiv.appendChild(statusSpan);
+
+  /* Кнопка избранного */
+  var favBtn=document.createElement('button');
+  favBtn.className='fav-btn'+(favs[p.id]?' on':'');
+  favBtn.dataset.fav=p.id;
+  favBtn.setAttribute('aria-label','В избранное');
+  favBtn.innerHTML='<svg viewBox="0 0 24 24" fill="'+(favs[p.id]?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.4C5 7.6 7.2 5.5 9.8 5.5c1.6 0 2.9.8 4.2 2.4 1.3-1.6 2.6-2.4 4.2-2.4C20.8 5.5 23 7.6 23 10.6 23 15.4 12 20 12 20Z"/></svg>';
+  iconDiv.appendChild(favBtn);
+
+  /* Картинка проекта */
+  var img=createProjectImage(p,false);
+  iconDiv.appendChild(img);
+
+  el.appendChild(iconDiv);
+
+  /* Тело карточки */
+  var body=document.createElement('div');
+  body.className='body';
+
+  var cat=document.createElement('div');
+  cat.className='cat';
+  cat.textContent=p.category;
+  body.appendChild(cat);
+
+  var h3=document.createElement('h3');
+  h3.textContent=p.title;
+  body.appendChild(h3);
+
+  var desc=document.createElement('div');
+  desc.className='desc';
+  desc.textContent=p.desc;
+  body.appendChild(desc);
+
+  var foot=document.createElement('div');
+  foot.className='foot';
+
+  var swatches=document.createElement('div');
+  swatches.className='swatches';
+  p.palette.forEach(function(c){
+    var i=document.createElement('i');
+    i.style.background=c;
+    swatches.appendChild(i);
+  });
+  foot.appendChild(swatches);
+
+  var meta=document.createElement('div');
+  meta.className='meta-s';
+  meta.innerHTML='<span><b>'+p.hours+'</b>ч</span><span>'+p.size+'</span>';
+  foot.appendChild(meta);
+
+  body.appendChild(foot);
+  el.appendChild(body);
+
+  return el;
 }
+
 function render(){
   syncChips();
   view=filtered();
@@ -1023,11 +1016,7 @@ function render(){
   var shown=view.slice(0,state.limit);
   grid.innerHTML='';
   shown.forEach(function(p){
-    var el=document.createElement('a');
-    el.className='pcard';el.dataset.id=p.id;
-    el.href='projects/'+p.id+'.html';
-    el.setAttribute('aria-label','Открыть проект: '+p.title);
-    el.innerHTML=cardHTML(p);grid.appendChild(el);
+    grid.appendChild(createCardElement(p));
   });
   var empty=$('#empty');if(empty)empty.classList.toggle('show',view.length===0);
   var mb=$('#moreBtn');if(mb){
@@ -1054,13 +1043,10 @@ function renderHero(){
   var wrap=$('#heroImgWrap');
   if(wrap){
     wrap.innerHTML='';
-    wrap.appendChild(createProjectImage(p, true));
+    wrap.appendChild(createProjectImage(p,true));
   }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   СТАТИСТИКА
-   ══════════════════════════════════════════════════════════════ */
 function stats(){
   var h=0,g=0,c={};PROJECTS.forEach(function(p){h+=p.hours;g+=p.grams;c[p.category]=1;});
   var sp=$('#stProjects');if(sp)sp.textContent=PROJECTS.length;
@@ -1072,14 +1058,12 @@ function stats(){
 /* ══════════════════════════════════════════════════════════════
    DRAWER: ПАНЕЛЬ ПРОЕКТА
    Большое превью — <img src="images/{id}.jpg">
-   Кнопка "Магазин" → SHOP_URL, "Открыть проект" → projects/{id}.html
    ══════════════════════════════════════════════════════════════ */
 var curId=null;
 function openProject(id){
   var p=PROJECTS.filter(function(x){return x.id===id;})[0];if(!p)return;
   curId=id;
 
-  /* Текстовые поля */
   var dc=$('#dCat');if(dc)dc.textContent=p.category+' · '+(PATNAME[p.pattern]||p.pattern);
   var dt=$('#dTitle');if(dt)dt.textContent=p.title;
   var dd=$('#dDesc');if(dd)dd.textContent=p.desc;
@@ -1106,10 +1090,9 @@ function openProject(id){
   var previewWrap=$('#dPreviewWrap');
   if(previewWrap){
     previewWrap.innerHTML='';
-    previewWrap.appendChild(createProjectImage(p, true));
+    previewWrap.appendChild(createProjectImage(p,true));
   }
 
-  /* Открываем drawer */
   var scrim=$('#scrim');if(scrim)scrim.classList.add('open');
   var drawer=$('#drawer');if(drawer)drawer.classList.add('open');
   document.body.style.overflow='hidden';
@@ -1126,9 +1109,6 @@ function step(d){
   openProject(list[(i+d+list.length)%list.length].id);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   ОБРАБОТЧИКИ СОБЫТИЙ
-   ══════════════════════════════════════════════════════════════ */
 $('#pgrid').addEventListener('click',function(e){
   var fb=e.target.closest('[data-fav]');
   if(fb){
@@ -1149,7 +1129,6 @@ var resetBtn=$('#resetFilters');if(resetBtn)resetBtn.addEventListener('click',fu
 
 $$('[data-write]').forEach(function(a){a.href=CONTACT_URL;});
 
-/* Наблюдатели: появление блоков, активная навигация */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
 $$('.reveal').forEach(function(el){io.observe(el);});
 var no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)
@@ -1170,7 +1149,6 @@ document.addEventListener('keydown',function(e){
 var yearEl=$('#year');if(yearEl)yearEl.textContent=new Date().getFullYear();
 buildChips();stats();render();renderHero();
 
-/* Resize — только обновление hero, drawer перерисовывается сам через img */
 var rt=null;
 window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
   renderHero();

@@ -780,15 +780,15 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 /* ══════════════════════════════════════════════════════════════
    НАСТРОЙКИ: ВНЕШНИЕ ССЫЛКИ И ПУТЬ К КАРТИНКАМ
    Картинки проектов лежат в папке images/ рядом с index.html.
-   Формат имени файла: {id}.jpg (например, images/aran-fisherman.jpg)
    ══════════════════════════════════════════════════════════════ */
 var SHOP_URL = 'https://zhestkaya.ru/shop';
 var CONTACT_URL = 'https://t.me/zhestkaya';
 var IMAGES_PATH = 'images/';
-var IMAGE_EXT = '.jpg';
+/* Поддерживаемые расширения — пробуем по очереди */
+var IMAGE_EXTS = ['.jpg', '.jpeg', '.png', '.webp'];
 
 var PROJECTS = [
-  {id:'scarf_check',title:'Рыбацкий свитер',category:'Свитеры',type:'sweater',pattern:'cable',palette:['#EDE3CE','#D8CBB4','#C8A96A'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:4,hours:52,grams:820,date:'2026-11-18',status:'done',tags:['араны','косы','унисекс','горло'],featured:true,desc:'Классика Аранских островов: центральная коса, жгуты и соты, двойное высокое горло. Скошенное плечо, прямой корпус.',note:'Блокировка паром обязательна — иначе косы «плывут». Стирка 30°, сушить горизонтально.'},
+  {id:'aran-fisherman',title:'Рыбацкий свитер',category:'Свитеры',type:'sweater',pattern:'cable',palette:['#EDE3CE','#D8CBB4','#C8A96A'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:4,hours:52,grams:820,date:'2026-11-18',status:'done',tags:['араны','косы','унисекс','горло'],featured:true,desc:'Классика Аранских островов: центральная коса, жгуты и соты, двойное высокое горло. Скошенное плечо, прямой корпус.',note:'Блокировка паром обязательна — иначе косы «плывут». Стирка 30°, сушить горизонтально.'},
   {id:'hoodie-graphite',title:'Худи с утяжками',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязаное худи со спущенным плечом, карманом-кенгуру и капюшоном на кулиске. Шнур с металлическими эглетами.',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
   {id:'burberry-scarf',title:'Шарф в крупную клетку',category:'Шарфы',type:'scarf',pattern:'check',palette:['#4B5320','#C8A96A','#7B2D26'],yarn:'Меринос DK, 250 м / 100 г',gauge:'22 п × 28 р / 10 см',needles:'3,5–4 мм',size:'30 × 180 см',difficulty:2,hours:26,grams:320,date:'2026-10-22',status:'done',tags:['клетка','олива','жаккард','бахрома'],desc:'Тёмная олива, широкая кэмел-линия и тонкий винный оверчек. Бахрома из двух цветов, полая резинка по краям.',note:'Протяжки жаккарда закреплять каждые 3–4 п. Блокировка паром.'},
   {id:'storm-cardigan',title:'Кардиган «Шторм»',category:'Кардиганы',type:'cardigan',pattern:'rib',palette:['#22384A','#16222e','#9CC5C9'],yarn:'Шерсть worsted, 220 м / 100 г',gauge:'20 п × 26 р / 10 см',needles:'4 мм',size:'S–XL',difficulty:3,hours:38,grams:690,date:'2026-09-30',status:'done',tags:['резинка','пуговицы','море'],desc:'Плотная резинка 2×2, планка на деревянных пуговицах, глубокий карман. Держит форму и не растягивается.',note:'Пуговицы пришивать с подкладной — резинка тянет.'},
@@ -843,36 +843,55 @@ function iconFor(type,p){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   ФУНКЦИИ ДЛЯ РАБОТЫ С КАРТИНКАМИ ИЗ ПАПКИ images/
+   ФУНКЦИИ ДЛЯ РАБОТЫ С КАРТИНКАМИ
    ══════════════════════════════════════════════════════════════ */
 
-/* Возвращает путь к картинке проекта */
-function projectImageSrc(id){
-  return IMAGES_PATH + id + IMAGE_EXT;
-}
+/* Возвращает контейнер с <img> и фолбэком на SVG */
+function createProjectImage(proj){
+  var container = document.createElement('div');
+  container.style.cssText = 'position:relative;width:100%;height:100%;';
 
-/* Создаёт <img> элемент с фолбэком на SVG-иконку */
-function createProjectImage(proj, big){
   var img = document.createElement('img');
-  img.src = projectImageSrc(proj.id);
   img.alt = proj.title;
-  img.loading = big ? 'eager' : 'lazy';
+  img.loading = 'lazy';
   img.decoding = 'async';
+  img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
 
-  /* Если картинка не загрузилась — показываем SVG-иконку */
-  img.onerror = function(){
-    this.style.display = 'none';
-    /* Находим родительский контейнер и добавляем фолбэк */
-    var parent = this.parentNode;
-    if(parent && !parent.querySelector('.fallback')){
-      var fb = document.createElement('div');
-      fb.className = 'fallback';
-      fb.innerHTML = iconFor(proj.type, proj.palette);
-      parent.appendChild(fb);
+  /* Фолбэк — SVG-иконка в цветах палитры */
+  var fallback = document.createElement('div');
+  fallback.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F7F7F7,#E8E8E8);';
+  fallback.innerHTML = iconFor(proj.type, proj.palette);
+
+  container.appendChild(img);
+  container.appendChild(fallback);
+
+  /* Пробуем несколько расширений */
+  var tried = 0;
+  function tryNext(){
+    if(tried >= IMAGE_EXTS.length){
+      /* Все расширения не сработали — показываем фолбэк */
+      console.warn('[zhestkaya] Картинка не найдена для проекта:', proj.id);
+      img.style.display = 'none';
+      fallback.style.display = 'flex';
+      return;
     }
+    img.src = IMAGES_PATH + proj.id + IMAGE_EXTS[tried];
+    tried++;
+  }
+
+  img.onload = function(){
+    console.log('[zhestkaya] Загружена картинка:', img.src);
+    fallback.style.display = 'none';
+    img.style.display = 'block';
+  };
+  img.onerror = function(){
+    tryNext();
   };
 
-  return img;
+  /* Запускаем загрузку */
+  tryNext();
+
+  return container;
 }
 
 var $=function(s){return document.querySelector(s)};
@@ -933,8 +952,6 @@ function filtered(){
 
 /* ══════════════════════════════════════════════════════════════
    РЕНДЕР КАРТОЧЕК ПРОЕКТОВ
-   Теперь используется DOM API вместо innerHTML для корректной
-   обработки загрузки изображений.
    ══════════════════════════════════════════════════════════════ */
 function createCardElement(p){
   var st=STATUS[p.status]||STATUS.done;
@@ -962,9 +979,9 @@ function createCardElement(p){
   favBtn.innerHTML='<svg viewBox="0 0 24 24" fill="'+(favs[p.id]?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.4C5 7.6 7.2 5.5 9.8 5.5c1.6 0 2.9.8 4.2 2.4 1.3-1.6 2.6-2.4 4.2-2.4C20.8 5.5 23 7.6 23 10.6 23 15.4 12 20 12 20Z"/></svg>';
   iconDiv.appendChild(favBtn);
 
-  /* Картинка проекта */
-  var img=createProjectImage(p,false);
-  iconDiv.appendChild(img);
+  /* Картинка проекта (или фолбэк) */
+  var imgContainer = createProjectImage(p);
+  iconDiv.appendChild(imgContainer);
 
   el.appendChild(iconDiv);
 
@@ -1029,7 +1046,6 @@ function render(){
 
 /* ══════════════════════════════════════════════════════════════
    HERO: ПРОЕКТ МЕСЯЦА
-   Картинка загружается из images/{id}.jpg
    ══════════════════════════════════════════════════════════════ */
 function featured(){return PROJECTS.filter(function(p){return p.featured;})[0]||PROJECTS[0];}
 function renderHero(){
@@ -1039,11 +1055,10 @@ function renderHero(){
   var hl=$('#heroLink');if(hl)hl.href='projects/'+p.id+'.html';
   var ho=$('#heroOpen');if(ho)ho.href='projects/'+p.id+'.html';
 
-  /* Вставляем картинку из images/ */
   var wrap=$('#heroImgWrap');
   if(wrap){
     wrap.innerHTML='';
-    wrap.appendChild(createProjectImage(p,true));
+    wrap.appendChild(createProjectImage(p));
   }
 }
 
@@ -1057,7 +1072,6 @@ function stats(){
 
 /* ══════════════════════════════════════════════════════════════
    DRAWER: ПАНЕЛЬ ПРОЕКТА
-   Большое превью — <img src="images/{id}.jpg">
    ══════════════════════════════════════════════════════════════ */
 var curId=null;
 function openProject(id){
@@ -1086,11 +1100,11 @@ function openProject(id){
   var dShop=$('#dShop');if(dShop){dShop.href=SHOP_URL;}
   var dOrder=$('#dOrder');if(dOrder){dOrder.href='projects/'+p.id+'.html';}
 
-  /* Большое превью из images/{id}.jpg */
+  /* Большое превью — очищаем и вставляем заново */
   var previewWrap=$('#dPreviewWrap');
   if(previewWrap){
     previewWrap.innerHTML='';
-    previewWrap.appendChild(createProjectImage(p,true));
+    previewWrap.appendChild(createProjectImage(p));
   }
 
   var scrim=$('#scrim');if(scrim)scrim.classList.add('open');
@@ -1109,6 +1123,9 @@ function step(d){
   openProject(list[(i+d+list.length)%list.length].id);
 }
 
+/* ══════════════════════════════════════════════════════════════
+   ОБРАБОТЧИКИ СОБЫТИЙ
+   ══════════════════════════════════════════════════════════════ */
 $('#pgrid').addEventListener('click',function(e){
   var fb=e.target.closest('[data-fav]');
   if(fb){

@@ -93,9 +93,17 @@ h1{
   font-size:clamp(34px,5.5vw,64px);
   line-height:1.05;margin:20px 0 18px;
   letter-spacing:-.02em;
+  word-wrap:break-word;
+  overflow-wrap:break-word;
+  hyphens:auto;
 }
 h1 em{font-style:normal;font-weight:500}
-.lede{max-width:520px;color:var(--ink-soft);font-size:15px;line-height:1.7}
+.lede{
+  max-width:520px;color:var(--ink-soft);
+  font-size:15px;line-height:1.7;
+  word-wrap:break-word;
+  overflow-wrap:break-word;
+}
 .hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
 .hero-stats{
   display:flex;gap:40px;margin-top:48px;flex-wrap:wrap;
@@ -533,11 +541,25 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   .steps-grid{grid-template-columns:minmax(0,1fr)}
   .vals{grid-template-columns:minmax(0,1fr)}
   .hero-stats{gap:24px}
-  h1{font-size:32px}
+  h1{
+    font-size:32px;
+    padding:0 8px;
+    max-width:100%;
+  }
+  .kicker{
+    padding:0 8px;
+    max-width:100%;
+  }
+  .lede{
+    padding:0 8px;
+    max-width:100%;
+  }
+  .hero-cta{
+    padding:0 4px;
+    max-width:100%;
+  }
   .spec{grid-template-columns:minmax(0,1fr)}
   .pcard .desc{display:none}
-  .lede{padding:0 8px;max-width:100%;}
-  .hero-cta{padding:0 4px;}
 }
 @media(max-width:380px){
   .pgrid{grid-template-columns:minmax(0,1fr)}
@@ -777,7 +799,7 @@ var IMAGES_PATH = 'images/';
 var IMAGE_EXT = '.jpg';
 
 var PROJECTS = [
-  {id:'scarf_check',title:'Рыбацкий свитер',category:'Свитеры',type:'sweater',pattern:'cable',palette:['#EDE3CE','#D8CBB4','#C8A96A'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:4,hours:52,grams:820,date:'2026-11-18',status:'done',tags:['араны','косы','унисекс','горло'],featured:true,desc:'Классика Аранских островов: центральная коса, жгуты и соты, двойное высокое горло. Скошенное плечо, прямой корпус.',note:'Блокировка паром обязательна — иначе косы «плывут». Стирка 30°, сушить горизонтально.'},
+  {id:'aran-fisherman',title:'Рыбацкий свитер',category:'Свитеры',type:'sweater',pattern:'cable',palette:['#EDE3CE','#D8CBB4','#C8A96A'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:4,hours:52,grams:820,date:'2026-11-18',status:'done',tags:['араны','косы','унисекс','горло'],featured:true,desc:'Классика Аранских островов: центральная коса, жгуты и соты, двойное высокое горло. Скошенное плечо, прямой корпус.',note:'Блокировка паром обязательна — иначе косы «плывут». Стирка 30°, сушить горизонтально.'},
   {id:'hoodie-graphite',title:'Худи с утяжками',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязаное худи со спущенным плечом, карманом-кенгуру и капюшоном на кулиске. Шнур с металлическими эглетами.',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
   {id:'burberry-scarf',title:'Шарф в крупную клетку',category:'Шарфы',type:'scarf',pattern:'check',palette:['#4B5320','#C8A96A','#7B2D26'],yarn:'Меринос DK, 250 м / 100 г',gauge:'22 п × 28 р / 10 см',needles:'3,5–4 мм',size:'30 × 180 см',difficulty:2,hours:26,grams:320,date:'2026-10-22',status:'done',tags:['клетка','олива','жаккард','бахрома'],desc:'Тёмная олива, широкая кэмел-линия и тонкий винный оверчек. Бахрома из двух цветов, полая резинка по краям.',note:'Протяжки жаккарда закреплять каждые 3–4 п. Блокировка паром.'},
   {id:'storm-cardigan',title:'Кардиган «Шторм»',category:'Кардиганы',type:'cardigan',pattern:'rib',palette:['#22384A','#16222e','#9CC5C9'],yarn:'Шерсть worsted, 220 м / 100 г',gauge:'20 п × 26 р / 10 см',needles:'4 мм',size:'S–XL',difficulty:3,hours:38,grams:690,date:'2026-09-30',status:'done',tags:['резинка','пуговицы','море'],desc:'Плотная резинка 2×2, планка на деревянных пуговицах, глубокий карман. Держит форму и не растягивается.',note:'Пуговицы пришивать с подкладной — резинка тянет.'},
@@ -828,14 +850,12 @@ function iconFor(type,p){
   return (ICONS[type]||ICONS.sweater)(c1,c2,c3);
 }
 
-/* Простая функция для создания картинки с фолбэком */
 function createImageWithFallback(proj){
   var img = document.createElement('img');
   img.src = IMAGES_PATH + proj.id + IMAGE_EXT;
   img.alt = proj.title;
   img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
   
-  /* Если картинка не загрузилась — показываем SVG */
   img.onerror = function(){
     this.style.display = 'none';
     var parent = this.parentNode;
@@ -1042,7 +1062,6 @@ function openProject(id){
   var dShop=$('#dShop');if(dShop){dShop.href=SHOP_URL;}
   var dOrder=$('#dOrder');if(dOrder){dOrder.href='projects/'+p.id+'.html';}
 
-  /* Очищаем и вставляем картинку заново */
   var previewWrap=$('#dPreviewWrap');
   if(previewWrap){
     previewWrap.innerHTML='';

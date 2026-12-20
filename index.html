@@ -39,6 +39,9 @@ body{
 ::-webkit-scrollbar-thumb{background:var(--ink-muted);border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:var(--ink)}
 
+/* ══════════════════════════════════════════════════════════════
+   РАЗДЕЛ: НАВИГАЦИЯ
+   ══════════════════════════════════════════════════════════════ */
 nav{
   position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:60;
   display:flex;align-items:center;gap:14px;
@@ -71,22 +74,19 @@ nav a.nl.active{color:var(--bg);background:var(--ink)}
   touch-action:manipulation;text-decoration:none;font-size:13px;
 }
 .btn:active{transform:scale(.97)}
-.btn.primary{
-  background:var(--ink);color:var(--bg);
-  padding:10px 20px;flex:none;
-}
+.btn.primary{background:var(--ink);color:var(--bg);padding:10px 20px;flex:none}
 .btn.primary:hover{background:var(--ink-soft)}
-.btn.ghost{
-  background:transparent;color:var(--ink);
-  border:1px solid var(--line-strong);
-  padding:10px 20px;
-}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong);padding:10px 20px}
 .btn.ghost:hover{background:var(--bg-soft);border-color:var(--ink)}
 .btn.big{padding:13px 28px;font-size:14px}
 
 section{scroll-margin-top:calc(var(--nav-h) + 20px);position:relative}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,60px);min-width:0}
 
+/* ══════════════════════════════════════════════════════════════
+   РАЗДЕЛ: ГЕРОЙ
+   Картинка проекта месяца загружается из images/{id}.jpg
+   ══════════════════════════════════════════════════════════════ */
 header.hero{padding:calc(var(--nav-h) + 56px) 0 40px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}
 .kicker{
@@ -102,10 +102,7 @@ h1{
   letter-spacing:-.02em;
 }
 h1 em{font-style:normal;font-weight:500}
-.lede{
-  max-width:520px;color:var(--ink-soft);
-  font-size:15px;line-height:1.7;
-}
+.lede{max-width:520px;color:var(--ink-soft);font-size:15px;line-height:1.7}
 .hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
 .hero-stats{
   display:flex;gap:40px;margin-top:48px;flex-wrap:wrap;
@@ -127,11 +124,23 @@ h1 em{font-style:normal;font-weight:500}
   padding:24px;
   position:relative;
 }
-.hero-art canvas{
+.hero-art .img-wrap{
   width:100%;aspect-ratio:4/3;
-  display:block;border-radius:2px;
+  border-radius:2px;overflow:hidden;
   background:linear-gradient(180deg,#F5F5F5,#EEEEEE);
+  position:relative;
 }
+.hero-art .img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+}
+/* Фолбэк, если картинки нет */
+.hero-art .fallback{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--bg-soft),var(--line));
+}
+.hero-art .fallback svg{width:40%;height:40%;opacity:.6}
 .hero-art .tag{
   position:absolute;top:36px;left:36px;
   display:inline-flex;align-items:center;gap:8px;
@@ -149,6 +158,9 @@ h1 em{font-style:normal;font-weight:500}
 .hero-art .cap b{font-family:var(--disp);font-size:14px;font-weight:500}
 .hero-art .cap small{color:var(--ink-muted);font-size:12px;display:block;margin-top:2px}
 
+/* ══════════════════════════════════════════════════════════════
+   РАЗДЕЛ: ЗАГОЛОВКИ СЕКЦИЙ
+   ══════════════════════════════════════════════════════════════ */
 .sec-head{
   padding:80px 0 32px;
   display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;
@@ -162,6 +174,9 @@ h1 em{font-style:normal;font-weight:500}
 .sec-head p{color:var(--ink-soft);max-width:520px;font-size:14px;margin-top:8px;line-height:1.6}
 .sec-head .grow{flex:1;min-width:200px}
 
+/* ══════════════════════════════════════════════════════════════
+   РАЗДЕЛ: ПАНЕЛЬ ФИЛЬТРОВ
+   ══════════════════════════════════════════════════════════════ */
 .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 0 16px}
 .search{position:relative;flex:1;min-width:210px}
 .search input{
@@ -199,6 +214,10 @@ select.sort:focus{outline:none;border-color:var(--ink)}
 .chip-f.fav.on{background:var(--ink)}
 .count-line{font-size:12px;color:var(--ink-muted);padding:4px 0 8px;font-variant-numeric:tabular-nums}
 
+/* ══════════════════════════════════════════════════════════════
+   РАЗДЕЛ: СЕТКА ПРОЕКТОВ
+   Маленькие карточки с SVG-иконками
+   ══════════════════════════════════════════════════════════════ */
 .pgrid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -278,6 +297,9 @@ select.sort:focus{outline:none;border-color:var(--ink)}
 .empty b{font-family:var(--disp);font-size:16px;color:var(--ink);display:block;margin-bottom:8px;font-weight:500}
 .more-wrap{display:flex;justify-content:center;padding:32px 0 8px}
 
+/* ══════════════════════════════════════════════════════════════
+   РАЗДЕЛ: ПРОЦЕСС
+   ══════════════════════════════════════════════════════════════ */
 .process{
   background:var(--bg-soft);
   border-top:1px solid var(--line);
@@ -309,6 +331,9 @@ select.sort:focus{outline:none;border-color:var(--ink)}
 }
 .step p{font-size:13px;color:var(--ink-soft);line-height:1.6}
 
+/* ══════════════════════════════════════════════════════════════
+   РАЗДЕЛ: О БРЕНДЕ + ПАЛИТРА ПРЯЖИ
+   ══════════════════════════════════════════════════════════════ */
 .about{padding:80px 0}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
 .about h2{
@@ -358,6 +383,9 @@ select.sort:focus{outline:none;border-color:var(--ink)}
 .yarnrow small{font-size:11px;color:var(--ink-muted)}
 .yarnrow code{margin-left:auto;font-size:11px;color:var(--ink-muted);font-family:ui-monospace,Consolas,monospace}
 
+/* ══════════════════════════════════════════════════════════════
+   РАЗДЕЛ: КОНТАКТЫ
+   ══════════════════════════════════════════════════════════════ */
 .contact{padding:80px 0;text-align:center;border-top:1px solid var(--line)}
 .contact h2{
   font-family:var(--disp);font-weight:300;
@@ -384,8 +412,9 @@ footer{
 footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 
 /* ══════════════════════════════════════════════════════════════
-   DRAWER: ОПТИМИЗИРОВАННАЯ АНИМАЦИЯ
-   will-change + transform: translateZ(0) для GPU-ускорения
+   РАЗДЕЛ: DRAWER (ПАНЕЛЬ ПРОЕКТА)
+   Большое превью — <img> из images/{id}.jpg
+   GPU-ускорение: will-change + translate3d
    ══════════════════════════════════════════════════════════════ */
 .scrim{
   position:fixed;inset:0;
@@ -433,12 +462,27 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   flex:1;
   -webkit-overflow-scrolling:touch;
 }
-.dbody canvas{
+/* Большое превью проекта в drawer */
+.dbody .preview-wrap{
   width:100%;aspect-ratio:4/3;
-  display:block;border-radius:4px;
+  border-radius:4px;overflow:hidden;
   background:linear-gradient(180deg,#F5F5F5,#EEEEEE);
   border:1px solid var(--line);
+  position:relative;
 }
+.dbody .preview-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.dbody .preview-wrap img.loaded{opacity:1}
+.dbody .preview-wrap .fallback{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--bg-soft),var(--line));
+}
+.dbody .preview-wrap .fallback svg{width:40%;height:40%;opacity:.6}
 .dtitle{font-family:var(--disp);font-size:22px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
 .dcat{
   font-size:10px;font-weight:500;letter-spacing:2px;
@@ -489,6 +533,9 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 .reveal{opacity:0;transform:translateY(16px);transition:.5s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
+/* ══════════════════════════════════════════════════════════════
+   АДАПТИВНОСТЬ
+   ══════════════════════════════════════════════════════════════ */
 @media(max-width:1024px){
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
   .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -547,6 +594,10 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   <a class="btn primary" id="navCta" href="#projects">Магазин</a>
 </nav>
 
+<!-- ══════════════════════════════════════════════════════════════
+     РАЗДЕЛ: ГЕРОЙ
+     Картинка проекта месяца — <img src="images/{id}.jpg">
+     ══════════════════════════════════════════════════════════════ -->
 <header class="hero wrap" id="top">
   <div class="hero-grid">
     <div>
@@ -566,7 +617,11 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
     </div>
     <div class="hero-art">
       <span class="tag"><i></i>Проект месяца</span>
-      <a class="artlink" id="heroLink" href="#projects" style="text-decoration:none;display:block"><canvas id="heroCanvas"></canvas></a>
+      <a class="artlink" id="heroLink" href="#projects" style="text-decoration:none;display:block">
+        <div class="img-wrap" id="heroImgWrap">
+          <!-- Картинка вставляется через JS: images/{id}.jpg -->
+        </div>
+      </a>
       <div class="cap">
         <div><b id="heroTitle">—</b><br><small id="heroMeta">—</small></div>
         <a class="btn ghost" id="heroOpen" href="#projects">Открыть →</a>
@@ -575,6 +630,9 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   </div>
 </header>
 
+<!-- ══════════════════════════════════════════════════════════════
+     РАЗДЕЛ: ПРОЕКТЫ
+     ══════════════════════════════════════════════════════════════ -->
 <section id="projects" class="wrap">
   <div class="sec-head reveal">
     <div class="grow">
@@ -611,6 +669,9 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   <div class="more-wrap"><button class="btn ghost big" id="moreBtn">Показать ещё</button></div>
 </section>
 
+<!-- ══════════════════════════════════════════════════════════════
+     РАЗДЕЛ: ПРОЦЕСС
+     ══════════════════════════════════════════════════════════════ -->
 <section id="process" class="process">
   <div class="wrap">
     <div class="sec-head reveal" style="border-top:none;padding-top:0"><div class="grow">
@@ -669,6 +730,9 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   </div>
 </section>
 
+<!-- ══════════════════════════════════════════════════════════════
+     РАЗДЕЛ: О БРЕНДЕ + ПАЛИТРА ПРЯЖИ
+     ══════════════════════════════════════════════════════════════ -->
 <section id="about" class="about">
   <div class="wrap about-grid">
     <div class="reveal">
@@ -697,6 +761,9 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   </div>
 </section>
 
+<!-- ══════════════════════════════════════════════════════════════
+     РАЗДЕЛ: КОНТАКТЫ
+     ══════════════════════════════════════════════════════════════ -->
 <section id="contact" class="contact wrap">
   <div class="reveal">
     <h2>Хочешь свою вещь?</h2>
@@ -715,6 +782,10 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 
 <footer class="wrap"><b>zhestkaya</b> · вязаные проекты ручной работы · Санкт-Петербург · <span id="year"></span></footer>
 
+<!-- ══════════════════════════════════════════════════════════════
+     РАЗДЕЛ: DRAWER (ПАНЕЛЬ ПРОЕКТА)
+     Большое превью — <img src="images/{id}.jpg">
+     ══════════════════════════════════════════════════════════════ -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Карточка проекта">
   <div class="dhead">
@@ -724,7 +795,10 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
     <button class="icon-btn" id="dClose" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="dbody">
-    <canvas id="dCanvas"></canvas>
+    <!-- Большое превью проекта -->
+    <div class="preview-wrap" id="dPreviewWrap">
+      <!-- <img> вставляется через JS: images/{id}.jpg -->
+    </div>
     <div>
       <div class="dcat" id="dCat"></div>
       <div class="dtitle" id="dTitle"></div>
@@ -748,9 +822,24 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 (function(){
 "use strict";
 
+/* ══════════════════════════════════════════════════════════════
+   НАСТРОЙКИ: ВНЕШНИЕ ССЫЛКИ И ПУТЬ К КАРТИНКАМ
+   Картинки проектов лежат в папке images/ рядом с index.html.
+   Формат имени файла: {id}.jpg (например, images/aran-fisherman.jpg)
+   Поддерживаются также .png, .webp — см. функцию projectImageSrc().
+   ══════════════════════════════════════════════════════════════ */
 var SHOP_URL = 'https://zhestkaya.ru/shop';
 var CONTACT_URL = 'https://t.me/zhestkaya';
+var IMAGES_PATH = 'images/';   /* Папка с картинками проектов */
+var IMAGE_EXT = '.jpg';        /* Расширение файлов картинок */
 
+/* ══════════════════════════════════════════════════════════════
+   СПИСОК ПРОЕКТОВ
+   Чтобы добавить проект:
+   1. Добавь запись в массив PROJECTS
+   2. Положи картинку в images/{id}.jpg
+   3. Создай файл projects/{id}.html (страница проекта)
+   ══════════════════════════════════════════════════════════════ */
 var PROJECTS = [
   {id:'aran-fisherman',title:'Рыбацкий свитер',category:'Свитеры',type:'sweater',pattern:'cable',palette:['#EDE3CE','#D8CBB4','#C8A96A'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:4,hours:52,grams:820,date:'2026-11-18',status:'done',tags:['араны','косы','унисекс','горло'],featured:true,desc:'Классика Аранских островов: центральная коса, жгуты и соты, двойное высокое горло. Скошенное плечо, прямой корпус.',note:'Блокировка паром обязательна — иначе косы «плывут». Стирка 30°, сушить горизонтально.'},
   {id:'hoodie-graphite',title:'Худи с утяжками',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязаное худи со спущенным плечом, карманом-кенгуру и капюшоном на кулиске. Шнур с металлическими эглетами.',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
@@ -767,13 +856,9 @@ var PROJECTS = [
 ];
 
 /* ══════════════════════════════════════════════════════════════
-   КЭШ ПРЕВЬЮ ПРОЕКТОВ
-   Храним отрисованные canvas как data URL, чтобы не перерисовывать
-   ══════════════════════════════════════════════════════════════ */
-var previewCache={};
-
-/* ══════════════════════════════════════════════════════════════
    SVG-ИКОНКИ ДЛЯ КАРТОЧЕК ПРОЕКТОВ
+   Используются в маленьких карточках сетки.
+   Цвета берутся из палитры проекта.
    ══════════════════════════════════════════════════════════════ */
 var ICONS = {
   sweater: function(c1,c2,c3){
@@ -813,293 +898,44 @@ function iconFor(type,p){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   УПРОЩЁННЫЙ РЕНДЕРИНГ ПРЕВЬЮ
-   Меньше операций рисования, кэширование результатов
+   ФУНКЦИИ ДЛЯ РАБОТЫ С КАРТИНКАМИ ИЗ ПАПКИ images/
    ══════════════════════════════════════════════════════════════ */
-function rgb(h){var n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];}
-function cl(v){return v<0?0:v>255?255:v;}
-function shade(hex,d){var c=rgb(hex);return'rgb('+cl(c[0]+d)+','+cl(c[1]+d)+','+cl(c[2]+d)+')';}
-function dpr(){return Math.min(1.5,window.devicePixelRatio||1);}
-function fit(cv,w,h){var d=dpr(),W=Math.max(1,Math.round(w*d)),H=Math.max(1,Math.round(h*d));
-  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-  var c=cv.getContext('2d',{alpha:false});c.setTransform(d,0,0,d,0,0);return c;}
-function rr(c,x,y,w,h,r){if(c.roundRect){c.beginPath();c.roundRect(x,y,w,h,r);return;}
-  r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 
-function drawProject(cv,proj,big){
-  var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
-  var ctx=fit(cv,w,h);
-  var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#F5F5F5');g.addColorStop(1,'#EEEEEE');
-  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  var pal=proj.palette,base=pal[0],acc=pal[2]||pal[1]||pal[0],mid=pal[1]||base;
-  var pad=Math.min(w,h)*.10,aw=w-pad*2,ah=h-pad*2,cx=w/2;
-  var out='rgba(10,10,10,.35)',lw=Math.max(1.2,Math.min(w,h)/300);
-  ctx.lineJoin='round';ctx.lineWidth=lw;
-  function shadow(y,rx){ctx.fillStyle='rgba(10,10,10,.08)';ctx.beginPath();ctx.ellipse(cx,y,rx,Math.max(4,h*.02),0,0,7);ctx.fill();}
-  function fillPath(fn,f){ctx.save();fn();ctx.fillStyle=f||base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();}
-  var t=proj.type;
+/* Возвращает путь к картинке проекта: images/{id}.jpg */
+function projectImageSrc(id){
+  return IMAGES_PATH + id + IMAGE_EXT;
+}
 
-  if(t==='sweater'||t==='hoodie'||t==='cardigan'){
-    var bw=aw*.50,bh=ah*.62,top=pad+ah*(t==='hoodie'?.24:.14),slW=bw*.30,slL=ah*.52,ang=.34;
-    shadow(top+bh+ah*.06,bw*.62);
-    [-1,1].forEach(function(d){ctx.save();ctx.translate(cx+d*bw*.5,top+bh*.05);ctx.rotate(d*ang);
-      rr(ctx,-slW/2,0,slW,slL,slW*.28);ctx.fillStyle=base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();
-      rr(ctx,-slW/2,slL-slW*.42,slW,slW*.42,slW*.16);ctx.fillStyle=mid;ctx.fill();ctx.stroke();ctx.restore();});
-    fillPath(function(){rr(ctx,cx-bw/2,top,bw,bh,bw*.06);});
-    ctx.save();rr(ctx,cx-bw/2,top+bh-bh*.11,bw,bh*.11,bw*.05);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-    if(t==='hoodie'){
-      var hw=bw*.66,hh=ah*.26;
-      fillPath(function(){ctx.beginPath();ctx.moveTo(cx-hw/2,top+bh*.02);
-        ctx.quadraticCurveTo(cx-hw/2,top-hh*.92,cx,top-hh);
-        ctx.quadraticCurveTo(cx+hw/2,top-hh*.92,cx+hw/2,top+bh*.02);ctx.closePath();});
-      ctx.save();ctx.beginPath();ctx.ellipse(cx,top-hh*.40,hw*.28,hh*.36,0,0,7);
-      ctx.fillStyle=shade(mid,-14);ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-      ctx.strokeStyle=acc;ctx.lineWidth=Math.max(1.6,w/220);ctx.lineCap='round';
-      [-1,1].forEach(function(d){var X=cx+d*hw*.16,Y=top-hh*.06,L=ah*.20;
-        ctx.beginPath();ctx.moveTo(X,Y);ctx.bezierCurveTo(X+d*L*.14,Y+L*.4,X-d*L*.1,Y+L*.72,X+d*L*.06,Y+L);ctx.stroke();
-        ctx.fillStyle='#C8A96A';ctx.fillRect(X+d*L*.06-lw,Y+L,lw*2,lw*4);});
-      ctx.lineWidth=lw;
-    }else{
-      ctx.save();rr(ctx,cx-bw*.19,top-bh*.015,bw*.38,bh*.09,bh*.03);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-    }
-    if(t==='cardigan'){
-      ctx.save();rr(ctx,cx-bw*.05,top,bw*.10,bh,bw*.02);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-      ctx.fillStyle=shade(acc,-6);
-      for(var i=0;i<4;i++){ctx.beginPath();ctx.arc(cx,top+bh*(.20+i*.19),Math.max(2.4,w*.012),0,7);ctx.fill();ctx.strokeStyle=out;ctx.stroke();}
-    }
-    if(t==='sweater' && proj.pattern==='cable'){
-      ctx.strokeStyle=shade(mid,20);ctx.lineWidth=lw*1.2;
-      for(var k=0;k<3;k++){
-        var kx=cx-bw*.15+k*bw*.15;
-        ctx.beginPath();
-        for(var ky=0;ky<bh;ky+=8){
-          var ox2=Math.sin(ky*.15+k)*3;
-          if(ky===0)ctx.moveTo(kx+ox2,top+ky);else ctx.lineTo(kx+ox2,top+ky);
-        }
-        ctx.stroke();
-      }
-    }
-  }
-  else if(t==='scarf'){
-    var sw=aw*.34,sh=ah*.90,sx=cx-sw/2,sy=pad;
-    shadow(sy+sh+ah*.03,sw*.8);
-    fillPath(function(){rr(ctx,sx,sy,sw,sh,sw*.06);});
-    if(proj.pattern==='check'){
-      ctx.strokeStyle=mid;ctx.lineWidth=lw*2;
-      for(var i=1;i<6;i++){
-        ctx.beginPath();ctx.moveTo(sx+sw*i/6,sy);ctx.lineTo(sx+sw*i/6,sy+sh);ctx.stroke();
-        ctx.beginPath();ctx.moveTo(sx,sy+sh*i/6);ctx.lineTo(sx+sw,sy+sh*i/6);ctx.stroke();
-      }
-      ctx.strokeStyle=acc;ctx.lineWidth=lw;
-      for(var i=0;i<8;i++){
-        ctx.beginPath();ctx.moveTo(sx+sw*(i+.5)/8,sy);ctx.lineTo(sx+sw*(i+.5)/8,sy+sh);ctx.stroke();
-      }
-    }
-    ctx.strokeStyle=base;ctx.lineWidth=Math.max(1.4,w/260);ctx.lineCap='round';
-    for(var f=0;f<9;f++){var fx=sx+sw*(f+.5)/9;
-      ctx.beginPath();ctx.moveTo(fx,sy+sh);ctx.lineTo(fx+(f%2?3:-3),sy+sh+ah*.055);ctx.stroke();}
-    ctx.lineWidth=lw;
-  }
-  else if(t==='hat'){
-    var hw2=aw*.46,hh2=ah*.52,hy=pad+ah*.20;
-    shadow(hy+hh2+ah*.12,hw2*.6);
-    fillPath(function(){ctx.beginPath();ctx.moveTo(cx-hw2/2,hy+hh2);
-      ctx.quadraticCurveTo(cx-hw2/2,hy,cx,hy);ctx.quadraticCurveTo(cx+hw2/2,hy,cx+hw2/2,hy+hh2);ctx.closePath();});
-    ctx.save();rr(ctx,cx-hw2*.56,hy+hh2-hh2*.20,hw2*1.12,hh2*.28,hh2*.08);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-    ctx.save();ctx.beginPath();ctx.arc(cx,hy-hh2*.10,hw2*.16,0,7);ctx.fillStyle=acc;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-  }
-  else if(t==='socks'){
-    var lw2=aw*.20,lh2=ah*.50;
-    shadow(pad+ah*.86,aw*.4);
-    [-1,1].forEach(function(d){var X=cx+d*aw*.16-lw2/2,Y=pad+ah*.08;
-      fillPath(function(){ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+lw2,Y);ctx.lineTo(X+lw2,Y+lh2);
-        ctx.lineTo(X+lw2+d*lw2*1.15,Y+lh2);ctx.lineTo(X+lw2+d*lw2*1.15,Y+lh2+lw2*.95);
-        ctx.lineTo(X,Y+lh2+lw2*.95);ctx.closePath();});
-      ctx.save();rr(ctx,X,Y,lw2,lw2*.5,3);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();});
-  }
-  else if(t==='blanket'){
-    var bwd=aw*.74,bht=ah*.78,bx=cx-bwd/2,by=pad+ah*.06;
-    shadow(by+bht+ah*.04,bwd*.55);
-    fillPath(function(){rr(ctx,bx,by,bwd,bht,bwd*.04);});
-    ctx.save();ctx.strokeStyle=mid;ctx.lineWidth=Math.max(3,w*.018);
-    rr(ctx,bx+bwd*.06,by+bht*.06,bwd*.88,bht*.88,bwd*.03);ctx.stroke();ctx.restore();
-  }
-  else if(t==='mittens'){
-    var mw=aw*.24,mh=ah*.52;
-    shadow(pad+ah*.82,aw*.4);
-    [-1,1].forEach(function(d){var X=cx+d*aw*.17,Y=pad+ah*.12;
-      fillPath(function(){ctx.beginPath();ctx.moveTo(X-mw/2,Y+mh);ctx.lineTo(X-mw/2,Y+mw*.6);
-        ctx.quadraticCurveTo(X-mw/2,Y,X,Y);ctx.quadraticCurveTo(X+mw/2,Y,X+mw/2,Y+mw*.6);
-        ctx.lineTo(X+mw/2,Y+mh);ctx.closePath();});
-      fillPath(function(){ctx.beginPath();ctx.ellipse(X+d*mw*.62,Y+mh*.48,mw*.24,mh*.20,d*.4,0,7);});
-      ctx.save();rr(ctx,X-mw/2,Y+mh-mw*.42,mw,mw*.42,3);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();});
-  }
-  else if(t==='toy'){
-    var bw3=aw*.46,bh3=ah*.40,by3=pad+ah*.26;
-    shadow(by3+bh3+ah*.12,bw3*.6);
-    ctx.save();ctx.beginPath();
-    for(var a2=0;a2<20;a2++){var an=a2/20*Math.PI*2,rr2=1+(a2%2?.10:0);
-      var px2=cx+Math.cos(an)*bw3*.5*rr2,py2=by3+bh3*.5+Math.sin(an)*bh3*.55*rr2;
-      a2?ctx.lineTo(px2,py2):ctx.moveTo(px2,py2);}
-    ctx.closePath();ctx.fillStyle=base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-    var hx=cx+bw3*.40,hy3=by3+bh3*.22;
-    ctx.save();ctx.beginPath();ctx.ellipse(hx,hy3,bw3*.20,bh3*.24,0,0,7);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();
-    ctx.beginPath();ctx.ellipse(hx-bw3*.16,hy3-bh3*.16,bw3*.09,bh3*.06,-.5,0,7);ctx.fill();ctx.stroke();
-    ctx.fillStyle=acc;
-    ctx.beginPath();ctx.arc(hx+bw3*.05,hy3-bh3*.04,Math.max(1.8,w*.008),0,7);ctx.fill();
-    ctx.beginPath();ctx.arc(hx+bw3*.14,hy3-bh3*.02,Math.max(1.8,w*.008),0,7);ctx.fill();ctx.restore();
-  }
-  else{
-    var gw=aw*.50,gh=ah*.56,gy=pad+ah*.24;
-    shadow(gy+gh+ah*.05,gw*.55);
-    ctx.strokeStyle=acc;ctx.lineWidth=Math.max(3,w*.016);
-    [-1,1].forEach(function(d){ctx.beginPath();ctx.arc(cx+d*gw*.22,gy,gw*.20,Math.PI,0);ctx.stroke();});
-    ctx.lineWidth=lw;
-    fillPath(function(){ctx.beginPath();ctx.moveTo(cx-gw/2,gy);ctx.lineTo(cx+gw/2,gy);
-      ctx.lineTo(cx+gw*.42,gy+gh);ctx.lineTo(cx-gw*.42,gy+gh);ctx.closePath();});
-  }
+/* Создаёт <img> с фолбэком на SVG-иконку, если картинки нет */
+function createProjectImage(proj, big){
+  var wrap = document.createElement('div');
+  wrap.className = big ? 'preview-wrap' : 'img-wrap';
+
+  var img = document.createElement('img');
+  img.src = projectImageSrc(proj.id);
+  img.alt = proj.title;
+  img.loading = big ? 'eager' : 'lazy';
+  img.decoding = 'async';
+
+  /* Когда картинка загрузилась — плавное появление */
+  img.onload = function(){ img.classList.add('loaded'); };
+
+  /* Фолбэк: если картинки нет — показываем SVG-иконку в цветах палитры */
+  img.onerror = function(){
+    img.style.display = 'none';
+    var fb = document.createElement('div');
+    fb.className = 'fallback';
+    fb.innerHTML = iconFor(proj.type, proj.palette);
+    wrap.appendChild(fb);
+  };
+
+  wrap.appendChild(img);
+  return wrap;
 }
 
 /* ══════════════════════════════════════════════════════════════
-   КЭШИРОВАННЫЙ РЕНДЕР: создаём offscreen canvas один раз
+   УТИЛИТЫ
    ══════════════════════════════════════════════════════════════ */
-function drawProjectCached(proj,size){
-  var key=proj.id+'_'+size;
-  if(previewCache[key])return previewCache[key];
-  var cv=document.createElement('canvas');
-  cv.width=size==='big'?600:300;
-  cv.height=size==='big'?450:225;
-  var ctx=cv.getContext('2d',{alpha:false});
-  ctx.setTransform(1,0,0,1,0,0);
-  var g=ctx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,'#F5F5F5');g.addColorStop(1,'#EEEEEE');
-  ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
-  var pal=proj.palette,base=pal[0],acc=pal[2]||pal[1]||pal[0],mid=pal[1]||base;
-  var pad=Math.min(cv.width,cv.height)*.10,aw=cv.width-pad*2,ah=cv.height-pad*2,cx=cv.width/2;
-  var out='rgba(10,10,10,.35)',lw=Math.max(1.2,Math.min(cv.width,cv.height)/300);
-  ctx.lineJoin='round';ctx.lineWidth=lw;
-  function shadow(y,rx){ctx.fillStyle='rgba(10,10,10,.08)';ctx.beginPath();ctx.ellipse(cx,y,rx,Math.max(4,cv.height*.02),0,0,7);ctx.fill();}
-  function fillPath(fn,f){ctx.save();fn();ctx.fillStyle=f||base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();}
-  var t=proj.type;
-
-  if(t==='sweater'||t==='hoodie'||t==='cardigan'){
-    var bw=aw*.50,bh=ah*.62,top=pad+ah*(t==='hoodie'?.24:.14),slW=bw*.30,slL=ah*.52,ang=.34;
-    shadow(top+bh+ah*.06,bw*.62);
-    [-1,1].forEach(function(d){ctx.save();ctx.translate(cx+d*bw*.5,top+bh*.05);ctx.rotate(d*ang);
-      rr(ctx,-slW/2,0,slW,slL,slW*.28);ctx.fillStyle=base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();
-      rr(ctx,-slW/2,slL-slW*.42,slW,slW*.42,slW*.16);ctx.fillStyle=mid;ctx.fill();ctx.stroke();ctx.restore();});
-    fillPath(function(){rr(ctx,cx-bw/2,top,bw,bh,bw*.06);});
-    ctx.save();rr(ctx,cx-bw/2,top+bh-bh*.11,bw,bh*.11,bw*.05);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-    if(t==='hoodie'){
-      var hw=bw*.66,hh=ah*.26;
-      fillPath(function(){ctx.beginPath();ctx.moveTo(cx-hw/2,top+bh*.02);
-        ctx.quadraticCurveTo(cx-hw/2,top-hh*.92,cx,top-hh);
-        ctx.quadraticCurveTo(cx+hw/2,top-hh*.92,cx+hw/2,top+bh*.02);ctx.closePath();});
-      ctx.save();ctx.beginPath();ctx.ellipse(cx,top-hh*.40,hw*.28,hh*.36,0,0,7);
-      ctx.fillStyle=shade(mid,-14);ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-      ctx.strokeStyle=acc;ctx.lineWidth=Math.max(1.6,cv.width/220);ctx.lineCap='round';
-      [-1,1].forEach(function(d){var X=cx+d*hw*.16,Y=top-hh*.06,L=ah*.20;
-        ctx.beginPath();ctx.moveTo(X,Y);ctx.bezierCurveTo(X+d*L*.14,Y+L*.4,X-d*L*.1,Y+L*.72,X+d*L*.06,Y+L);ctx.stroke();
-        ctx.fillStyle='#C8A96A';ctx.fillRect(X+d*L*.06-lw,Y+L,lw*2,lw*4);});
-      ctx.lineWidth=lw;
-    }else{
-      ctx.save();rr(ctx,cx-bw*.19,top-bh*.015,bw*.38,bh*.09,bh*.03);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-    }
-    if(t==='cardigan'){
-      ctx.save();rr(ctx,cx-bw*.05,top,bw*.10,bh,bw*.02);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-      ctx.fillStyle=shade(acc,-6);
-      for(var i=0;i<4;i++){ctx.beginPath();ctx.arc(cx,top+bh*(.20+i*.19),Math.max(2.4,cv.width*.012),0,7);ctx.fill();ctx.strokeStyle=out;ctx.stroke();}
-    }
-  }
-  else if(t==='scarf'){
-    var sw=aw*.34,sh=ah*.90,sx=cx-sw/2,sy=pad;
-    shadow(sy+sh+ah*.03,sw*.8);
-    fillPath(function(){rr(ctx,sx,sy,sw,sh,sw*.06);});
-    if(proj.pattern==='check'){
-      ctx.strokeStyle=mid;ctx.lineWidth=lw*2;
-      for(var i=1;i<6;i++){
-        ctx.beginPath();ctx.moveTo(sx+sw*i/6,sy);ctx.lineTo(sx+sw*i/6,sy+sh);ctx.stroke();
-        ctx.beginPath();ctx.moveTo(sx,sy+sh*i/6);ctx.lineTo(sx+sw,sy+sh*i/6);ctx.stroke();
-      }
-      ctx.strokeStyle=acc;ctx.lineWidth=lw;
-      for(var i=0;i<8;i++){
-        ctx.beginPath();ctx.moveTo(sx+sw*(i+.5)/8,sy);ctx.lineTo(sx+sw*(i+.5)/8,sy+sh);ctx.stroke();
-      }
-    }
-    ctx.strokeStyle=base;ctx.lineWidth=Math.max(1.4,cv.width/260);ctx.lineCap='round';
-    for(var f=0;f<9;f++){var fx=sx+sw*(f+.5)/9;
-      ctx.beginPath();ctx.moveTo(fx,sy+sh);ctx.lineTo(fx+(f%2?3:-3),sy+sh+ah*.055);ctx.stroke();}
-    ctx.lineWidth=lw;
-  }
-  else if(t==='hat'){
-    var hw2=aw*.46,hh2=ah*.52,hy=pad+ah*.20;
-    shadow(hy+hh2+ah*.12,hw2*.6);
-    fillPath(function(){ctx.beginPath();ctx.moveTo(cx-hw2/2,hy+hh2);
-      ctx.quadraticCurveTo(cx-hw2/2,hy,cx,hy);ctx.quadraticCurveTo(cx+hw2/2,hy,cx+hw2/2,hy+hh2);ctx.closePath();});
-    ctx.save();rr(ctx,cx-hw2*.56,hy+hh2-hh2*.20,hw2*1.12,hh2*.28,hh2*.08);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-    ctx.save();ctx.beginPath();ctx.arc(cx,hy-hh2*.10,hw2*.16,0,7);ctx.fillStyle=acc;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-  }
-  else if(t==='socks'){
-    var lw2=aw*.20,lh2=ah*.50;
-    shadow(pad+ah*.86,aw*.4);
-    [-1,1].forEach(function(d){var X=cx+d*aw*.16-lw2/2,Y=pad+ah*.08;
-      fillPath(function(){ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+lw2,Y);ctx.lineTo(X+lw2,Y+lh2);
-        ctx.lineTo(X+lw2+d*lw2*1.15,Y+lh2);ctx.lineTo(X+lw2+d*lw2*1.15,Y+lh2+lw2*.95);
-        ctx.lineTo(X,Y+lh2+lw2*.95);ctx.closePath();});
-      ctx.save();rr(ctx,X,Y,lw2,lw2*.5,3);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();});
-  }
-  else if(t==='blanket'){
-    var bwd=aw*.74,bht=ah*.78,bx=cx-bwd/2,by=pad+ah*.06;
-    shadow(by+bht+ah*.04,bwd*.55);
-    fillPath(function(){rr(ctx,bx,by,bwd,bht,bwd*.04);});
-    ctx.save();ctx.strokeStyle=mid;ctx.lineWidth=Math.max(3,cv.width*.018);
-    rr(ctx,bx+bwd*.06,by+bht*.06,bwd*.88,bht*.88,bwd*.03);ctx.stroke();ctx.restore();
-  }
-  else if(t==='mittens'){
-    var mw=aw*.24,mh=ah*.52;
-    shadow(pad+ah*.82,aw*.4);
-    [-1,1].forEach(function(d){var X=cx+d*aw*.17,Y=pad+ah*.12;
-      fillPath(function(){ctx.beginPath();ctx.moveTo(X-mw/2,Y+mh);ctx.lineTo(X-mw/2,Y+mw*.6);
-        ctx.quadraticCurveTo(X-mw/2,Y,X,Y);ctx.quadraticCurveTo(X+mw/2,Y,X+mw/2,Y+mw*.6);
-        ctx.lineTo(X+mw/2,Y+mh);ctx.closePath();});
-      fillPath(function(){ctx.beginPath();ctx.ellipse(X+d*mw*.62,Y+mh*.48,mw*.24,mh*.20,d*.4,0,7);});
-      ctx.save();rr(ctx,X-mw/2,Y+mh-mw*.42,mw,mw*.42,3);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();});
-  }
-  else if(t==='toy'){
-    var bw3=aw*.46,bh3=ah*.40,by3=pad+ah*.26;
-    shadow(by3+bh3+ah*.12,bw3*.6);
-    ctx.save();ctx.beginPath();
-    for(var a2=0;a2<20;a2++){var an=a2/20*Math.PI*2,rr2=1+(a2%2?.10:0);
-      var px2=cx+Math.cos(an)*bw3*.5*rr2,py2=by3+bh3*.5+Math.sin(an)*bh3*.55*rr2;
-      a2?ctx.lineTo(px2,py2):ctx.moveTo(px2,py2);}
-    ctx.closePath();ctx.fillStyle=base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
-    var hx=cx+bw3*.40,hy3=by3+bh3*.22;
-    ctx.save();ctx.beginPath();ctx.ellipse(hx,hy3,bw3*.20,bh3*.24,0,0,7);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();
-    ctx.beginPath();ctx.ellipse(hx-bw3*.16,hy3-bh3*.16,bw3*.09,bh3*.06,-.5,0,7);ctx.fill();ctx.stroke();
-    ctx.fillStyle=acc;
-    ctx.beginPath();ctx.arc(hx+bw3*.05,hy3-bh3*.04,Math.max(1.8,cv.width*.008),0,7);ctx.fill();
-    ctx.beginPath();ctx.arc(hx+bw3*.14,hy3-bh3*.02,Math.max(1.8,cv.width*.008),0,7);ctx.fill();ctx.restore();
-  }
-  else{
-    var gw=aw*.50,gh=ah*.56,gy=pad+ah*.24;
-    shadow(gy+gh+ah*.05,gw*.55);
-    ctx.strokeStyle=acc;ctx.lineWidth=Math.max(3,cv.width*.016);
-    [-1,1].forEach(function(d){ctx.beginPath();ctx.arc(cx+d*gw*.22,gy,gw*.20,Math.PI,0);ctx.stroke();});
-    ctx.lineWidth=lw;
-    fillPath(function(){ctx.beginPath();ctx.moveTo(cx-gw/2,gy);ctx.lineTo(cx+gw/2,gy);
-      ctx.lineTo(cx+gw*.42,gy+gh);ctx.lineTo(cx-gw*.42,gy+gh);ctx.closePath();});
-  }
-  previewCache[key]=cv;
-  return cv;
-}
-
-function drawProjectToCanvas(cv,proj,big){
-  var cached=drawProjectCached(proj,big?'big':'small');
-  var ctx=cv.getContext('2d',{alpha:false});
-  var w=cv.clientWidth,h=cv.clientHeight;
-  ctx.clearRect(0,0,w,h);
-  ctx.drawImage(cached,0,0,w,h);
-}
-
 var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var STATUS={done:{t:'Готово',c:'done'},wip:{t:'В работе',c:'wip'},plan:{t:'Схема',c:'plan'}};
@@ -1113,6 +949,9 @@ var view=[];
 
 function cats(){var m={};PROJECTS.forEach(function(p){m[p.category]=(m[p.category]||0)+1;});return m;}
 
+/* ══════════════════════════════════════════════════════════════
+   ЧИПЫ-ФИЛЬТРЫ ПО КАТЕГОРИЯМ
+   ══════════════════════════════════════════════════════════════ */
 function buildChips(){
   var m=cats(),box=$('#chips');if(!box)return;
   box.innerHTML='';
@@ -1137,6 +976,9 @@ function syncChips(){
   });
 }
 
+/* ══════════════════════════════════════════════════════════════
+   ФИЛЬТРАЦИЯ И СОРТИРОВКА
+   ══════════════════════════════════════════════════════════════ */
 function filtered(){
   var q=state.q.trim().toLowerCase();
   var arr=PROJECTS.filter(function(p){
@@ -1156,6 +998,9 @@ function filtered(){
   return arr;
 }
 
+/* ══════════════════════════════════════════════════════════════
+   РЕНДЕР СЕТКИ КАРТОЧЕК
+   ══════════════════════════════════════════════════════════════ */
 function cardHTML(p){
   var st=STATUS[p.status]||STATUS.done;
   return '<div class="icon">'+iconFor(p.type,p.palette)+
@@ -1193,6 +1038,10 @@ function render(){
   var cl=$('#countLine');if(cl)cl.textContent='Показано '+shown.length+' из '+view.length+' · всего '+PROJECTS.length;
 }
 
+/* ══════════════════════════════════════════════════════════════
+   HERO: ПРОЕКТ МЕСЯЦА
+   Картинка загружается из images/{id}.jpg
+   ══════════════════════════════════════════════════════════════ */
 function featured(){return PROJECTS.filter(function(p){return p.featured;})[0]||PROJECTS[0];}
 function renderHero(){
   var p=featured();
@@ -1200,8 +1049,18 @@ function renderHero(){
   var hm=$('#heroMeta');if(hm)hm.textContent=p.yarn+' · '+p.hours+' ч · '+p.size;
   var hl=$('#heroLink');if(hl)hl.href='projects/'+p.id+'.html';
   var ho=$('#heroOpen');if(ho)ho.href='projects/'+p.id+'.html';
-  drawProjectToCanvas($('#heroCanvas'),p,true);
+
+  /* Вставляем картинку из images/ */
+  var wrap=$('#heroImgWrap');
+  if(wrap){
+    wrap.innerHTML='';
+    wrap.appendChild(createProjectImage(p, true));
+  }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   СТАТИСТИКА
+   ══════════════════════════════════════════════════════════════ */
 function stats(){
   var h=0,g=0,c={};PROJECTS.forEach(function(p){h+=p.hours;g+=p.grams;c[p.category]=1;});
   var sp=$('#stProjects');if(sp)sp.textContent=PROJECTS.length;
@@ -1210,10 +1069,17 @@ function stats(){
   var sc=$('#stCats');if(sc)sc.textContent=Object.keys(c).length;
 }
 
+/* ══════════════════════════════════════════════════════════════
+   DRAWER: ПАНЕЛЬ ПРОЕКТА
+   Большое превью — <img src="images/{id}.jpg">
+   Кнопка "Магазин" → SHOP_URL, "Открыть проект" → projects/{id}.html
+   ══════════════════════════════════════════════════════════════ */
 var curId=null;
 function openProject(id){
   var p=PROJECTS.filter(function(x){return x.id===id;})[0];if(!p)return;
   curId=id;
+
+  /* Текстовые поля */
   var dc=$('#dCat');if(dc)dc.textContent=p.category+' · '+(PATNAME[p.pattern]||p.pattern);
   var dt=$('#dTitle');if(dt)dt.textContent=p.title;
   var dd=$('#dDesc');if(dd)dd.textContent=p.desc;
@@ -1235,11 +1101,18 @@ function openProject(id){
   }
   var dShop=$('#dShop');if(dShop){dShop.href=SHOP_URL;}
   var dOrder=$('#dOrder');if(dOrder){dOrder.href='projects/'+p.id+'.html';}
+
+  /* Большое превью из images/{id}.jpg */
+  var previewWrap=$('#dPreviewWrap');
+  if(previewWrap){
+    previewWrap.innerHTML='';
+    previewWrap.appendChild(createProjectImage(p, true));
+  }
+
+  /* Открываем drawer */
   var scrim=$('#scrim');if(scrim)scrim.classList.add('open');
   var drawer=$('#drawer');if(drawer)drawer.classList.add('open');
   document.body.style.overflow='hidden';
-  /* Отложенная отрисовка canvas после открытия drawer */
-  setTimeout(function(){drawProjectToCanvas($('#dCanvas'),p,true);},50);
 }
 function closeDrawer(){
   var scrim=$('#scrim');if(scrim)scrim.classList.remove('open');
@@ -1253,6 +1126,9 @@ function step(d){
   openProject(list[(i+d+list.length)%list.length].id);
 }
 
+/* ══════════════════════════════════════════════════════════════
+   ОБРАБОТЧИКИ СОБЫТИЙ
+   ══════════════════════════════════════════════════════════════ */
 $('#pgrid').addEventListener('click',function(e){
   var fb=e.target.closest('[data-fav]');
   if(fb){
@@ -1273,6 +1149,7 @@ var resetBtn=$('#resetFilters');if(resetBtn)resetBtn.addEventListener('click',fu
 
 $$('[data-write]').forEach(function(a){a.href=CONTACT_URL;});
 
+/* Наблюдатели: появление блоков, активная навигация */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
 $$('.reveal').forEach(function(el){io.observe(el);});
 var no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)
@@ -1293,10 +1170,10 @@ document.addEventListener('keydown',function(e){
 var yearEl=$('#year');if(yearEl)yearEl.textContent=new Date().getFullYear();
 buildChips();stats();render();renderHero();
 
+/* Resize — только обновление hero, drawer перерисовывается сам через img */
 var rt=null;
 window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
   renderHero();
-  if(curId){var cp=PROJECTS.filter(function(x){return x.id===curId;})[0];if(cp)drawProjectToCanvas($('#dCanvas'),cp,true);}
 },160);},{passive:true});
 })();
 </script>

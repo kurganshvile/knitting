@@ -505,6 +505,9 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   h1{font-size:32px}
   .spec{grid-template-columns:minmax(0,1fr)}
   .pcard .desc{display:none}
+  /* Отступы для слогана на мобильных */
+  .lede{padding:0 8px;max-width:100%;}
+  .hero-cta{padding:0 4px;}
 }
 @media(max-width:380px){
   .pgrid{grid-template-columns:minmax(0,1fr)}
@@ -727,8 +730,8 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
     <div class="dnote" id="dNote"></div>
   </div>
   <div class="dfoot">
-    <button class="btn ghost" id="dFav">♡ В избранное</button>
-    <button class="btn primary" id="dOrder">Хочу такой</button>
+    <a class="btn ghost" id="dShop" href="#" target="_blank" rel="noopener">Магазин</a>
+    <a class="btn primary" id="dOrder" href="#">Открыть проект</a>
   </div>
 </aside>
 
@@ -736,6 +739,10 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 (function(){
 "use strict";
 
+/* ══════════════════════════════════════════════════════════════
+   ВНЕШНИЕ ССЫЛКИ: МАГАЗИН И КОНТАКТ
+   ══════════════════════════════════════════════════════════════ */
+var SHOP_URL = 'https://zhestkaya.ru/shop';
 var CONTACT_URL = 'https://t.me/zhestkaya';
 
 var PROJECTS = [
@@ -795,7 +802,6 @@ function iconFor(type,p){
 
 /* ══════════════════════════════════════════════════════════════
    РЕНДЕРИНГ БОЛЬШОГО ЦВЕТНОГО ПРЕВЬЮ (hero + drawer)
-   Рисует силуэт вещи в цветах палитры проекта.
    ══════════════════════════════════════════════════════════════ */
 function rgb(h){var n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];}
 function cl(v){return v<0?0:v>255?255:v;}
@@ -848,7 +854,6 @@ function drawProject(cv,proj,big){
       ctx.fillStyle=shade(acc,-6);
       for(var i=0;i<4;i++){ctx.beginPath();ctx.arc(cx,top+bh*(.20+i*.19),Math.max(2.4,w*.012),0,7);ctx.fill();ctx.strokeStyle=out;ctx.stroke();}
     }
-    /* узор кос для свитера */
     if(t==='sweater' && proj.pattern==='cable'){
       ctx.strokeStyle=shade(mid,20);ctx.lineWidth=lw*1.2;
       for(var k=0;k<3;k++){
@@ -866,7 +871,6 @@ function drawProject(cv,proj,big){
     var sw=aw*.34,sh=ah*.90,sx=cx-sw/2,sy=pad;
     shadow(sy+sh+ah*.03,sw*.8);
     fillPath(function(){rr(ctx,sx,sy,sw,sh,sw*.06);});
-    /* клетка */
     if(proj.pattern==='check'){
       ctx.strokeStyle=mid;ctx.lineWidth=lw*2;
       for(var i=1;i<6;i++){
@@ -1054,6 +1058,10 @@ function stats(){
   var sc=$('#stCats');if(sc)sc.textContent=Object.keys(c).length;
 }
 
+/* ══════════════════════════════════════════════════════════════
+   DRAWER: ПАНЕЛЬ ПРОЕКТА
+   Кнопки "Магазин" и "Открыть проект" — ссылки, не кнопки.
+   ══════════════════════════════════════════════════════════════ */
 var curId=null;
 function openProject(id){
   var p=PROJECTS.filter(function(x){return x.id===id;})[0];if(!p)return;
@@ -1077,9 +1085,11 @@ function openProject(id){
   var dn=$('#dNote');if(dn){
     dn.innerHTML='<b>Уход и заметки.</b> '+(p.note||'Стирка 30°, сушить горизонтально.');
   }
-  var df=$('#dFav');if(df){
-    df.textContent=favs[p.id]?'♥ В избранном':'♡ В избранное';
-  }
+  /* Кнопка "Магазин" — ссылка на магазин */
+  var dShop=$('#dShop');if(dShop){dShop.href=SHOP_URL;}
+  /* Кнопка "Открыть проект" — ссылка на страницу проекта */
+  var dOrder=$('#dOrder');if(dOrder){dOrder.href='projects/'+p.id+'.html';}
+
   var scrim=$('#scrim');if(scrim)scrim.classList.add('open');
   var drawer=$('#drawer');if(drawer)drawer.classList.add('open');
   document.body.style.overflow='hidden';
@@ -1097,6 +1107,9 @@ function step(d){
   openProject(list[(i+d+list.length)%list.length].id);
 }
 
+/* ══════════════════════════════════════════════════════════════
+   ОБРАБОТЧИКИ СОБЫТИЙ
+   ══════════════════════════════════════════════════════════════ */
 $('#pgrid').addEventListener('click',function(e){
   var fb=e.target.closest('[data-fav]');
   if(fb){
@@ -1127,14 +1140,7 @@ var dClose=$('#dClose');if(dClose)dClose.addEventListener('click',closeDrawer);
 var scrim=$('#scrim');if(scrim)scrim.addEventListener('click',closeDrawer);
 var dPrev=$('#dPrev');if(dPrev)dPrev.addEventListener('click',function(){step(-1);});
 var dNext=$('#dNext');if(dNext)dNext.addEventListener('click',function(){step(1);});
-var dFav=$('#dFav');if(dFav)dFav.addEventListener('click',function(){
-  if(!curId)return;if(favs[curId])delete favs[curId];else favs[curId]=1;saveFavs();
-  this.textContent=favs[curId]?'♥ В избранном':'♡ В избранное';render();
-});
-var dOrder=$('#dOrder');if(dOrder)dOrder.addEventListener('click',function(){
-  var p=PROJECTS.filter(function(x){return x.id===curId;})[0];
-  window.location.href='mailto:hello@zhestkaya.ru?subject='+encodeURIComponent('Хочу: '+(p?p.title:'проект'));
-});
+/* Кнопка "Магазин" — обычная ссылка, обработчик не нужен */
 document.addEventListener('keydown',function(e){
   var drawer=$('#drawer');if(!drawer||!drawer.classList.contains('open'))return;
   if(e.key==='Escape')closeDrawer();

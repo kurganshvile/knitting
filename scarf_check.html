@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шарф Check — схема вязания</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#141414;color:#e9e6df;display:flex;flex-direction:column;height:100dvh;font-size:15px;line-height:1.5}
+header{padding:10px 16px;border-bottom:1px solid #333;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(16px,2.4vw,22px);font-weight:600;letter-spacing:.3px}
+h1 small{display:block;font-size:12px;color:#9a968c;font-weight:400}
+.pal{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pal button{width:30px;height:30px;border-radius:50%;border:2px solid #444;cursor:pointer;padding:0;background:var(--c)}
+.pal button.on{border-color:#fff;transform:scale(1.12)}
+nav{display:flex;gap:4px;padding:6px 10px;overflow-x:auto;border-bottom:1px solid #333;scrollbar-width:none;flex-shrink:0}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:#1f1f1f;color:#bbb;border:1px solid #333;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+nav button.on{background:#e9e6df;color:#111;font-weight:600}
+main{flex:1;min-height:0;overflow:hidden;position:relative}
+section{display:none;height:100%;overflow-y:auto;padding:14px 16px 28px;-webkit-overflow-scrolling:touch}
+section.on{display:block}
+.wrap{max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}body{font-size:14px}}
+.card{background:#1d1d1d;border:1px solid #2f2f2f;border-radius:12px;padding:14px;min-width:0}
+h2{font-size:17px;margin-bottom:8px}
+h3{font-size:15px;margin:10px 0 4px;color:#d8c9a3}
+ul{padding-left:18px}li{margin:3px 0}
+canvas,svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #333;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#262626;color:#d8c9a3}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #666;vertical-align:-2px;margin-right:6px}
+.note{font-size:12.5px;color:#a8a399;margin-top:8px}
+.tag{display:inline-block;background:#2b2b2b;border-radius:6px;padding:1px 7px;font-size:12px;margin:2px 3px 2px 0}
+.big{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.big>div{flex:1 1 260px;min-width:0}
+.scarfbox{max-height:calc(100dvh - 230px);display:flex;justify-content:center}
+.scarfbox canvas{max-height:100%;width:auto}
+@media(max-width:760px){.scarfbox{max-height:62dvh}}
+.tabs2{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs2 button{background:#262626;color:#ccc;border:1px solid #3a3a3a;border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}
+.tabs2 button.on{background:#d8c9a3;color:#111}
+.sub{display:none}.sub.on{display:block}
+</style></head><body>
+<header>
+<h1>Шарф Check · 168 × 30 см<small>Серо-чёрная клетка, бахрома · схема, раскладка, вязание</small></h1>
+<div class="pal" id="pal"></div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s0"><div class="wrap">
+<div class="grid">
+<div class="card"><h2>Размеры и конструкция</h2>
+<svg viewBox="0 0 400 250" id="dim" role="img" aria-label="схема размеров"></svg>
+<p class="note">Оригинал-ориентир: Burberry Check Cashmere Scarf, 168 × 30 см, 100% кашемир, ткань, бахрома по коротким краям.</p></div>
+<div class="card"><h2>Схема клетки (1 раппорт 28 × 30 см)</h2>
+<canvas id="chart" width="360" height="336"></canvas>
+<p class="note">Каждая клетка схемы = 1 петля × 1 ряд (для расчёта 30 п. и 40 р. на 10 см). Фон — основной цвет, полосы — серый и светлый.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Условные обозначения</h2><div id="legend"></div></div>
+</div></section>
+
+<section id="s1"><div class="wrap"><div class="grid">
+<div class="card"><h2>Описание изделия</h2>
+<p>Длинный прямоугольный шарф с крупной клеткой: широкое тёмное поле, пересечённое тонкими светлыми линиями и парными серыми полосами. Рисунок идёт и вдоль, и поперёк, поэтому раппорт квадратный (≈ 28 см). На коротких краях — бахрома 10–12 см.</p>
+<h3>Параметры</h3>
+<ul><li>Полотно: 168 × 30 см (без бахромы)</li><li>Бахрома: 10–12 см, по 2–3 нити в пучке</li><li>Раппортов по длине: 6</li><li>Основа: чёрный; полосы: серый + светлый ивори</li></ul></div>
+<div class="card"><h2>Как повторить клетку в вязании</h2>
+<ul><li>Горизонтальные полосы вывязываются сменой цвета по рядам.</li>
+<li>Вертикальные линии: жаккард / интарсия или вышивка «ложным вязанием» (swiss darning) по готовому полотну.</li>
+<li>Лицевая гладь заворачивается, поэтому нужен край платочной вязкой или двойной слой (трубка).</li>
+<li>Обязательны влажная обработка и сушка в расправленном виде: кашемир «расцветает» и мягчеет.</li></ul>
+<h3>Вариант лучше всего подходит</h3>
+<p>Ручное — лицевая гладь + дубликатный стежок. Машина — двухфонтурный жаккард (трубка, без заворота).</p></div>
+</div></div></section>
+
+<section id="s2"><div class="wrap">
+<div class="card"><h2>Визуализация шарфа целиком</h2>
+<div class="big"><div class="scarfbox"><canvas id="scarf"></canvas></div>
+<div><h3>Крупный план (фрагмент)</h3><canvas id="zoom" width="320" height="320"></canvas>
+<p class="note">Меняйте палитру кружками вверху — цвета обновятся на всех схемах.</p></div></div></div>
+</div></section>
+
+<section id="s3"><div class="wrap">
+<div class="tabs2" data-g="h"><button class="on" data-t="h1">100% кашемир</button><button data-t="h2">Кашемир + меринос</button></div>
+<div class="sub on" id="h1"><div class="grid">
+<div class="card"><h2>Ручное: 100% кашемир</h2>
+<span class="tag">Пряжа: кашемир, fingering (~400 м/100 г)</span><span class="tag">Спицы 3,0–3,5 мм</span><span class="tag">≈ 29–30 п./10 см</span>
+<h3>Расчёт</h3><ul><li>Набор: 90 п. + 8 п. на платочные края = 98 п. (с кромкой)</li><li>Длина: ≈ 670 рядов гладью (40 р./10 см) = 168 см</li><li>Расход: ≈ 160–190 г основы + немного серого и светлого (расчётная оценка, уточнить по образцу)</li><li>Нить 2/28 Nm в 3 сложения ≈ fingering</li></ul>
+<h3>Порядок</h3><ol><li>Образец 15 × 15 см, замочить, высушить, пересчитать петли.</li><li>Набор итальянским способом; 6 рядов платочной.</li><li>Ряд: 4 п. платочной, 90 лицевой глади по раскладке, 4 п. платочной. Изнанка — по рисунку.</li><li>Горизонтальные полосы — сменой нитей, перекрещивая нити с изнанки.</li><li>Вертикальные линии — дубликатным стежком тонкой нитью после вязания.</li><li>6 рядов платочной, закрытие эластично, замочить, блокировать.</li><li>Бахрома: нити по 24 см, пучки по 3, через каждые 2 п.</li></ol></div>
+<div class="card"><h2>Раскладка петель (ручное)</h2><div class="tablewrap" id="tbl1"></div><p class="note">Сумма — 90 п. Рядов в раппорте 112 (28 см), та же последовательность по длине.</p></div>
+</div></div>
+<div class="sub" id="h2"><div class="grid">
+<div class="card"><h2>Ручное: кашемир + меринос</h2>
+<span class="tag">Fingering, 90% меринос 18,5 мк + 10% кашемир</span><span class="tag">Спицы 2,5–3,5 мм</span><span class="tag">30 п./10 см</span>
+<h3>Что меняется</h3><ul><li>Нить крепче и устойчивее к вытягиванию, клетка чётче.</li><li>Расход выше по массе: ≈ 170–200 г (оценка), клубки по 25 г — 7–8 шт.</li><li>Вариант с 20% кашемира (80/20 меринос) мягче, но пилинг заметнее.</li></ul>
+<h3>Порядок</h3><ol><li>Набор 98 п. (90 + 2×4 кромка), спицы 3,25 мм для старта.</li><li>Основа — лицевая гладь, полосы вывязать интарсией цветными пучками.</li><li>Чёрный лучше брать из одной партии — меланжевые партии дают разнотон.</li><li>Блокировка паром без нажима.</li></ol></div>
+<div class="card"><h2>Раскладка петель</h2><div class="tablewrap" id="tbl2"></div><p class="note">Для мериносовой смеси проверяйте ширину: после блокировки может прибавить 1–2 см.</p></div>
+</div></div></div></section>
+
+<section id="s4"><div class="wrap"><div class="grid">
+<div class="card"><h2>Двухфонтурная машина</h2>
+<span class="tag">Шаг 4,5 мм (standard gauge) + рибана</span><span class="tag">Двойной жаккард (трубка)</span>
+<h3>Нить</h3><ul><li>Кашемир 2/28 Nm × 2 сложения (≈ Nm 7) либо кашемир+меринос 2/30–2/28 в 2 сложения.</li><li>Для тонкой машины 3,6 мм — один конус 2/28 Nm.</li><li>Конусы паравощить нельзя; ось/натяжитель мягкий, нить без рывков.</li></ul>
+<h3>Расчёт (оценка, уточнить по образцу)</h3><ul><li>Образец 30 п./10 см на слой, 40 р./10 см</li><li>Ширина 30 см: 90 игл на каждой фонтуре</li><li>Длина: ≈ 670 рядов по слою (в жаккарде 2 прохода на ряд)</li><li>Расход: ≈ 220–280 г (двойной слой)</li></ul>
+<h3>Порядок</h3><ol><li>Набор: тубулярный, 1×1, по 90 игл на фонтуру.</li><li>Жаккард: передняя фонтура — рисунок, задняя — «пуэнт»/фон.</li><li>Начальное натяжение: подобрать по образцу, ориентировочно середина шкалы.</li><li>Вертикальные линии — выбор игл каретка, горизонтальные — смена нитей по рядам.</li><li>Не более 2 цветов в ряду: в рядах со светлой линией берите чёрный + ивори; серую вертикаль убирайте.</li><li>Закрытие скрытое, плоское; обработка паром, блокировка.</li></ol></div>
+<div class="card"><h2>Раскладка игл и последовательность</h2><div class="tablewrap" id="tbl3"></div>
+<h3>Схема двухфонтурной трубки</h3><svg viewBox="0 0 360 120" id="mach" role="img" aria-label="двухфонтурный набор"></svg>
+<p class="note">Трубка не заворачивается, края ровные, бахрома — из оставленных нитей или пришивная.</p></div>
+</div></div></section>
+
+<section id="s5"><div class="wrap">
+<div class="card"><h2>Варианты пряжи</h2>
+<div class="tablewrap"><table><tr><th>Вариант</th><th>Состав</th><th>Вес/метраж</th><th>Плотность</th><th>Для чего</th></tr>
+<tr><td>Кашемир 2/28 Nm, конус</td><td>100% кашемир</td><td>~1400 м/100 г (в 3 нити ≈ fingering)</td><td>≈30 п./10 см (3 нити)</td><td>Ручное, максимально мягко</td></tr>
+<tr><td>Lamana Milano</td><td>90% меринос 18,5 мк + 10% кашемир</td><td>25 г, fingering</td><td>30 п./4″ (спицы 2,5–3,5 мм)</td><td>Ручное, лёгкая и воздушная</td></tr>
+<tr><td>Plucky Knitter Primo Fingering</td><td>75% меринос superwash + 20% кашемир + 5% нейлон</td><td>115 г, 440 ярдов</td><td>28–30 п./4″</td><td>Ручное, стойкая, прочная</td></tr>
+<tr><td>Итальянский кашемир-меринос</td><td>20% кашемир + 80% меринос</td><td>500 г, 2000 м (lace/fingering)</td><td>тонкая, 2 нити</td><td>Машинное и ручное, экономично</td></tr>
+<tr><td>Sweet Fiber Cashmerino 20</td><td>70% меринос + 20% кашемир + 10% нейлон</td><td>115 г</td><td>28–30 п./4″</td><td>Ручное; цвет светлый кремовый</td></tr></table></div>
+<p class="note">Ссылки на характеристики: карточки Woolery, Wool and Company, Etsy (500 г), Sweet Fiber, Ravelry; состав и метраж проверять у продавца партии.</p></div>
+<div class="card" style="margin-top:14px"><h2>Цветовые палитры (нажмите, чтобы применить)</h2><div id="pcards" class="grid"></div></div>
+</div></section>
+</main>
+
+<script>
+const P=[
+{n:"Классика чёрный/серый/ивори",k:"#0d0d0e",g:"#6d6d70",w:"#e6e1d2"},
+{n:"Тёмно-синий/серый/белый",k:"#10172b",g:"#69718a",w:"#ecebe6"},
+{n:"Угольный/серебро/молочный",k:"#2a2a2c",g:"#9a9a9c",w:"#f1ede4"},
+{n:"Верблюжий/коричневый/ивори",k:"#b58b5a",g:"#6b4a2b",w:"#f0e6d2"},
+{n:"Бордо/серый/белый",k:"#3a0d16",g:"#85777a",w:"#eee7e2"}];
+const V=[['k',4],['g',.8],['k',1.2],['g',2.4],['k',1.6],['w',.4],['k',4.6],['g',.8],['k',1.2],['g',2.4],['k',1.6],['w',.4],['k',8.6]];
+let cur=0;
+function col(a,b){const o={k:0,g:1,w:2};if(a=='k')return b;if(b=='k')return a;return o[a]>o[b]?a:b}
+function seq(cm,scale){const r=[];let acc=0,done=0;V.forEach(([c,w])=>{acc+=w*scale;const n=Math.round(acc)-done;done+=n;for(let i=0;i<n;i++)r.push(c)});return r}
+function draw(cv,sx,sy,cw,ch){const x=cv.getContext('2d');const cols=seq(0,sx),rows=seq(0,sy);cols.length;const p=P[cur];
+cv.width=cols.length*cw;cv.height=rows.length*ch;rows.forEach((r,j)=>cols.forEach((c,i)=>{x.fillStyle=p[col(c,r)];x.fillRect(i*cw,j*ch,cw,ch)}))}
+function drawScarf(){const cv=document.getElementById('scarf'),x=cv.getContext('2d');const s=4,pw=30*s,L=168*s,F=12*s;cv.width=pw+20;cv.height=L+2*F+20;
+const p=P[cur];x.fillStyle=p.k;x.fillRect(0,0,cv.width,cv.height);x.clearRect(0,0,cv.width,cv.height);
+const cols=[];let a=0;V.forEach(([c,w])=>{for(let i=0;i<Math.round(w*s);i++)cols.push(c)});while(cols.length<pw)cols.push('k');
+const rows=[];for(let r=0;r<6;r++)V.forEach(([c,w])=>{for(let i=0;i<Math.round(w*s*28/30*30/28);i++)rows.push(c)});
+const ox=10,oy=10+F;
+for(let j=0;j<L;j++){const r=rows[j]||'k';for(let i=0;i<pw;i++){x.fillStyle=p[col(cols[i],r)];x.fillRect(ox+i,oy+j,1,1)}}
+x.strokeStyle=p.k;x.lineWidth=1.4;for(let i=0;i<pw;i+=3){[[oy,-1],[oy+L,1]].forEach(([y,d])=>{x.strokeStyle=(i%6==0)?p.k:p.g;x.beginPath();x.moveTo(ox+i,y);x.lineTo(ox+i+(Math.sin(i)*2),y+d*F);x.stroke()})}
+x.fillStyle="rgba(255,255,255,.05)";for(let j=0;j<L;j+=2)x.fillRect(ox,oy+j,pw,1)}
+function layout(st){const cols=[];let acc=0,done=0;const rows=[];V.forEach(([c,w],i)=>{acc+=w*st;const n=Math.round(acc)-done;done+=n;rows.push([c,w,n])});return rows}
+const NAME={k:"основной",g:"серый",w:"светлый"};
+function tbl(id,st,rs,extra){const p=P[cur];let h='<table><tr><th>№</th><th>Цвет</th><th>см</th><th>петель</th><th>рядов</th></tr>';let t=0,r=0;
+layout(st).forEach(([c,w,n],i)=>{const nr=Math.round(w*rs);t+=n;r+=nr;h+=`<tr><td>${i+1}</td><td><span class="sw" style="background:${p[c]}"></span>${NAME[c]}</td><td>${w}</td><td>${n}</td><td>${nr}</td></tr>`});
+h+=`<tr><th colspan=3>Итого</th><th>${t}</th><th>${r}</th></tr></table>`;document.getElementById(id).innerHTML=h}
+function render(){const p=P[cur];draw(document.getElementById('chart'),3,4,3,3);drawScarf();
+const z=document.getElementById('zoom');draw(z,3,4,3,3);
+tbl('tbl1',3,4);tbl('tbl2',3,4);tbl('tbl3',3,4);
+document.getElementById('legend').innerHTML=['k','g','w'].map(c=>`<span class="tag"><span class="sw" style="background:${p[c]}"></span>${NAME[c]}</span>`).join('')+'<span class="tag">1 клетка = 1 п. × 1 р.</span>';
+document.querySelectorAll('.pal button').forEach((b,i)=>b.classList.toggle('on',i==cur));
+document.getElementById('pcards').innerHTML=P.map((q,i)=>`<div class="card" style="cursor:pointer;${i==cur?'outline:2px solid #d8c9a3':''}" onclick="setP(${i})"><b>${q.n}</b><div style="display:flex;gap:6px;margin-top:8px"><span style="flex:3;height:26px;background:${q.k};border:1px solid #555"></span><span style="flex:1;height:26px;background:${q.g}"></span><span style="flex:1;height:26px;background:${q.w}"></span></div></div>`).join('');
+document.getElementById('dim').innerHTML=`<rect x="20" y="70" width="320" height="60" fill="${p.k}" stroke="#888"/><rect x="340" y="70" width="30" height="60" fill="none"/>
+${[...Array(14)].map((_,i)=>`<line x1="20" y1="${74+i*4}" x2="8" y2="${74+i*4}" stroke="${p.g}"/><line x1="340" y1="${74+i*4}" x2="352" y2="${74+i*4}" stroke="${p.g}"/>`).join('')}
+${V.slice(0,6).map((v,i)=>'').join('')}
+<line x1="20" y1="160" x2="340" y2="160" stroke="#d8c9a3" marker-end="url(#a)"/><text x="180" y="180" fill="#d8c9a3" text-anchor="middle" font-size="13">168 см</text>
+<text x="190" y="62" fill="#d8c9a3" text-anchor="middle" font-size="13">30 см (ширина)</text><text x="14" y="146" fill="#aaa" font-size="11">бахрома 10–12 см</text>
+<rect x="60" y="70" width="3" height="60" fill="${p.g}"/><rect x="66" y="70" width="8" height="60" fill="${p.g}"/><rect x="100" y="70" width="2" height="60" fill="${p.w}"/>
+<rect x="20" y="86" width="320" height="3" fill="${p.g}"/><rect x="20" y="93" width="320" height="8" fill="${p.g}"/><rect x="20" y="108" width="320" height="2" fill="${p.w}"/>`;
+document.getElementById('mach').innerHTML=`<rect x="10" y="20" width="340" height="14" fill="${p.k}" stroke="#777"/><rect x="10" y="80" width="340" height="14" fill="${p.g}" stroke="#777"/>
+<text x="180" y="14" fill="#ccc" font-size="11" text-anchor="middle">фонтура 1 (90 игл) — рисунок</text><text x="180" y="112" fill="#ccc" font-size="11" text-anchor="middle">фонтура 2 (90 игл) — изнанка / фон</text>
+<path d="M10 34 Q-4 57 10 80 M350 34 Q364 57 350 80" stroke="#d8c9a3" fill="none" stroke-width="2"/><text x="180" y="62" fill="#d8c9a3" font-size="11" text-anchor="middle">закрытая трубка (без заворота)</text>`}
+function setP(i){cur=i;render()}
+document.getElementById('pal').innerHTML=P.map((q,i)=>`<button title="${q.n}" style="--c:${q.k};box-shadow:inset -10px 0 0 ${q.g}" onclick="setP(${i})"></button>`).join('');
+const names=["Схема","Описание","Визуализация","Ручное","Машина","Пряжа и цвет"];
+const nav=document.getElementById('nav');nav.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+function go(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i==j));nav.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i==j))}
+nav.onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
+document.querySelectorAll('.tabs2').forEach(g=>g.onclick=e=>{const t=e.target.dataset.t;if(!t)return;g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b==e.target));['h1','h2'].forEach(id=>document.getElementById(id).classList.toggle('on',id==t))});
+go(0);render();
+</script></body></html>

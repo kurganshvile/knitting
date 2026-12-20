@@ -383,11 +383,16 @@ footer{
 }
 footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 
+/* ══════════════════════════════════════════════════════════════
+   DRAWER: ОПТИМИЗИРОВАННАЯ АНИМАЦИЯ
+   will-change + transform: translateZ(0) для GPU-ускорения
+   ══════════════════════════════════════════════════════════════ */
 .scrim{
   position:fixed;inset:0;
   background:rgba(10,10,10,.4);
   z-index:70;opacity:0;pointer-events:none;
-  transition:.24s;backdrop-filter:blur(4px);
+  transition:opacity .24s ease;
+  will-change:opacity;
 }
 .scrim.open{opacity:1;pointer-events:auto}
 .drawer{
@@ -395,11 +400,13 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   width:min(480px,100%);z-index:80;
   background:var(--bg);
   border-left:1px solid var(--line);
-  transform:translateX(102%);
-  transition:transform .3s cubic-bezier(.2,.7,.2,1);
+  transform:translate3d(100%,0,0);
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
   display:flex;flex-direction:column;
+  will-change:transform;
+  backface-visibility:hidden;
 }
-.drawer.open{transform:none}
+.drawer.open{transform:translate3d(0,0,0)}
 .drawer .dhead{
   display:flex;align-items:center;gap:10px;
   padding:18px 22px;
@@ -420,8 +427,11 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 .icon-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .icon-btn svg{width:14px;height:14px}
 .dbody{
-  overflow:auto;overscroll-behavior:contain;
+  overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;
   padding:24px 22px;display:flex;flex-direction:column;gap:18px;
+  flex:1;
+  -webkit-overflow-scrolling:touch;
 }
 .dbody canvas{
   width:100%;aspect-ratio:4/3;
@@ -494,8 +504,8 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   #navCta{margin-left:auto;padding:8px 14px;font-size:12px}
   header.hero{padding-top:calc(var(--nav-h) + 24px)}
   .sec-head{padding:50px 0 24px}
-  .drawer{width:100%;height:94%;top:auto;bottom:0;border-left:none;border-top:1px solid var(--line);border-radius:12px 12px 0 0;transform:translateY(102%)}
-  .drawer.open{transform:none}
+  .drawer{width:100%;height:94%;top:auto;bottom:0;border-left:none;border-top:1px solid var(--line);border-radius:12px 12px 0 0;transform:translate3d(0,100%,0)}
+  .drawer.open{transform:translate3d(0,0,0)}
 }
 @media(max-width:640px){
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -505,7 +515,6 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
   h1{font-size:32px}
   .spec{grid-template-columns:minmax(0,1fr)}
   .pcard .desc{display:none}
-  /* Отступы для слогана на мобильных */
   .lede{padding:0 8px;max-width:100%;}
   .hero-cta{padding:0 4px;}
 }
@@ -527,7 +536,7 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
       <path d="M16 27C9 22 4 17.6 4 12.4 4 9 6.6 6.5 9.8 6.5c2.4 0 4.4 1.3 6.2 3.6 1.8-2.3 3.8-3.6 6.2-3.6C25.4 6.5 28 9 28 12.4 28 17.6 23 22 16 27Z"/>
       <path d="M10 11l9 9M22 11l-9 9"/><circle cx="16" cy="21" r="3.2"/>
     </svg>
-    zhestkaya<b>knit</b>
+    zhest<b>kaya</b>
   </a>
   <div class="links">
     <a class="nl" href="#projects">Проекты</a>
@@ -739,15 +748,12 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
 (function(){
 "use strict";
 
-/* ══════════════════════════════════════════════════════════════
-   ВНЕШНИЕ ССЫЛКИ: МАГАЗИН И КОНТАКТ
-   ══════════════════════════════════════════════════════════════ */
 var SHOP_URL = 'https://zhestkaya.ru/shop';
 var CONTACT_URL = 'https://t.me/zhestkaya';
 
 var PROJECTS = [
   {id:'aran-fisherman',title:'Рыбацкий свитер',category:'Свитеры',type:'sweater',pattern:'cable',palette:['#EDE3CE','#D8CBB4','#C8A96A'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:4,hours:52,grams:820,date:'2026-11-18',status:'done',tags:['араны','косы','унисекс','горло'],featured:true,desc:'Классика Аранских островов: центральная коса, жгуты и соты, двойное высокое горло. Скошенное плечо, прямой корпус.',note:'Блокировка паром обязательна — иначе косы «плывут». Стирка 30°, сушить горизонтально.'},
-  {id:'scarf_check',title:'Худи с утяжками',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязаное худи со спущенным плечом, карманом-кенгуру и капюшоном на кулиске. Шнур с металлическими эглетами.',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
+  {id:'hoodie-graphite',title:'Худи с утяжками',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязаное худи со спущенным плечом, карманом-кенгуру и капюшоном на кулиске. Шнур с металлическими эглетами.',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
   {id:'burberry-scarf',title:'Шарф в крупную клетку',category:'Шарфы',type:'scarf',pattern:'check',palette:['#4B5320','#C8A96A','#7B2D26'],yarn:'Меринос DK, 250 м / 100 г',gauge:'22 п × 28 р / 10 см',needles:'3,5–4 мм',size:'30 × 180 см',difficulty:2,hours:26,grams:320,date:'2026-10-22',status:'done',tags:['клетка','олива','жаккард','бахрома'],desc:'Тёмная олива, широкая кэмел-линия и тонкий винный оверчек. Бахрома из двух цветов, полая резинка по краям.',note:'Протяжки жаккарда закреплять каждые 3–4 п. Блокировка паром.'},
   {id:'storm-cardigan',title:'Кардиган «Шторм»',category:'Кардиганы',type:'cardigan',pattern:'rib',palette:['#22384A','#16222e','#9CC5C9'],yarn:'Шерсть worsted, 220 м / 100 г',gauge:'20 п × 26 р / 10 см',needles:'4 мм',size:'S–XL',difficulty:3,hours:38,grams:690,date:'2026-09-30',status:'done',tags:['резинка','пуговицы','море'],desc:'Плотная резинка 2×2, планка на деревянных пуговицах, глубокий карман. Держит форму и не растягивается.',note:'Пуговицы пришивать с подкладной — резинка тянет.'},
   {id:'merino-beanie',title:'Шапка-бини меринос',category:'Шапки',type:'hat',pattern:'rib',palette:['#A65A3A','#8f4a2e','#F2EAD9'],yarn:'Меринос DK, 250 м / 100 г',gauge:'22 п × 30 р / 10 см',needles:'3,5 мм',size:'54–60 см',difficulty:1,hours:8,grams:110,date:'2026-12-10',status:'done',tags:['бини','резинка','помпон','быстро'],desc:'Двойная резинка, отворот в два слоя, съёмный помпон на кнопке. Вяжется за вечер.',note:'Помпон отстёгивается перед стиркой.'},
@@ -759,6 +765,12 @@ var PROJECTS = [
   {id:'olive-hoodie',title:'Худи «Олива»',category:'Худи',type:'hoodie',pattern:'half',palette:['#4B5320','#3a4119','#F2EAD9'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'5 мм',size:'M–XXL',difficulty:3,hours:46,grams:810,date:'2026-10-08',status:'plan',tags:['полуфанг','олива','накладные карманы'],desc:'Полуфанг на двухфонтурной машине, накладные карманы, крем-шнур. Схема готова, ждём пряжу.',note:'Полуфанг даёт двойную плотность — расход выше обычного.'},
   {id:'moss-scarf',title:'Шарф мшистым рисом',category:'Шарфы',type:'scarf',pattern:'moss',palette:['#7B2D26','#5f2019','#C8A96A'],yarn:'Альпака DK, 250 м / 100 г',gauge:'22 п × 28 р / 10 см',needles:'4 мм',size:'26 × 170 см',difficulty:1,hours:18,grams:260,date:'2026-06-11',status:'done',tags:['рис','альпака','винный','мягкий'],desc:'Мшистый рис не закручивается по краям — шарф лежит ровно без блокировки. Альпака даёт лёгкий ореол.',note:'Альпака тянется: сушить строго горизонтально.'}
 ];
+
+/* ══════════════════════════════════════════════════════════════
+   КЭШ ПРЕВЬЮ ПРОЕКТОВ
+   Храним отрисованные canvas как data URL, чтобы не перерисовывать
+   ══════════════════════════════════════════════════════════════ */
+var previewCache={};
 
 /* ══════════════════════════════════════════════════════════════
    SVG-ИКОНКИ ДЛЯ КАРТОЧЕК ПРОЕКТОВ
@@ -801,7 +813,8 @@ function iconFor(type,p){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   РЕНДЕРИНГ БОЛЬШОГО ЦВЕТНОГО ПРЕВЬЮ (hero + drawer)
+   УПРОЩЁННЫЙ РЕНДЕРИНГ ПРЕВЬЮ
+   Меньше операций рисования, кэширование результатов
    ══════════════════════════════════════════════════════════════ */
 function rgb(h){var n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];}
 function cl(v){return v<0?0:v>255?255:v;}
@@ -809,7 +822,7 @@ function shade(hex,d){var c=rgb(hex);return'rgb('+cl(c[0]+d)+','+cl(c[1]+d)+','+
 function dpr(){return Math.min(1.5,window.devicePixelRatio||1);}
 function fit(cv,w,h){var d=dpr(),W=Math.max(1,Math.round(w*d)),H=Math.max(1,Math.round(h*d));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-  var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c;}
+  var c=cv.getContext('2d',{alpha:false});c.setTransform(d,0,0,d,0,0);return c;}
 function rr(c,x,y,w,h,r){if(c.roundRect){c.beginPath();c.roundRect(x,y,w,h,r);return;}
   r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 
@@ -947,6 +960,146 @@ function drawProject(cv,proj,big){
   }
 }
 
+/* ══════════════════════════════════════════════════════════════
+   КЭШИРОВАННЫЙ РЕНДЕР: создаём offscreen canvas один раз
+   ══════════════════════════════════════════════════════════════ */
+function drawProjectCached(proj,size){
+  var key=proj.id+'_'+size;
+  if(previewCache[key])return previewCache[key];
+  var cv=document.createElement('canvas');
+  cv.width=size==='big'?600:300;
+  cv.height=size==='big'?450:225;
+  var ctx=cv.getContext('2d',{alpha:false});
+  ctx.setTransform(1,0,0,1,0,0);
+  var g=ctx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,'#F5F5F5');g.addColorStop(1,'#EEEEEE');
+  ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
+  var pal=proj.palette,base=pal[0],acc=pal[2]||pal[1]||pal[0],mid=pal[1]||base;
+  var pad=Math.min(cv.width,cv.height)*.10,aw=cv.width-pad*2,ah=cv.height-pad*2,cx=cv.width/2;
+  var out='rgba(10,10,10,.35)',lw=Math.max(1.2,Math.min(cv.width,cv.height)/300);
+  ctx.lineJoin='round';ctx.lineWidth=lw;
+  function shadow(y,rx){ctx.fillStyle='rgba(10,10,10,.08)';ctx.beginPath();ctx.ellipse(cx,y,rx,Math.max(4,cv.height*.02),0,0,7);ctx.fill();}
+  function fillPath(fn,f){ctx.save();fn();ctx.fillStyle=f||base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();}
+  var t=proj.type;
+
+  if(t==='sweater'||t==='hoodie'||t==='cardigan'){
+    var bw=aw*.50,bh=ah*.62,top=pad+ah*(t==='hoodie'?.24:.14),slW=bw*.30,slL=ah*.52,ang=.34;
+    shadow(top+bh+ah*.06,bw*.62);
+    [-1,1].forEach(function(d){ctx.save();ctx.translate(cx+d*bw*.5,top+bh*.05);ctx.rotate(d*ang);
+      rr(ctx,-slW/2,0,slW,slL,slW*.28);ctx.fillStyle=base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();
+      rr(ctx,-slW/2,slL-slW*.42,slW,slW*.42,slW*.16);ctx.fillStyle=mid;ctx.fill();ctx.stroke();ctx.restore();});
+    fillPath(function(){rr(ctx,cx-bw/2,top,bw,bh,bw*.06);});
+    ctx.save();rr(ctx,cx-bw/2,top+bh-bh*.11,bw,bh*.11,bw*.05);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
+    if(t==='hoodie'){
+      var hw=bw*.66,hh=ah*.26;
+      fillPath(function(){ctx.beginPath();ctx.moveTo(cx-hw/2,top+bh*.02);
+        ctx.quadraticCurveTo(cx-hw/2,top-hh*.92,cx,top-hh);
+        ctx.quadraticCurveTo(cx+hw/2,top-hh*.92,cx+hw/2,top+bh*.02);ctx.closePath();});
+      ctx.save();ctx.beginPath();ctx.ellipse(cx,top-hh*.40,hw*.28,hh*.36,0,0,7);
+      ctx.fillStyle=shade(mid,-14);ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
+      ctx.strokeStyle=acc;ctx.lineWidth=Math.max(1.6,cv.width/220);ctx.lineCap='round';
+      [-1,1].forEach(function(d){var X=cx+d*hw*.16,Y=top-hh*.06,L=ah*.20;
+        ctx.beginPath();ctx.moveTo(X,Y);ctx.bezierCurveTo(X+d*L*.14,Y+L*.4,X-d*L*.1,Y+L*.72,X+d*L*.06,Y+L);ctx.stroke();
+        ctx.fillStyle='#C8A96A';ctx.fillRect(X+d*L*.06-lw,Y+L,lw*2,lw*4);});
+      ctx.lineWidth=lw;
+    }else{
+      ctx.save();rr(ctx,cx-bw*.19,top-bh*.015,bw*.38,bh*.09,bh*.03);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
+    }
+    if(t==='cardigan'){
+      ctx.save();rr(ctx,cx-bw*.05,top,bw*.10,bh,bw*.02);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
+      ctx.fillStyle=shade(acc,-6);
+      for(var i=0;i<4;i++){ctx.beginPath();ctx.arc(cx,top+bh*(.20+i*.19),Math.max(2.4,cv.width*.012),0,7);ctx.fill();ctx.strokeStyle=out;ctx.stroke();}
+    }
+  }
+  else if(t==='scarf'){
+    var sw=aw*.34,sh=ah*.90,sx=cx-sw/2,sy=pad;
+    shadow(sy+sh+ah*.03,sw*.8);
+    fillPath(function(){rr(ctx,sx,sy,sw,sh,sw*.06);});
+    if(proj.pattern==='check'){
+      ctx.strokeStyle=mid;ctx.lineWidth=lw*2;
+      for(var i=1;i<6;i++){
+        ctx.beginPath();ctx.moveTo(sx+sw*i/6,sy);ctx.lineTo(sx+sw*i/6,sy+sh);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(sx,sy+sh*i/6);ctx.lineTo(sx+sw,sy+sh*i/6);ctx.stroke();
+      }
+      ctx.strokeStyle=acc;ctx.lineWidth=lw;
+      for(var i=0;i<8;i++){
+        ctx.beginPath();ctx.moveTo(sx+sw*(i+.5)/8,sy);ctx.lineTo(sx+sw*(i+.5)/8,sy+sh);ctx.stroke();
+      }
+    }
+    ctx.strokeStyle=base;ctx.lineWidth=Math.max(1.4,cv.width/260);ctx.lineCap='round';
+    for(var f=0;f<9;f++){var fx=sx+sw*(f+.5)/9;
+      ctx.beginPath();ctx.moveTo(fx,sy+sh);ctx.lineTo(fx+(f%2?3:-3),sy+sh+ah*.055);ctx.stroke();}
+    ctx.lineWidth=lw;
+  }
+  else if(t==='hat'){
+    var hw2=aw*.46,hh2=ah*.52,hy=pad+ah*.20;
+    shadow(hy+hh2+ah*.12,hw2*.6);
+    fillPath(function(){ctx.beginPath();ctx.moveTo(cx-hw2/2,hy+hh2);
+      ctx.quadraticCurveTo(cx-hw2/2,hy,cx,hy);ctx.quadraticCurveTo(cx+hw2/2,hy,cx+hw2/2,hy+hh2);ctx.closePath();});
+    ctx.save();rr(ctx,cx-hw2*.56,hy+hh2-hh2*.20,hw2*1.12,hh2*.28,hh2*.08);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
+    ctx.save();ctx.beginPath();ctx.arc(cx,hy-hh2*.10,hw2*.16,0,7);ctx.fillStyle=acc;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
+  }
+  else if(t==='socks'){
+    var lw2=aw*.20,lh2=ah*.50;
+    shadow(pad+ah*.86,aw*.4);
+    [-1,1].forEach(function(d){var X=cx+d*aw*.16-lw2/2,Y=pad+ah*.08;
+      fillPath(function(){ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+lw2,Y);ctx.lineTo(X+lw2,Y+lh2);
+        ctx.lineTo(X+lw2+d*lw2*1.15,Y+lh2);ctx.lineTo(X+lw2+d*lw2*1.15,Y+lh2+lw2*.95);
+        ctx.lineTo(X,Y+lh2+lw2*.95);ctx.closePath();});
+      ctx.save();rr(ctx,X,Y,lw2,lw2*.5,3);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();});
+  }
+  else if(t==='blanket'){
+    var bwd=aw*.74,bht=ah*.78,bx=cx-bwd/2,by=pad+ah*.06;
+    shadow(by+bht+ah*.04,bwd*.55);
+    fillPath(function(){rr(ctx,bx,by,bwd,bht,bwd*.04);});
+    ctx.save();ctx.strokeStyle=mid;ctx.lineWidth=Math.max(3,cv.width*.018);
+    rr(ctx,bx+bwd*.06,by+bht*.06,bwd*.88,bht*.88,bwd*.03);ctx.stroke();ctx.restore();
+  }
+  else if(t==='mittens'){
+    var mw=aw*.24,mh=ah*.52;
+    shadow(pad+ah*.82,aw*.4);
+    [-1,1].forEach(function(d){var X=cx+d*aw*.17,Y=pad+ah*.12;
+      fillPath(function(){ctx.beginPath();ctx.moveTo(X-mw/2,Y+mh);ctx.lineTo(X-mw/2,Y+mw*.6);
+        ctx.quadraticCurveTo(X-mw/2,Y,X,Y);ctx.quadraticCurveTo(X+mw/2,Y,X+mw/2,Y+mw*.6);
+        ctx.lineTo(X+mw/2,Y+mh);ctx.closePath();});
+      fillPath(function(){ctx.beginPath();ctx.ellipse(X+d*mw*.62,Y+mh*.48,mw*.24,mh*.20,d*.4,0,7);});
+      ctx.save();rr(ctx,X-mw/2,Y+mh-mw*.42,mw,mw*.42,3);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();});
+  }
+  else if(t==='toy'){
+    var bw3=aw*.46,bh3=ah*.40,by3=pad+ah*.26;
+    shadow(by3+bh3+ah*.12,bw3*.6);
+    ctx.save();ctx.beginPath();
+    for(var a2=0;a2<20;a2++){var an=a2/20*Math.PI*2,rr2=1+(a2%2?.10:0);
+      var px2=cx+Math.cos(an)*bw3*.5*rr2,py2=by3+bh3*.5+Math.sin(an)*bh3*.55*rr2;
+      a2?ctx.lineTo(px2,py2):ctx.moveTo(px2,py2);}
+    ctx.closePath();ctx.fillStyle=base;ctx.fill();ctx.strokeStyle=out;ctx.stroke();ctx.restore();
+    var hx=cx+bw3*.40,hy3=by3+bh3*.22;
+    ctx.save();ctx.beginPath();ctx.ellipse(hx,hy3,bw3*.20,bh3*.24,0,0,7);ctx.fillStyle=mid;ctx.fill();ctx.strokeStyle=out;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(hx-bw3*.16,hy3-bh3*.16,bw3*.09,bh3*.06,-.5,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=acc;
+    ctx.beginPath();ctx.arc(hx+bw3*.05,hy3-bh3*.04,Math.max(1.8,cv.width*.008),0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(hx+bw3*.14,hy3-bh3*.02,Math.max(1.8,cv.width*.008),0,7);ctx.fill();ctx.restore();
+  }
+  else{
+    var gw=aw*.50,gh=ah*.56,gy=pad+ah*.24;
+    shadow(gy+gh+ah*.05,gw*.55);
+    ctx.strokeStyle=acc;ctx.lineWidth=Math.max(3,cv.width*.016);
+    [-1,1].forEach(function(d){ctx.beginPath();ctx.arc(cx+d*gw*.22,gy,gw*.20,Math.PI,0);ctx.stroke();});
+    ctx.lineWidth=lw;
+    fillPath(function(){ctx.beginPath();ctx.moveTo(cx-gw/2,gy);ctx.lineTo(cx+gw/2,gy);
+      ctx.lineTo(cx+gw*.42,gy+gh);ctx.lineTo(cx-gw*.42,gy+gh);ctx.closePath();});
+  }
+  previewCache[key]=cv;
+  return cv;
+}
+
+function drawProjectToCanvas(cv,proj,big){
+  var cached=drawProjectCached(proj,big?'big':'small');
+  var ctx=cv.getContext('2d',{alpha:false});
+  var w=cv.clientWidth,h=cv.clientHeight;
+  ctx.clearRect(0,0,w,h);
+  ctx.drawImage(cached,0,0,w,h);
+}
+
 var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var STATUS={done:{t:'Готово',c:'done'},wip:{t:'В работе',c:'wip'},plan:{t:'Схема',c:'plan'}};
@@ -955,7 +1108,6 @@ var PATNAME={stock:'гладь',rib:'резинка',cable:'косы',honeycomb:
 var favs={};
 try{favs=JSON.parse(localStorage.getItem('zk-favs')||'{}')||{};}catch(e){favs={};}
 function saveFavs(){try{localStorage.setItem('zk-favs',JSON.stringify(favs));}catch(e){}}
-/* ДВА РЯДА: при 4 колонках = 8 карточек */
 var state={cat:'all',q:'',sort:'new',favOnly:false,limit:8};
 var view=[];
 
@@ -1048,7 +1200,7 @@ function renderHero(){
   var hm=$('#heroMeta');if(hm)hm.textContent=p.yarn+' · '+p.hours+' ч · '+p.size;
   var hl=$('#heroLink');if(hl)hl.href='projects/'+p.id+'.html';
   var ho=$('#heroOpen');if(ho)ho.href='projects/'+p.id+'.html';
-  drawProject($('#heroCanvas'),p,true);
+  drawProjectToCanvas($('#heroCanvas'),p,true);
 }
 function stats(){
   var h=0,g=0,c={};PROJECTS.forEach(function(p){h+=p.hours;g+=p.grams;c[p.category]=1;});
@@ -1058,10 +1210,6 @@ function stats(){
   var sc=$('#stCats');if(sc)sc.textContent=Object.keys(c).length;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   DRAWER: ПАНЕЛЬ ПРОЕКТА
-   Кнопки "Магазин" и "Открыть проект" — ссылки, не кнопки.
-   ══════════════════════════════════════════════════════════════ */
 var curId=null;
 function openProject(id){
   var p=PROJECTS.filter(function(x){return x.id===id;})[0];if(!p)return;
@@ -1085,15 +1233,13 @@ function openProject(id){
   var dn=$('#dNote');if(dn){
     dn.innerHTML='<b>Уход и заметки.</b> '+(p.note||'Стирка 30°, сушить горизонтально.');
   }
-  /* Кнопка "Магазин" — ссылка на магазин */
   var dShop=$('#dShop');if(dShop){dShop.href=SHOP_URL;}
-  /* Кнопка "Открыть проект" — ссылка на страницу проекта */
   var dOrder=$('#dOrder');if(dOrder){dOrder.href='projects/'+p.id+'.html';}
-
   var scrim=$('#scrim');if(scrim)scrim.classList.add('open');
   var drawer=$('#drawer');if(drawer)drawer.classList.add('open');
   document.body.style.overflow='hidden';
-  requestAnimationFrame(function(){drawProject($('#dCanvas'),p,true);});
+  /* Отложенная отрисовка canvas после открытия drawer */
+  setTimeout(function(){drawProjectToCanvas($('#dCanvas'),p,true);},50);
 }
 function closeDrawer(){
   var scrim=$('#scrim');if(scrim)scrim.classList.remove('open');
@@ -1107,9 +1253,6 @@ function step(d){
   openProject(list[(i+d+list.length)%list.length].id);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   ОБРАБОТЧИКИ СОБЫТИЙ
-   ══════════════════════════════════════════════════════════════ */
 $('#pgrid').addEventListener('click',function(e){
   var fb=e.target.closest('[data-fav]');
   if(fb){
@@ -1140,7 +1283,6 @@ var dClose=$('#dClose');if(dClose)dClose.addEventListener('click',closeDrawer);
 var scrim=$('#scrim');if(scrim)scrim.addEventListener('click',closeDrawer);
 var dPrev=$('#dPrev');if(dPrev)dPrev.addEventListener('click',function(){step(-1);});
 var dNext=$('#dNext');if(dNext)dNext.addEventListener('click',function(){step(1);});
-/* Кнопка "Магазин" — обычная ссылка, обработчик не нужен */
 document.addEventListener('keydown',function(e){
   var drawer=$('#drawer');if(!drawer||!drawer.classList.contains('open'))return;
   if(e.key==='Escape')closeDrawer();
@@ -1154,7 +1296,7 @@ buildChips();stats();render();renderHero();
 var rt=null;
 window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
   renderHero();
-  if(curId){var cp=PROJECTS.filter(function(x){return x.id===curId;})[0];if(cp)drawProject($('#dCanvas'),cp,true);}
+  if(curId){var cp=PROJECTS.filter(function(x){return x.id===curId;})[0];if(cp)drawProjectToCanvas($('#dCanvas'),cp,true);}
 },160);},{passive:true});
 })();
 </script>

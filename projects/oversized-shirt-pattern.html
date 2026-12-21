@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оверсайз-рубашка из вспушенного мериноса / кашемира — схема и описание</title>
+  <style>
+    :root {
+      --bg: #f7f3ef;
+      --bg-card: #ffffff;
+      --text: #2c2420;
+      --text-muted: #6b5e55;
+      --accent: #c48b7a;
+      --accent-soft: #e8d5cc;
+      --border: #e0d5cc;
+      --header-bg: #f0e8e2;
+      --code-bg: #f5ebe4;
+      --success: #5a7d5a;
+      --warning: #b8860b;
+      --shadow: 0 4px 20px rgba(44, 36, 32, 0.08);
+      --radius: 12px;
+      --nav-bg: rgba(255,255,255,0.92);
+    }
+
+    [data-theme="dark"] {
+      --bg: #1a1614;
+      --bg-card: #2a2320;
+      --text: #f0e8e2;
+      --text-muted: #b0a29a;
+      --accent: #d4a08f;
+      --accent-soft: #3d322c;
+      --border: #3d322c;
+      --header-bg: #221c19;
+      --code-bg: #322a26;
+      --success: #8fbc8f;
+      --warning: #daa520;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(34,28,25,0.95);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.3s, color 0.3s;
+      padding-bottom: 3rem;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 1000;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .theme-toggle:hover {
+      transform: scale(1.07);
+      border-color: var(--accent);
+    }
+
+    /* Header */
+    header {
+      background: var(--header-bg);
+      padding: 2rem 1.25rem 1.4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: clamp(1.35rem, 4.2vw, 1.95rem);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
+    }
+    header .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 0.6rem;
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    nav a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 1.1rem;
+    }
+
+    section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.25rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--accent-soft);
+      color: var(--text);
+    }
+    section h3 {
+      font-size: 1.02rem;
+      margin: 1.15rem 0 0.55rem;
+      color: var(--text);
+    }
+    section h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+    p, li { font-size: 0.93rem; }
+    ul, ol { padding-left: 1.25rem; margin: 0.4rem 0 0.7rem; }
+    li { margin-bottom: 0.3rem; }
+
+    .note {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.9rem 0;
+      font-size: 0.9rem;
+    }
+    .note strong { color: var(--accent); }
+
+    .warning-box {
+      background: color-mix(in srgb, var(--warning) 12%, var(--bg-card));
+      border-left: 4px solid var(--warning);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.9rem 0;
+      font-size: 0.9rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0.8rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 480px;
+    }
+    th, td {
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--header-bg);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--accent-soft); }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin: 0.8rem 0;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .card h4 { color: var(--accent); margin-bottom: 0.4rem; }
+    .card p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Swatches */
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 0.7rem 0;
+    }
+    .swatch {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      width: 72px;
+    }
+    .swatch-color {
+      width: 72px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.25rem;
+    }
+
+    /* SVG schemes */
+    .scheme-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 0.8rem 0;
+      overflow-x: auto;
+    }
+    .scheme-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .scheme-caption {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Buttons layout */
+    .btn-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-width: 280px;
+      margin: 0.6rem 0;
+    }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+    }
+    .btn-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+    .btn-label { color: var(--text-muted); }
+
+    /* Code / steps */
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 2.4rem;
+      margin-bottom: 0.7rem;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.7rem;
+      height: 1.7rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    code, .mono {
+      font-family: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', monospace;
+      background: var(--code-bg);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.86em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      section { padding: 1.15rem 0.95rem; }
+      nav { gap: 0.25rem 0.4rem; padding: 0.45rem 0.5rem; }
+      nav a { font-size: 0.78rem; padding: 0.25rem 0.45rem; }
+      table { min-width: 420px; font-size: 0.82rem; }
+      .theme-toggle { top: 10px; right: 10px; width: 42px; height: 42px; }
+      header { padding: 1.6rem 1rem 1.2rem; }
+    }
+
+    @media (max-width: 400px) {
+      .swatch { width: 62px; }
+      .swatch-color { width: 62px; height: 36px; }
+    }
+
+    @media print {
+      .theme-toggle, nav { display: none; }
+      section { box-shadow: none; break-inside: avoid; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема">🌙</button>
+
+  <header>
+    <h1>Женская оверсайз-рубашка</h1>
+    <p class="subtitle">Вспушенный меринос или кашемир · спицы 3–3,5 мм · приспущенные рукава · нагрудный карман</p>
+  </header>
+
+  <nav>
+    <a href="#params">Параметры</a>
+    <a href="#yarn">Пряжа</a>
+    <a href="#calc">Расчёт</a>
+    <a href="#scheme">Схемы</a>
+    <a href="#hand">Вручную</a>
+    <a href="#machine">Машина</a>
+    <a href="#buttons">Пуговицы</a>
+    <a href="#care">Уход</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- 1. Параметры -->
+    <section id="params">
+      <h2>📐 Основные параметры модели</h2>
+      <p>Модель повторяет силуэт референса: мягкая рубашка-кардиган оверсайз с отложным воротником, планкой на пуговицах, одним нагрудным карманом и <strong>приспущенными рукавами</strong>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Размер</th>
+              <th>Обхват груди (готовое)</th>
+              <th>Длина изделия</th>
+              <th>Длина рукава от проймы</th>
+              <th>Ширина рукава вверху</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>S–M (оверсайз)</td>
+              <td>112–116 см</td>
+              <td>62–64 см</td>
+              <td>48–50 см</td>
+              <td>42–44 см</td>
+            </tr>
+            <tr>
+              <td>L–XL (оверсайз)</td>
+              <td>120–124 см</td>
+              <td>64–66 см</td>
+              <td>50–52 см</td>
+              <td>46–48 см</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>Приспущенный рукав:</strong> линия плеча опущена на 6–8 см от естественной точки. Пройма глубокая, почти прямоугольная. Даёт характерный «рубашечный» силуэт и комфортную посадку поверх футболки.
+      </div>
+
+      <h3>Конструкция</h3>
+      <ul>
+        <li><strong>Перед:</strong> две полочки + планка на пуговицах</li>
+        <li><strong>Спинка:</strong> цельная</li>
+        <li><strong>Рукава:</strong> прямые, втачные в глубокую пройму (приспущенные)</li>
+        <li><strong>Воротник:</strong> отложной, двойной, вяжется отдельно или от горловины</li>
+        <li><strong>Карман:</strong> один накладной нагрудный (левая полочка)</li>
+        <li><strong>Низ:</strong> прямой, без резинки (можно лёгкий подгиб 1–1,5 см)</li>
+      </ul>
+    </section>
+
+    <!-- 2. Пряжа -->
+    <section id="yarn">
+      <h2>🧶 Рекомендации по пряже и цвету</h2>
+
+      <h3>Варианты пряжи (для спиц 3–3,5 мм)</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>1. Вспушенный кашемир 100 %</h4>
+          <p>Метраж ≈ 150–180 м / 50 г.<br>
+          Плотность: 22–24 п. × 30–32 р. = 10×10 см<br>
+          Ощущение: невесомый, тёплый, люксовый. Лучше всего передаёт «пушистость» референса.</p>
+        </div>
+        <div class="card">
+          <h4>2. Кашемир + меринос (70/30 или 50/50)</h4>
+          <p>Метраж ≈ 160–200 м / 50 г.<br>
+          Более устойчив к пиллингу, чуть дешевле, сохраняет мягкость. Отличный баланс цена/качество.</p>
+        </div>
+        <div class="card">
+          <h4>3. Вспушенный меринос (меринос «пух»)</h4>
+          <p>Метраж ≈ 140–170 м / 50 г.<br>
+          Хорошая упругость, меньше склонности к вытягиванию. Идеален для ежедневной носки.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Расход:</strong> размер S–M ≈ 450–520 г, L–XL ≈ 550–650 г (зависит от метража и вашей плотности). Всегда вяжите образец 15×15 см и постирайте его!
+      </div>
+
+      <h3>Цветовая палитра (в духе референса)</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#e8b4a0;"></div>
+          Пудрово-розовый
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#d4a08a;"></div>
+          Тёплый персик
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#c9a99a;"></div>
+          Пыльная роза
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#b8c4c0;"></div>
+          Серо-мятный
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#a8b5c4;"></div>
+          Голубовато-серый
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#e8e0d5;"></div>
+          Кремовый
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#c4b8a8;"></div>
+          Бежевый меланж
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#8a9a8e;"></div>
+          Шалфей
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Расчёт -->
+    <section id="calc">
+      <h2>📏 Расчёт плотности и петель</h2>
+
+      <p><strong>Целевая плотность (после ВТО):</strong> <span class="mono">23 петли × 31 ряд = 10 × 10 см</span> лицевой гладью на спицах 3–3,5 мм.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Деталь</th>
+              <th>Ширина (см)</th>
+              <th>Петли (S–M)</th>
+              <th>Петли (L–XL)</th>
+              <th>Ряды (высота)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Спинка</td>
+              <td>56 / 60</td>
+              <td>130</td>
+              <td>138</td>
+              <td>192–200</td>
+            </tr>
+            <tr>
+              <td>Полочка (одна)</td>
+              <td>30 / 32</td>
+              <td>70</td>
+              <td>74</td>
+              <td>192–200</td>
+            </tr>
+            <tr>
+              <td>Рукав</td>
+              <td>42–44 / 46–48</td>
+              <td>98–102</td>
+              <td>106–110</td>
+              <td>150–160</td>
+            </tr>
+            <tr>
+              <td>Карман</td>
+              <td>11–12</td>
+              <td>26–28</td>
+              <td>26–28</td>
+              <td>32–36</td>
+            </tr>
+            <tr>
+              <td>Воротник (в развороте)</td>
+              <td>≈ 42–46</td>
+              <td>96–106</td>
+              <td>100–110</td>
+              <td>18–22</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>Важно:</strong> цифры даны для плотности 23 п. × 31 р. Если ваша плотность отличается — пересчитайте: <em>нужные петли = (см × ваши_петли_в_10см) / 10</em>.
+      </div>
+
+      <h3>Припуски и особенности</h3>
+      <ul>
+        <li>На швы заложено 1–1,5 см (при сборке трикотажным швом фактически «съедается» меньше).</li>
+        <li>Планка на пуговицах: +6–8 петель с каждой стороны (или вяжется отдельно).</li>
+        <li>Пройма: глубина ≈ 22–24 см от плеча (приспущенная конструкция).</li>
+        <li>Горловина: глубина спереди ≈ 8–9 см, сзади ≈ 3–4 см.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Схемы -->
+    <section id="scheme">
+      <h2>📐 Схемы и визуализация</h2>
+
+      <h3>Раскладка деталей</h3>
+      <div class="scheme-box">
+        <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" aria-label="Раскладка деталей">
+          <!-- Спинка -->
+          <rect x="20" y="20" width="120" height="160" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="80" y="100" text-anchor="middle" font-size="12" fill="currentColor">Спинка</text>
+          <text x="80" y="118" text-anchor="middle" font-size="10" fill="currentColor">56–60 см</text>
+          <!-- Левая полочка -->
+          <rect x="160" y="20" width="70" height="160" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="195" y="95" text-anchor="middle" font-size="11" fill="currentColor">Полочка</text>
+          <text x="195" y="112" text-anchor="middle" font-size="10" fill="currentColor">левая</text>
+          <!-- Карман на левой -->
+          <rect x="172" y="70" width="36" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="190" y="93" text-anchor="middle" font-size="9" fill="currentColor">карман</text>
+          <!-- Правая полочка -->
+          <rect x="250" y="20" width="70" height="160" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="285" y="100" text-anchor="middle" font-size="11" fill="currentColor">Полочка</text>
+          <text x="285" y="116" text-anchor="middle" font-size="10" fill="currentColor">правая</text>
+          <!-- Рукава -->
+          <rect x="340" y="20" width="55" height="120" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="367" y="75" text-anchor="middle" font-size="11" fill="currentColor">Рукав</text>
+          <text x="367" y="92" text-anchor="middle" font-size="9" fill="currentColor">×2</text>
+          <!-- Воротник -->
+          <rect x="160" y="200" width="160" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="240" y="219" text-anchor="middle" font-size="11" fill="currentColor">Воротник</text>
+          <!-- Карман отдельно -->
+          <rect x="340" y="160" width="40" height="42" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text x="360" y="185" text-anchor="middle" font-size="9" fill="currentColor">карман</text>
+        </svg>
+        <p class="scheme-caption">Схематичная раскладка основных деталей</p>
+      </div>
+
+      <h3>Силуэт и приспущенное плечо</h3>
+      <div class="scheme-box">
+        <svg viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg" aria-label="Силуэт">
+          <!-- Туловище -->
+          <path d="M70 40 L70 200 L270 200 L270 40 L230 40 L230 55 L110 55 L110 40 Z"
+                fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <!-- Воротник -->
+          <path d="M110 40 Q170 18 230 40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M120 40 Q170 28 220 40" fill="none" stroke="currentColor" stroke-width="1"/>
+          <!-- Планка -->
+          <line x1="170" y1="55" x2="170" y2="200" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Пуговицы -->
+          <circle cx="170" cy="75" r="3.5" fill="currentColor"/>
+          <circle cx="170" cy="100" r="3.5" fill="currentColor"/>
+          <circle cx="170" cy="125" r="3.5" fill="currentColor"/>
+          <circle cx="170" cy="150" r="3.5" fill="currentColor"/>
+          <circle cx="170" cy="175" r="3.5" fill="currentColor"/>
+          <!-- Карман -->
+          <rect x="185" y="95" width="38" height="36" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text x="204" y="117" text-anchor="middle" font-size="9" fill="currentColor">карман</text>
+          <!-- Рукава (приспущенные) -->
+          <path d="M70 55 L30 70 L25 180 L70 170" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M270 55 L310 70 L315 180 L270 170" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <!-- Аннотации -->
+          <text x="50" y="30" text-anchor="middle" font-size="10" fill="currentColor">приспущен.</text>
+          <text x="50" y="42" text-anchor="middle" font-size="10" fill="currentColor">плечо</text>
+          <line x1="70" y1="48" x2="45" y2="48" stroke="currentColor" stroke-width="0.8" marker-end="url(#arrow)"/>
+          <text x="170" y="225" text-anchor="middle" font-size="11" fill="currentColor">оверсайз-силуэт спереди</text>
+        </svg>
+        <p class="scheme-caption">Вид спереди: приспущенные рукава, планка, карман</p>
+      </div>
+
+      <h3>Расположение пуговиц и кармана</h3>
+      <div class="scheme-box">
+        <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg" aria-label="Пуговицы и карман">
+          <rect x="40" y="10" width="120" height="230" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <!-- Плечо -->
+          <line x1="40" y1="30" x2="160" y2="30" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/>
+          <text x="100" y="25" text-anchor="middle" font-size="9" fill="currentColor">линия плеча</text>
+          <!-- Планка -->
+          <rect x="95" y="30" width="10" height="210" fill="none" stroke="currentColor" stroke-width="1"/>
+          <!-- Пуговицы -->
+          <circle cx="100" cy="55" r="4" fill="currentColor"/>
+          <circle cx="100" cy="80" r="4" fill="currentColor"/>
+          <circle cx="100" cy="105" r="4" fill="currentColor"/>
+          <circle cx="100" cy="130" r="4" fill="currentColor"/>
+          <circle cx="100" cy="155" r="4" fill="currentColor"/>
+          <circle cx="100" cy="180" r="4" fill="currentColor"/>
+          <!-- Карман -->
+          <rect x="115" y="95" width="35" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <text x="132" y="118" text-anchor="middle" font-size="10" fill="currentColor">карман</text>
+          <!-- Размеры -->
+          <text x="100" y="48" text-anchor="middle" font-size="8" fill="currentColor">1</text>
+          <text x="175" y="85" text-anchor="start" font-size="9" fill="currentColor">верх кармана</text>
+          <text x="175" y="97" text-anchor="start" font-size="9" fill="currentColor">≈18–20 см</text>
+          <text x="175" y="109" text-anchor="start" font-size="9" fill="currentColor">от плеча</text>
+          <text x="100" y="255" text-anchor="middle" font-size="10" fill="currentColor">левая полочка</text>
+        </svg>
+        <p class="scheme-caption">Схема размещения кармана и пуговиц на левой полочке</p>
+      </div>
+    </section>
+
+    <!-- 5. Вручную -->
+    <section id="hand">
+      <h2>✋ Описание вязания вручную</h2>
+
+      <h3>Общие указания</h3>
+      <ul>
+        <li>Основной узор: <strong>лицевая гладь</strong> (лиц. ряды — лиц., изн. ряды — изн.).</li>
+        <li>Края: 1–2 кромочные (снять/провязать изн. для аккуратного края).</li>
+        <li>ВТО (влажно-тепловая обработка) — обязательно после образца и после готового изделия.</li>
+      </ul>
+
+      <h3>Спинка</h3>
+      <ol class="steps">
+        <li>Набрать нужное число петель (130 / 138) на спицы 3–3,5 мм.</li>
+        <li>Вязать лицевой гладью прямо до высоты ≈ 38–40 см (до начала проймы).</li>
+        <li>Для проймы: закрыть с каждой стороны по 4–5 п., затем убавлять по 1 п. в каждом 2-м ряду 3–4 раза. Дальше вязать прямо.</li>
+        <li>На высоте ≈ 58–62 см от начала закрыть средние 28–32 п. для горловины, каждую сторону закончить отдельно, закрыв по 3–4 п. со стороны горловины 1–2 раза.</li>
+        <li>Плечевые срезы закрыть прямо (или оставить на доп. спице для сшивания).</li>
+      </ol>
+
+      <h3>Полочки</h3>
+      <ol class="steps">
+        <li>Набрать 70 / 74 п. (включая петли планки, если вяжете вместе).</li>
+        <li>Вязать симметрично спинке до проймы, учитывая, что пройма только с одной стороны (боковой).</li>
+        <li>Горловина: спереди начать убавления раньше — на высоте ≈ 50–52 см закрыть/убавить со стороны планки по 1–2 п. несколько раз, сформировав плавный вырез.</li>
+        <li>Плечо закрыть на той же высоте, что и спинка.</li>
+      </ol>
+
+      <h3>Рукава (приспущенные)</h3>
+      <ol class="steps">
+        <li>Набрать 98–102 / 106–110 п.</li>
+        <li>Вязать прямо лицевой гладью (или с небольшими прибавлениями каждые 8–10 см по 1 п. с каждой стороны, если хотите лёгкое расширение).</li>
+        <li>На высоте 48–52 см закрыть все петли (или оформить небольшой окат: закрыть по 3–4 п. с каждой стороны 2–3 раза).</li>
+        <li>Приспущенная конструкция: рукав вшивается в глубокую прямоугольную пройму — окат почти прямой.</li>
+      </ol>
+
+      <h3>Нагрудный карман</h3>
+      <ol class="steps">
+        <li>Набрать 26–28 п., вязать лицевой гладью 11–12 см (32–36 рядов).</li>
+        <li>Верх кармана оформить 3–4 рядами платочной вязки или узкой планкой.</li>
+        <li>Закрыть петли. Пришить на левую полочку: верх кармана ≈ 18–20 см от линии плеча, центр смещён к боку на 2–3 см от середины полочки.</li>
+        <li>Пришивать аккуратным трикотажным или потайным швом, слегка растягивая карман по форме.</li>
+      </ol>
+
+      <h3>Воротник</h3>
+      <p>Набрать петли по горловине (или связать отдельно прямоугольную деталь ≈ 42–46 × 8–9 см в готовом виде, сложить пополам). Вязать лицевой гладью или резинкой 1×1 / 2×2. Пришить к горловине.</p>
+
+      <h3>Планка и петли для пуговиц</h3>
+      <p>Планку можно вязать одновременно с полочкой (крайние 6–8 петель платочной вязкой) либо пришить отдельно. Петли для пуговиц: на <strong>правой</strong> полочке (женская застёжка) провязывать отверстия каждые 7–7,5 см (накид + 2 вместе или закрыть 2 п. и в след. ряду набрать заново).</p>
+    </section>
+
+    <!-- 6. Машина -->
+    <section id="machine">
+      <h2>🖥️ Вязание на двухфонтурной машине Silver Reed SK 840 / SRP 60N</h2>
+
+      <div class="warning-box">
+        <strong>Важно:</strong> вспушенный кашемир и меринос — очень мягкие и «капризные» нити. Используйте низкую плотность (высокие номера tension), аккуратно следите за натяжением и не допускайте чрезмерного растягивания полотна.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Рекомендация</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Машина</td>
+              <td>Silver Reed SK 840 + каретка SRP 60N (или аналог с риббером)</td>
+            </tr>
+            <tr>
+              <td>Tension (плотность)</td>
+              <td>6–8 (подбирается по образцу; для кашемира часто 7–8)</td>
+            </tr>
+            <tr>
+              <td>Основное полотно</td>
+              <td>Лицевая гладь (однофонтурная или с лёгким риббером для краёв)</td>
+            </tr>
+            <tr>
+              <td>Края / планка</td>
+              <td>Резинка 1×1 или 2×2 на риббере (SRP 60N)</td>
+            </tr>
+            <tr>
+              <td>Воротник</td>
+              <td>Резинка 1×1 или 2×2, двойной (сложить)</td>
+            </tr>
+            <tr>
+              <td>Карман</td>
+              <td>Отдельный прямоугольник гладью, пришить вручную</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Последовательность работы на машине</h3>
+      <ol class="steps">
+        <li><strong>Образец:</strong> обязательно свяжите образец 40–50 петель × 60–70 рядов, постирайте, измерьте плотность. Запишите tension и число рядов на 10 см.</li>
+        <li><strong>Спинка:</strong> набрать на основную фонтуру нужное число игл. Вязать гладью. Для пройм — перевести крайние иглы в нерабочее положение (или закрыть вручную/частичным вязанием).</li>
+        <li><strong>Полочки:</strong> вязать по одной. Планку можно выполнить резинкой на риббере с самого начала или пришить позже.</li>
+        <li><strong>Рукава:</strong> прямые или с небольшими прибавлениями (добавление игл). Окат почти прямой — соответствует приспущенной пройме.</li>
+        <li><strong>Воротник:</strong> связать резинкой на риббере нужную длину, сложить и пришить / прикеттлевать.</li>
+        <li><strong>Сборка:</strong> кеттлевка или ручной трикотажный шов. Проймы и окаты рукавов — особенно аккуратно из-за приспущенной конструкции.</li>
+        <li><strong>Карман и пуговицы:</strong> выполнить вручную после основной сборки.</li>
+      </ol>
+
+      <div class="note">
+        <strong>Совет по вспушенной пряже:</strong> используйте воск / кондиционер для нити при необходимости, снижайте скорость, проверяйте, чтобы нить не цеплялась за иглы. После вязания дайте полотну «отдохнуть» перед ВТО.
+      </div>
+    </section>
+
+    <!-- 7. Пуговицы -->
+    <section id="buttons">
+      <h2>🔘 Пуговицы и их расположение</h2>
+
+      <p>Рекомендуемый тип: небольшие круглые или слегка выпуклые пуговицы диаметром <strong>12–15 мм</strong>. Материал: дерево, перламутр, матовый пластик или рог в тон пряжи (пудрово-розовый, бежевый, кремовый).</p>
+
+      <h3>Количество и шаг</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Количество</h4>
+          <p>5–6 пуговиц на длину планки ≈ 55–60 см</p>
+        </div>
+        <div class="card">
+          <h4>Шаг</h4>
+          <p>7–7,5 см между центрами пуговиц</p>
+        </div>
+        <div class="card">
+          <h4>Первая / последняя</h4>
+          <p>Первая ≈ 2–3 см от горловины, последняя ≈ 4–5 см от низа</p>
+        </div>
+      </div>
+
+      <h3>Схема расположения (схематично)</h3>
+      <div class="btn-layout">
+        <div class="btn-row"><span class="btn-dot"></span> <span class="btn-label">1 — у горловины (≈ 2–3 см)</span></div>
+        <div class="btn-row"><span class="btn-dot"></span> <span class="btn-label">2</span></div>
+        <div class="btn-row"><span class="btn-dot"></span> <span class="btn-label">3 — на уровне верха кармана</span></div>
+        <div class="btn-row"><span class="btn-dot"></span> <span class="btn-label">4</span></div>
+        <div class="btn-row"><span class="btn-dot"></span> <span class="btn-label">5</span></div>
+        <div class="btn-row"><span class="btn-dot"></span> <span class="btn-label">6 — у низа (≈ 4–5 см)</span></div>
+      </div>
+
+      <p>Петли для пуговиц выполняются на <strong>правой</strong> полочке (женская застёжка). Можно сделать горизонтальные или вертикальные петли — горизонтальные выглядят аккуратнее на тонкой планке.</p>
+    </section>
+
+    <!-- 8. Сборка и финиш -->
+    <section>
+      <h2>🧵 Сборка и финишная обработка</h2>
+      <div class="grid-2">
+        <div>
+          <h4>Спинка + приспущенное плечо</h4>
+          <ul>
+            <li>Сшить плечевые швы трикотажным швом</li>
+            <li>Вшить рукава в проймы (почти прямоугольные)</li>
+            <li>Сшить боковые швы и швы рукавов одним швом</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Полочка с карманом</h4>
+          <ul>
+            <li>Пришить карман до или после сшивания плеч</li>
+            <li>Пришить / прикеттлевать воротник</li>
+            <li>Пришить пуговицы напротив петель</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        После сборки — лёгкая ВТО через влажную ткань с изнанки, без сильного давления. Дать полностью высохнуть на горизонтальной поверхности.
+      </div>
+    </section>
+
+    <!-- 9. Уход -->
+    <section id="care">
+      <h2>🧼 Рекомендации по уходу</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>Стирка</h4>
+          <p>Только ручная или режим «шерсть/деликатный» при 20–30 °C. Специальное средство для кашемира/мериноса. Не тереть, не выкручивать.</p>
+        </div>
+        <div class="card">
+          <h4>Сушка</h4>
+          <p>Горизонтально на полотенце, в расправленном виде. Не вешать — изделие может вытянуться.</p>
+        </div>
+        <div class="card">
+          <h4>Глажка</h4>
+          <p>Минимально, через влажную ткань, на низкой температуре. Лучше отпаривание с изнанки.</p>
+        </div>
+        <div class="card">
+          <h4>Хранение</h4>
+          <p>Сложенным, с кедровыми блоками или лавандой. Не на вешалке длительно. Избегать моли.</p>
+        </div>
+      </div>
+      <div class="note">
+        Вспушенный кашемир и меринос склонны к пиллингу в местах трения. Аккуратно снимайте катышки специальной машинкой или вручную. При правильном уходе изделие сохраняет мягкость и форму много сезонов.
+      </div>
+    </section>
+
+    <!-- 10. Чек-лист -->
+    <section>
+      <h2>✅ Чек-лист перед началом</h2>
+      <ul>
+        <li>Связан и постиран образец → измерена точная плотность</li>
+        <li>Выбран размер и пересчитаны петли под свою плотность</li>
+        <li>Пряжа в достаточном количестве + запас 10 %</li>
+        <li>Пуговицы куплены заранее (чтобы сделать петли нужного размера)</li>
+        <li>Для машины: настроены tension и проверена работа риббера</li>
+        <li>Есть схема расположения кармана и пуговиц</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>
+    Паттерн составлен по референсу оверсайз-рубашки · спицы 3–3,5 мм · Silver Reed SK 840 / SRP 60N<br>
+    Приятного вязания! 🧶
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      html.setAttribute('data-theme', 'dark');
+      toggle.textContent = '☀️';
+    } else {
+      html.removeAttribute('data-theme');
+      toggle.textContent = '🌙';
+    }
+
+    toggle.addEventListener('click', () => {
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        toggle.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        toggle.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  </script>
+</body>
+</html>

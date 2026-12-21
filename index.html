@@ -798,6 +798,15 @@ var CONTACT_URL = 'https://max.ru/join/1cp_q6IV-i0eSgtnLIATzLbnAsKBQO7DiXYJ9bv9h
 var IMAGES_PATH = 'images/';
 var IMAGE_EXT = '.jpg';
 
+function loadScript(src) {
+  const script = document.createElement('script');
+  script.src = src;
+  script.async = true; // или false, если важен порядок
+  document.body.appendChild(script);
+}
+
+loadScript('/projects/js/projects.js');
+
 
 
 var ICONS = {
@@ -1118,6 +1127,6 @@ window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(funct
 },160);},{passive:true});
 })();
 </script>
-<script src="/projects/ js/projects.js"></script>
+
 </body>
 </html>

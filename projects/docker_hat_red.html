@@ -1,192 +1,217 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="ru" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Красная шапка-докер: схема, описание, вязание</title>
+<title>Красная шапка-докер: схема, вязание, Silver Reed SK840/SRP60N</title>
 <style>
-:root{--c:#C8102E;--cd:#8f0a21;--bg:#14161a;--card:#1d2026;--tx:#eceef2;--mut:#9aa3b2;--ln:#2b303a;--ac:#ff5a6e}
+:root{--c:#C8102E;--cd:#8f0a21;--bg:#f4f5f7;--card:#fff;--tx:#1f232b;--mut:#6b7280;--ln:#e3e6eb;--ac:#b30d26;--soft:#eef0f4;--note:#fdf0f2;--sh:.15}
+html[data-theme=dark]{--bg:#14161a;--card:#1d2026;--tx:#eceef2;--mut:#9aa3b2;--ln:#2b303a;--ac:#ff5a6e;--soft:#262b33;--note:#2a2226;--sh:.4}
 *{box-sizing:border-box;margin:0}
 html,body{max-width:100%;overflow-x:hidden}
-body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px;transition:background .2s,color .2s}
 .wrap{max-width:1180px;margin:0 auto}
-h1{font-size:clamp(20px,4vw,30px);margin:4px 0 2px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+header div{min-width:0}
+h1{font-size:clamp(20px,4vw,30px)}
 h2{font-size:clamp(16px,2.6vw,20px);margin-bottom:8px;color:var(--ac)}
 h3{font-size:15px;margin:12px 0 4px}
-p.sub{color:var(--mut);margin-bottom:12px}
+.sub{color:var(--mut)}
+#theme{flex:none;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:7px 12px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;min-width:0}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;min-width:0;margin-bottom:12px}
+.grid>.card{margin-bottom:0}.grid{margin-bottom:12px}
 .full{grid-column:1/-1}
-svg{width:100%;height:auto;max-height:46vh;display:block}
+svg{width:100%;height:auto;max-height:44vh;display:block}
+svg .t{fill:var(--tx);font-family:system-ui;font-size:11px}
 .sw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.sw button{width:38px;height:38px;border-radius:50%;border:2px solid #fff3;cursor:pointer}
-.sw button.on{border-color:#fff;box-shadow:0 0 0 3px #fff4}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid #0003;cursor:pointer}
+.sw button.on{border-color:var(--tx);box-shadow:0 0 0 3px var(--ln)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tabs button{flex:1 1 150px;background:#262b33;color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 8px;cursor:pointer;font:inherit}
+.tabs button{flex:1 1 150px;background:var(--soft);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 8px;cursor:pointer;font:inherit}
 .tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
 .pane{display:none}.pane.on{display:block}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:5px 7px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:600}
-.tw{overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 ol,ul{padding-left:20px}li{margin:3px 0}
-.tag{display:inline-block;background:#2a2f38;border-radius:6px;padding:1px 7px;font-size:12px;color:var(--mut)}
-.note{background:#2a2226;border-left:3px solid var(--c);padding:8px 10px;border-radius:6px;margin-top:8px;font-size:13.5px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:#262b33;border-radius:20px;padding:3px 10px;font-size:13px}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}svg{max-height:none}body{padding:8px;font-size:14.5px}.card{padding:12px}}
+.note{background:var(--note);border-left:3px solid var(--c);padding:8px 10px;border-radius:6px;margin-top:8px;font-size:13.5px}
+.chip{display:inline-block;background:var(--soft);border-radius:20px;padding:3px 10px;font-size:13px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #0003}
+@media(max-width:820px){.grid,.g3{grid-template-columns:minmax(0,1fr)}svg{max-height:none}body{padding:8px;font-size:14.5px}.card{padding:12px}}
 </style></head><body><div class="wrap">
-<h1>Красная шапка-докер</h1>
-<p class="sub">Короткая шапка с высоким подворотом, резинка 2×2, слегка округлая макушка. Унисекс, обхват головы 54–58 см.</p>
+<header><div><h1>Красная шапка-докер</h1>
+<p class="sub">Короткая шапка с высоким подворотом, резинка 2×2 (на машине 1×1), округлая макушка. Унисекс, обхват головы 54–60 см.</p></div>
+<button id="theme" aria-label="Переключить тему">🌙 Тёмная</button></header>
 
 <div class="grid">
-<div class="card">
-<h2>Визуализация</h2>
-<svg viewBox="0 0 320 280" id="hat" role="img" aria-label="Шапка-докер">
+<div class="card"><h2>Визуализация</h2>
+<svg viewBox="0 0 320 280" role="img" aria-label="Шапка-докер">
 <defs>
-<pattern id="rib" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="var(--c)"/><rect x="0" width="3" height="10" fill="var(--cd)" opacity=".55"/><rect x="5" width="3" height="10" fill="#fff" opacity=".08"/></pattern>
-<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+<pattern id="rib" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="var(--c)"/><rect width="3" height="10" fill="var(--cd)" opacity=".55"/><rect x="5" width="3" height="10" fill="#fff" opacity=".1"/></pattern>
+<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
 <clipPath id="body"><path d="M40 170 C40 70 95 28 160 28 C225 28 280 70 280 170 Z"/></clipPath>
-<clipPath id="cuff"><path d="M32 168 L288 168 L284 232 Q160 246 36 232 Z"/></clipPath>
-</defs>
-<ellipse cx="160" cy="262" rx="105" ry="9" fill="#000" opacity=".35"/>
+<clipPath id="cuff"><path d="M32 168 L288 168 L284 232 Q160 246 36 232 Z"/></clipPath></defs>
+<ellipse cx="160" cy="262" rx="105" ry="9" fill="#000" style="opacity:var(--sh)"/>
 <g clip-path="url(#body)"><rect x="30" y="20" width="260" height="160" fill="url(#rib)"/><rect x="30" y="20" width="260" height="160" fill="url(#sh)"/></g>
 <g clip-path="url(#cuff)"><rect x="30" y="160" width="260" height="90" fill="url(#rib)"/><rect x="30" y="160" width="260" height="90" fill="url(#sh)"/></g>
 <path d="M32 168 L288 168" stroke="#000" stroke-opacity=".5" stroke-width="3"/>
 <path d="M36 232 Q160 246 284 232" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
-<g stroke="#fff" stroke-opacity=".65" stroke-width="1" fill="#fff" font-size="11" font-family="system-ui">
-<line x1="300" y1="168" x2="300" y2="232"/><text x="304" y="204" stroke="none" transform="rotate(90 304 204)" text-anchor="middle">подворот 8 см</text>
-<line x1="12" y1="28" x2="12" y2="232"/><text x="9" y="130" stroke="none" transform="rotate(-90 9 130)" text-anchor="middle">≈ 20 см</text></g>
+<g stroke="var(--mut)" stroke-width="1"><line x1="300" y1="168" x2="300" y2="232"/><line x1="12" y1="28" x2="12" y2="232"/></g>
+<text class="t" x="304" y="204" transform="rotate(90 304 204)" text-anchor="middle">подворот 8 см</text>
+<text class="t" x="9" y="130" transform="rotate(-90 9 130)" text-anchor="middle">≈ 20 см</text>
 </svg>
-<h3>Цвет красного</h3>
-<div class="sw" id="sw"></div>
-<div id="cname" class="chip" style="display:inline-block"></div>
-<div class="note" id="cnote"></div>
-</div>
+<h3>Цвет</h3><div class="sw" id="sw"></div>
+<span id="cname" class="chip"></span><div class="note" id="cnote"></div></div>
 
-<div class="card">
-<h2>Описание и размеры</h2>
+<div class="card"><h2>Описание</h2>
 <ul>
-<li>Силуэт: докер (мини-бини), высота после подворота около 20 см, посадка по лбу выше бровей.</li>
-<li>Фактура: резинка 2×2 по всей шапке, вертикальные рёбра сходятся к макушке.</li>
-<li>Подворот: 8 см, вяжется вместе с шапкой, отворачивается наружу.</li>
-<li>Обхват в готовом виде: ≈ 49–51 см в покое, тянется до 60 см.</li>
-<li>Расход пряжи: 55–70 г (≈ 200–260 м тонкой пряжи).</li>
-</ul>
-<h3>Схема (развёртка в покое)</h3>
+<li>Силуэт: докер (короткая бини), посадка по лбу чуть выше бровей, макушка без помпона.</li>
+<li>Фактура: резинка 2×2 по всей шапке, рёбра идут от подворота до макушки и сходятся в центре.</li>
+<li>Подворот: 8 см, вяжется вместе с шапкой и отворачивается наружу. Резинка двусторонняя, поэтому изнанка подворота не отличается от лица.</li>
+<li>Размеры в покое: обхват ≈ 49–51 см, высота ≈ 20 см. Резинка растягивается до 58–60 см.</li>
+<li>Расход: 55–70 г тонкой пряжи (≈ 200–260 м).</li>
+<li>Шов: на ручных вариантах шапка вяжется по кругу без шва, на машине шьётся боковой шов.</li></ul>
+<h3>Размеры</h3>
+<div class="tw"><table><tr><th>Обхват головы</th><th>54–56</th><th>56–58</th><th>58–60</th></tr>
+<tr><th>Руки, кашемир (п.)</th><td>120</td><td>128</td><td>136</td></tr>
+<tr><th>Руки, смесь (п.)</th><td>136</td><td>144</td><td>152</td></tr>
+<tr><th>Машина, кашемир (игл)</th><td>150</td><td>160</td><td>170</td></tr>
+<tr><th>Машина, смесь (игл)</th><td>160</td><td>170</td><td>180</td></tr></table></div>
+<div class="note">Числа петель на ручных размерах кратны 8, чтобы убавки делились на 8 клиньев поровну. Для кашемира на 120 п. клин получается 15 п., на 136 п. 17 п.</div></div></div>
+
+<div class="grid">
+<div class="card"><h2>Схема развёртки</h2>
 <svg viewBox="0 0 330 250" aria-label="Схема">
-<g fill="none" stroke="#9aa3b2" stroke-width="1.2" font-family="system-ui" font-size="11">
-<path d="M30 20 C30 20 60 10 90 10 L240 10 C270 10 300 20 300 20 L300 230 L30 230 Z" stroke="var(--c)" stroke-width="2"/>
-<line x1="30" y1="150" x2="300" y2="150" stroke-dasharray="5 4"/>
-<line x1="30" y1="95" x2="300" y2="95" stroke-dasharray="2 4"/>
-<g fill="#eceef2" stroke="none">
-<text x="165" y="60" text-anchor="middle">макушка: убавки 7 см</text>
-<text x="165" y="125" text-anchor="middle">тулья: прямо 21 см</text>
-<text x="165" y="195" text-anchor="middle">подворот (линия сгиба)</text>
-<text x="165" y="245" text-anchor="middle">ширина ½ обхвата ≈ 25 см · длина полотна 28 см</text></g>
-<line x1="315" y1="10" x2="315" y2="230" stroke="#9aa3b2"/>
-<text x="312" y="125" fill="#eceef2" stroke="none" transform="rotate(90 312 125)" text-anchor="middle">28 см</text>
-</g></svg>
-<h3>Схема крой макушки (8 клиньев)</h3>
-<svg viewBox="0 0 200 200" style="max-height:200px"><g fill="none" stroke="var(--c)" stroke-width="2">
-<circle cx="100" cy="100" r="88"/><g id="sp"></g></g>
-<circle cx="100" cy="100" r="5" fill="#fff"/><text x="100" y="196" fill="#eceef2" font-size="11" text-anchor="middle" font-family="system-ui">8 маркеров, убавки в каждом клине</text></svg>
-</div>
+<path d="M30 22 C30 22 60 10 90 10 L240 10 C270 10 300 22 300 22 L300 230 L30 230 Z" fill="none" stroke="var(--c)" stroke-width="2"/>
+<g fill="none" stroke="var(--mut)" stroke-width="1.2"><line x1="30" y1="150" x2="300" y2="150" stroke-dasharray="5 4"/><line x1="30" y1="95" x2="300" y2="95" stroke-dasharray="2 4"/><line x1="315" y1="10" x2="315" y2="230"/></g>
+<text class="t" x="165" y="60" text-anchor="middle">макушка: убавки 7 см</text>
+<text class="t" x="165" y="125" text-anchor="middle">тулья: прямо 21 см (с подворотом)</text>
+<text class="t" x="165" y="195" text-anchor="middle">подворот 8 см (сгиб выше)</text>
+<text class="t" x="165" y="245" text-anchor="middle">½ обхвата ≈ 25 см, полотно 28 см</text>
+<text class="t" x="312" y="125" transform="rotate(90 312 125)" text-anchor="middle">28 см</text></svg></div>
+<div class="card"><h2>Макушка и рисунок</h2>
+<div class="grid"><div><svg viewBox="0 0 200 200" style="max-height:200px"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--c)" stroke-width="2"/><g id="sp" stroke="var(--c)" stroke-width="2"></g><circle cx="100" cy="100" r="5" fill="var(--tx)"/><text class="t" x="100" y="196" text-anchor="middle">8 клиньев по маркерам</text></svg></div>
+<div><svg viewBox="0 0 160 120" style="max-height:200px" id="chart"></svg></div></div>
+<p class="sub" style="font-size:13px;margin-top:6px">Слева вид сверху на макушку, справа схема резинки 2×2: тёмные клетки лицевые, светлые изнаночные.</p></div></div>
 
-<div class="card full">
-<h2>Раскладка вязания</h2>
+<div class="card"><h2>Раскладка вязания</h2>
 <div class="tabs" id="tabs">
-<button class="on" data-p="p1">Руками: кашемир</button>
-<button data-p="p2">Руками: кашемир + меринос</button>
-<button data-p="p3">Машина 2 фонтуры: кашемир</button>
-<button data-p="p4">Машина 2 фонтуры: кашемир + меринос</button></div>
+<button class="on" data-p="p1">Руками: кашемир</button><button data-p="p2">Руками: кашемир + меринос</button>
+<button data-p="p3">SK840/SRP60N: кашемир</button><button data-p="p4">SK840/SRP60N: смесь</button></div>
 
-<div class="pane on" id="p1"><div class="grid">
-<div><h3>Материалы</h3>
-<table><tr><th>Пряжа</th><td>100% кашемир, 4-слойная/fingering, ≈ 400 м на 100 г, 2 мотка по 50 г</td></tr>
-<tr><th>Спицы</th><td>круговые 3,25 мм (40 см) и комплект чулочных/60 см для макушки; подворот на 3,0 мм по желанию</td></tr>
-<tr><th>Плотность</th><td>26 п. и 40 р. = 10 см, резинка 2×2 в покое</td></tr>
-<tr><th>Набор</th><td>128 п. (кратно 4) ≈ 49 см</td></tr>
-<tr><th>Расход</th><td>≈ 55–65 г</td></tr></table></div>
+<div class="pane on" id="p1"><div class="grid"><div><h3>Материалы</h3><table>
+<tr><th>Пряжа</th><td>100% кашемир, 2–4 слоя, fingering, ≈ 400 м на 100 г, 2 мотка по 50 г</td></tr>
+<tr><th>Спицы</th><td>круговые 3,25 мм (40 см), для макушки чулочные или длинный шнур. Для кромки можно 3,0 мм</td></tr>
+<tr><th>Плотность</th><td>26 п. и 40 р. на 10 см, резинка 2×2 в покое</td></tr>
+<tr><th>Набор</th><td>128 п. (размер 56–58) ≈ 49 см</td></tr>
+<tr><th>Расход</th><td>55–65 г</td></tr></table></div>
 <div><h3>Ход работы</h3><ol>
-<li>Набрать 128 п. эластичным набором (тубулярным или итальянским), замкнуть в кольцо без перекрута.</li>
-<li>Резинка 2×2 (2 лиц., 2 изн.) 84 круга ≈ 21 см (до начала убавок), сгиб подворота на 8 см от края.</li>
-<li>Убавки: поставить 8 маркеров через 16 п.</li>
-<li>Каждый второй круг перед каждым маркером вязать 2 п. вместе лиц. и далее продолжать резинку по рисунку. 14 кругов убавок, итого 28 кругов.</li>
-<li>Остаётся 16 п.: протянуть нить через петли дважды, затянуть, спрятать концы.</li>
-<li>Лёгкая влажная отпарка, подворот отвернуть.</li></ol></div></div>
-<div class="tw"><table><tr><th>Убавка №</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>…</td><td>14</td></tr><tr><th>Петель</th><td>120</td><td>112</td><td>104</td><td>96</td><td>88</td><td>80</td><td>72</td><td>64</td><td>…</td><td>16</td></tr></table></div></div>
+<li>Набрать 128 п. эластичным набором (итальянским или тубулярным), замкнуть в кольцо без перекрута, маркер начала круга.</li>
+<li>Резинка 2×2: 84 круга ≈ 21 см от набора до начала убавок. Сгиб подворота отметить ниткой на 8 см от края.</li>
+<li>Поставить 8 маркеров через 16 п.</li>
+<li>Убавки: на каждом втором круге перед каждым маркером 2 п. вместе лицевой, рисунок продолжать как видно по петлям. Всего 14 кругов убавок (28 кругов).</li>
+<li>Остаётся 16 п.: нить через петли дважды, затянуть, закрепить внутри.</li>
+<li>Блокировка и подворот.</li></ol></div></div>
+<div class="tw"><table><tr><th>Убавка</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>…</td><td>14</td></tr><tr><th>Петель</th><td>120</td><td>112</td><td>104</td><td>96</td><td>88</td><td>80</td><td>72</td><td>64</td><td>…</td><td>16</td></tr></table></div></div>
 
-<div class="pane" id="p2"><div class="grid">
-<div><h3>Материалы</h3>
-<table><tr><th>Пряжа</th><td>кашемир/меринос 30/70 или 50/50, fingering, 350–400 м на 100 г, 1–2 мотка</td></tr>
-<tr><th>Альтернатива</th><td>1 нить кашемира лейс + 1 нить мериноса 2/28 в сложении</td></tr>
-<tr><th>Спицы</th><td>круговые 3,0 мм, макушка 3,0 мм</td></tr>
-<tr><th>Плотность</th><td>28 п. и 34 р. = 10 см, резинка 2×2 в покое</td></tr>
-<tr><th>Набор</th><td>144 п. (кратно 8) ≈ 51 см</td></tr>
-<tr><th>Расход</th><td>≈ 60–70 г</td></tr></table></div>
+<div class="pane" id="p2"><div class="grid"><div><h3>Материалы</h3><table>
+<tr><th>Пряжа</th><td>кашемир/меринос 30/70 или 50/50, fingering, 350–400 м на 100 г, 1–2 мотка</td></tr>
+<tr><th>Вариант</th><td>1 нить кашемира лейс + 1 нить мериноса 2/28, вместе</td></tr>
+<tr><th>Спицы</th><td>круговые 3,0 мм (40 см), чулочные 3,0 мм</td></tr>
+<tr><th>Плотность</th><td>28 п. и 34 р. на 10 см, резинка 2×2 в покое</td></tr>
+<tr><th>Набор</th><td>144 п. (размер 56–58) ≈ 51 см</td></tr>
+<tr><th>Расход</th><td>60–70 г</td></tr></table></div>
 <div><h3>Ход работы</h3><ol>
 <li>Набрать 144 п. эластичным набором, замкнуть в кольцо.</li>
-<li>Резинка 2×2 72 круга ≈ 21 см, сгиб подворота на 8 см.</li>
+<li>Резинка 2×2 72 круга ≈ 21 см, сгиб подворота на 8 см от края.</li>
 <li>8 маркеров через 18 п.</li>
 <li>Убавки 1–8: на каждом втором круге по 8 п. (144 → 80), 16 кругов.</li>
 <li>Убавки 9–16: на каждом круге по 8 п. (80 → 16), 8 кругов.</li>
-<li>Стянуть 16 п., спрятать концы, отпарить.</li></ol></div></div>
-<div class="tw"><table><tr><th>Убавка №</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>…</td><td>16</td></tr><tr><th>Петель</th><td>136</td><td>128</td><td>120</td><td>112</td><td>104</td><td>96</td><td>88</td><td>80</td><td>72</td><td>…</td><td>16</td></tr></table></div></div>
+<li>Стянуть 16 п., закрепить, отпарить.</li></ol></div></div>
+<div class="tw"><table><tr><th>Убавка</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>…</td><td>16</td></tr><tr><th>Петель</th><td>136</td><td>128</td><td>120</td><td>112</td><td>104</td><td>96</td><td>88</td><td>80</td><td>72</td><td>…</td><td>16</td></tr></table></div></div>
 
-<div class="pane" id="p3"><div class="grid">
-<div><h3>Материалы и настройка</h3>
-<table><tr><th>Машина</th><td>стандартная 4,5 мм (например Brother KH-9xx + KR-850, Silver Reed SK280 + SRP60N)</td></tr>
-<tr><th>Пряжа</th><td>кашемир 2/28 Nm в одну нить на бобине, парафин не нужен, нить мягко натянуть</td></tr>
-<tr><th>Рисунок</th><td>полная резинка 1×1 (FNR), на лицевой стороне видны вертикальные рёбра</td></tr>
-<tr><th>Плотность</th><td>цель: 32 п. и 44 р. = 10 см в покое</td></tr>
-<tr><th>Игл</th><td>160 (80 на каждой фонтуре)</td></tr>
-<tr><th>Натяжение</th><td>ориентир MT 5–6, RT 5–6, уточнить образцом 15×15 см</td></tr></table></div>
+<div class="pane" id="p3"><div class="grid"><div><h3>Машина и пряжа</h3><table>
+<tr><th>Машина</th><td>Silver Reed SK840: электронная, 4,5 мм, 200 игл </td></tr>
+<tr><th>Рибберная приставка</th><td>SRP60N: 4,5 мм, 200 игл, поставляется под SK280/SK840 </td></tr>
+<tr><th>Пряжа</th><td>кашемир 2/28 Nm в одну нить на бобине. SK840 подходит для 3-слойной, 4-слойной и лёгкой DK-пряжи </td></tr>
+<tr><th>Рисунок</th><td>полная резинка 1×1 (FNR)</td></tr>
+<tr><th>Плотность (цель)</th><td>32 п. и 44 р. на 10 см в покое</td></tr>
+<tr><th>Игл</th><td>160 (по 80 на каждой фонтуре), 150/170 для других размеров</td></tr>
+<tr><th>Натяжение</th><td>ориентир MT 5–6, RT на 0–1 деление ниже. Точно только по образцу 15×15 см</td></tr></table></div>
 <div><h3>Ход работы</h3><ol>
-<li>Набор на 160 игл: рабочая нить, ряд вручную, затем нить-распускалка.</li>
-<li>Вязать резинку 1×1 FNR около 132 рядов (≈ 30 см) без прибавок.</li>
-<li>Сгиб подворота на 8 см от начала, отметить цветной нитью.</li>
-<li>Последние 2 ряда: на одну фонтуру перекинуть петли с другой, чтобы все 160 п. оказались на 80 иглах.</li>
-<li>Снять петли на ткань, продеть нить через все петли, стянуть макушку, закрепить.</li>
-<li>Сшить боковой шов мерным швом (матрасный шов), пропарить.</li></ol></div></div>
-<div class="note">Макушку на машине удобнее стягивать, чем убавлять, так круглая форма достигается ровно за счёт сборки петель.</div></div>
+<li>Установить SRP60N, поднять рибберные иглы, подобрать натяжение по образцу.</li>
+<li>Набор на 160 иглах для резинки 1×1: гребёнка и нить-распускалка, несколько рядов рабочей нити.</li>
+<li>Вязать полную резинку 1×1 около 132 рядов (≈ 30 см), груз на гребёнке.</li>
+<li>На 35-м ряду (≈ 8 см) вставить контрастную нить: это линия сгиба подворота.</li>
+<li>Последние 2 ряда: перенести петли с рибберной фонтуры на основную.</li>
+<li>Снять петли на отрезок нити, протянуть и стянуть макушку.</li>
+<li>Сшить боковой шов матрасным швом. Первые 8 см сшивайте с обратной стороны, чтобы шов спрятался в подвороте.</li></ol></div></div>
+<div class="note">Макушка стягивается в сборку, а не убавляется: на двух фонтурах так проще и ровнее.</div></div>
 
-<div class="pane" id="p4"><div class="grid">
-<div><h3>Материалы и настройка</h3>
-<table><tr><th>Машина</th><td>двухфонтурная стандартная 4,5 мм</td></tr>
-<tr><th>Пряжа</th><td>смесь кашемир/меринос 2/28–2/30 Nm, 1 нить, либо кашемир 2/28 + меринос 2/28 вместе через одну бобину</td></tr>
-<tr><th>Рисунок</th><td>резинка 1×1 FNR</td></tr>
-<tr><th>Плотность</th><td>цель: 34 п. и 46 р. = 10 см в покое</td></tr>
-<tr><th>Игл</th><td>170 (85 + 85), ширина ≈ 50 см</td></tr>
-<tr><th>Натяжение</th><td>ориентир MT 4–5, RT 4–5, меньше, чем для чистого кашемира; уточнить образцом</td></tr></table></div>
+<div class="pane" id="p4"><div class="grid"><div><h3>Машина и пряжа</h3><table>
+<tr><th>Машина</th><td>Silver Reed SK840 + SRP60N, 4,5 мм, по 200 игл на фонтуре </td></tr>
+<tr><th>Пряжа</th><td>кашемир/меринос 2/28–2/30 Nm, 1 нить, либо кашемир 2/28 + меринос 2/28 через одну бобину</td></tr>
+<tr><th>Рисунок</th><td>полная резинка 1×1 (FNR)</td></tr>
+<tr><th>Плотность (цель)</th><td>34 п. и 46 р. на 10 см в покое</td></tr>
+<tr><th>Игл</th><td>170 (по 85 на каждой фонтуре)</td></tr>
+<tr><th>Натяжение</th><td>ориентир MT 4–5, RT на 0–1 ниже, чем у кашемира. Уточнить образцом</td></tr></table></div>
 <div><h3>Ход работы</h3><ol>
-<li>Набор на 170 игл с нитью-распускалкой.</li>
+<li>Набор на 170 игл с гребёнкой и нитью-распускалкой.</li>
 <li>Резинка 1×1 FNR около 138 рядов (≈ 30 см).</li>
-<li>Сгиб подворота на 8 см, отметка цветной нитью.</li>
-<li>Два ряда переноса петель на одну фонтуру, снять на ткань, стянуть макушку.</li>
-<li>Сшить шов, пропарить, подворот отвернуть.</li></ol></div></div>
-<div class="note">Смесь с мериносом держит форму лучше чистого кашемира, а шапка меньше вытягивается на висках.</div></div>
+<li>Контрастная нить на 37-м ряду (≈ 8 см), сгиб подворота.</li>
+<li>Перенос рибберных петель на основную фонтуру, снять на нить, стянуть макушку.</li>
+<li>Шов сшить так же, как в варианте для кашемира, пропарить.</li></ol></div></div>
+<div class="note">Смесь с мериносом лучше держит форму, а подворот меньше распускается и вытягивается на висках.</div></div>
 </div>
 
-<div class="card full">
-<h2>Пряжа и цвет</h2>
-<div class="tw"><table><tr><th>Вариант</th><th>Состав</th><th>Плотность</th><th>Для чего</th></tr>
-<tr><td>Cascade MeriKash</td><td>меринос + кашемир</td><td>28 п. / 10 см в резинке 2×2</td><td>ручное, средний бюджет</td></tr>
-<tr><td>Julie Asselin Fino</td><td>меринос 75, кашемир 15, шёлк 10; 370 м / 115 г</td><td>28 п. / 10 см</td><td>ручное, глубокие красные оттенки</td></tr>
-<tr><td>Gauge Dye Works MCN Fingering</td><td>меринос 70% + кашемир + нейлон; 370 м</td><td>28 п. / 10 см</td><td>ручное, износостойкое</td></tr>
-<tr><td>Чистый кашемир 2/28 Nm</td><td>100% кашемир</td><td>цель для машины 32 п. / 10 см</td><td>машинное, максимум мягкости</td></tr></table></div>
+<div class="card"><h2>Пряжа и цвет</h2>
+<div class="tw"><table><tr><th>Пряжа</th><th>Состав</th><th>Плотность</th><th>Применение</th></tr>
+<tr><td>Cascade MeriKash</td><td>меринос + кашемир</td><td>28 п. / 10 см в резинке 2×2 </td><td>ручное, средний бюджет</td></tr>
+<tr><td>Julie Asselin Fino</td><td>меринос 75, кашемир 15, шёлк 10; 370 м / 115 г </td><td>около 28 п. / 10 см</td><td>ручное, глубокие красные оттенки</td></tr>
+<tr><td>Gauge Dye Works MCN Fingering</td><td>меринос, кашемир, нейлон </td><td>около 28 п. / 10 см</td><td>ручное, износостойкое</td></tr>
+<tr><td>Чистый кашемир 2/28 Nm</td><td>100% кашемир</td><td>32 п. / 10 см (цель для машины)</td><td>машина, ручное в сложении</td></tr>
+<tr><td>Кашемир/меринос 2/28–2/30</td><td>смесь 30/70 или 50/50</td><td>34 п. / 10 см (цель для машины)</td><td>машина, лучшая форма</td></tr></table></div>
 <h3>Оттенки красного</h3>
-<div class="chips"><span class="chip">классический красный</span><span class="chip">мак</span><span class="chip">бордо</span><span class="chip">кирпичный</span><span class="chip">вишнёвый</span><span class="chip">рубин</span></div>
-<div class="note">Кашемир берёт глубокие красные тона мягче, чем меринос, поэтому в смеси оттенок выглядит чуть ярче. Перед вязанием свяжите образец и сверьте цвет при дневном свете.</div>
+<div class="tw"><table id="ctab"><tr><th>Цвет</th><th>Подтон</th><th>С чем носить</th></tr></table></div></div>
+
+<div class="card"><h2>Уход за изделием</h2>
+<div class="grid g3"><div><h3>Стирка</h3><ul>
+<li>Сначала прочитать ярлык на пряже или изделии .</li>
+<li>Ручная стирка в прохладной воде, около 30 °C, мягкое средство для шерсти и кашемира.</li>
+<li>Не тереть и не выкручивать, воду отжать лёгким нажатием.</li></ul></div>
+<div><h3>Сушка</h3><ul>
+<li>Расправить на сухом полотенце, придать форму, сушить плашмя .</li>
+<li>Держать вдали от батареи и прямого нагрева .</li>
+<li>Не вешать мокрую шапку: кашемир вытягивается.</li></ul></div>
+<div><h3>Хранение и катышки</h3><ul>
+<li>Хранить сложенной в хлопковом мешке или коробке, не на крючке.</li>
+<li>Катышки снимать расчёской для кашемира или триммером, не отрывать руками.</li>
+<li>Подворот расправлять после носки, чтобы линия сгиба не заломиналась.</li></ul></div></div></div>
+<p class="sub" style="font-size:13px">Плотности и расход рассчитаны ориентировочно, настройки машины даны как стартовые. Свяжите образец и подберите натяжение под свою пряжу.</p>
 </div>
-</div></div>
 <script>
-const cols=[["Классический красный","#C8102E","#8f0a21","Чистый тёплый красный, подходит к тёмному пальто и джинсам."],["Мак","#E0301E","#a01c10","Яркий, ближе к оранжевому, лучше на светлой коже."],["Бордо","#7A1426","#4f0b18","Глубокий, универсальный, хорошо скрывает загрязнения."],["Кирпичный","#A63A2B","#6e2219","Мягкий приглушённый, хорош в сочетании с серым и хаки."],["Вишнёвый","#8E1B3A","#5c0f23","Холодный красный с розовым подтоном, элегантный."],["Рубин","#9B111E","#650a13","Насыщенный и плотный, выглядит дорого на кашемире."]];
-const sw=document.getElementById('sw');
-cols.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c[1];b.title=c[0];b.onclick=()=>set(i);sw.appendChild(b)});
-function set(i){const c=cols[i];document.documentElement.style.setProperty('--c',c[1]);document.documentElement.style.setProperty('--cd',c[2]);
+const cols=[["Классический красный","#C8102E","#8f0a21","Чистый тёплый красный, подходит к тёмному пальто и джинсам.","нейтральный тёплый","чёрное, графит, тёмно-синий, джинса"],
+["Мак","#E0301E","#a01c10","Яркий, ближе к оранжевому, лучше на светлой коже.","тёплый, оранжевый","серый, беж, хаки"],
+["Бордо","#7A1426","#4f0b18","Глубокий и универсальный, хорошо скрывает загрязнения.","глубокий, винный","чёрное, оливковое, верблюжье"],
+["Кирпичный","#A63A2B","#6e2219","Мягкий приглушённый, хорош с серым и хаки.","землистый","серый, хаки, джинса"],
+["Вишнёвый","#8E1B3A","#5c0f23","Холодный красный с розовым подтоном, элегантный.","холодный, ягодный","чёрное, серый, тёмно-синий"],
+["Рубин","#9B111E","#650a13","Насыщенный и плотный, на кашемире выглядит дорого.","плотный, чистый","нейтральные тона, белый, серый"]];
+const sw=document.getElementById('sw'),ct=document.getElementById('ctab');
+cols.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c[1];b.title=c[0];b.onclick=()=>set(i);sw.appendChild(b);
+ct.insertAdjacentHTML('beforeend',`<tr><td><span class="dot" style="background:${c[1]}"></span>${c[0]}</td><td>${c[4]}</td><td>${c[5]}</td></tr>`)});
+function set(i){const c=cols[i],r=document.documentElement.style;r.setProperty('--c',c[1]);r.setProperty('--cd',c[2]);
 document.getElementById('cname').textContent=c[0]+' '+c[1];document.getElementById('cnote').textContent=c[3];
 [...sw.children].forEach((b,j)=>b.classList.toggle('on',j==i))}
 set(0);
 let s='';for(let a=0;a<8;a++){const r=a*Math.PI/4;s+=`<line x1="100" y1="100" x2="${100+88*Math.cos(r)}" y2="${100+88*Math.sin(r)}"/>`}
 document.getElementById('sp').innerHTML=s;
+let g='';for(let y=0;y<8;y++)for(let x=0;x<12;x++){const k=(x%4)<2;g+=`<rect x="${x*13+2}" y="${y*13+2}" width="12" height="12" fill="${k?'var(--c)':'var(--soft)'}" stroke="var(--ln)"/>`}
+document.getElementById('chart').innerHTML=g;
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on')});
+const tb=document.getElementById('theme'),root=document.documentElement;
+function th(t){root.dataset.theme=t;tb.textContent=t=='dark'?'☀️ Светлая':'🌙 Тёмная';try{localStorage.setItem('theme',t)}catch(e){}}
+let st=null;try{st=localStorage.getItem('theme')}catch(e){}
+th(st||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.onclick=()=>th(root.dataset.theme=='dark'?'light':'dark');
 </script></body></html>

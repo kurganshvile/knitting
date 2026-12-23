@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Добавить проект · zhestkaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F7F7F7; --line:#E8E8E8; --line-strong:#D0D0D0;
+  --ink:#0A0A0A; --ink-soft:#555555; --ink-muted:#8A8A8A;
+  --disp:'Unbounded','Futura','Century Gothic',sans-serif;
+  --body:'Manrope','Segoe UI',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;padding:40px 20px;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:640px;margin:0 auto;}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(24px,4vw,32px);margin-bottom:32px;letter-spacing:-.01em;}
+.form-group{margin-bottom:20px;}
+label{display:block;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px;}
+input[type="text"],input[type="number"],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:4px;color:var(--ink);font-family:var(--body);font-size:14px;padding:12px 16px;transition:.2s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);}
+textarea{min-height:100px;resize:vertical;}
+.file-input-wrap{border:2px dashed var(--line-strong);border-radius:4px;padding:24px;text-align:center;cursor:pointer;transition:.2s;position:relative;}
+.file-input-wrap:hover{border-color:var(--ink);background:var(--bg-soft);}
+.file-input-wrap input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.file-input-wrap .hint{font-size:13px;color:var(--ink-muted);}
+.file-input-wrap .file-name{font-size:14px;color:var(--ink);font-weight:500;margin-top:8px;}
+.btn{cursor:pointer;border:none;font-family:var(--body);font-weight:500;border-radius:999px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 28px;margin-top:12px;font-size:14px;background:var(--ink);color:var(--bg);}
+.btn:hover{background:var(--ink-soft);}
+.btn:disabled{opacity:0.5;cursor:not-allowed;}
+.message{margin-top:20px;padding:16px;border-radius:4px;font-size:14px;display:none;}
+.message.success{background:#F0F9F4;color:#2A7A3A;border:1px solid #C6E6D0;display:block;}
+.message.error{background:#FDF2F2;color:#C83939;border:1px solid #F5C6C6;display:block;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:640px){.grid-2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Добавить новый проект</h1>
+  <form id="uploadForm">
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="id">ID проекта (латиница, без пробелов)</label>
+        <input type="text" id="id" name="id" placeholder="например: fisherman_sweater" required>
+      </div>
+      <div class="form-group">
+        <label for="title">Название</label>
+        <input type="text" id="title" name="title" placeholder="Свитер с высоким горлом" required>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="category">Категория</label>
+        <select id="category" name="category">
+          <option value="Свитеры">Свитеры</option><option value="Худи">Худи</option>
+          <option value="Кардиганы">Кардиганы</option><option value="Шапки">Шапки</option>
+          <option value="Шарфы">Шарфы</option><option value="Варежки">Варежки</option>
+          <option value="Носки">Носки</option><option value="Пледы">Пледы</option>
+          <option value="Игрушки">Игрушки</option><option value="Аксессуары">Аксессуары</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="type">Тип (для иконки)</label>
+        <select id="type" name="type">
+          <option value="sweater">Свитер</option><option value="hoodie">Худи</option>
+          <option value="scarf">Шарф</option><option value="hat">Шапка</option>
+          <option value="socks">Носки</option><option value="blanket">Плед</option>
+          <option value="mittens">Варежки</option><option value="toy">Игрушка</option>
+          <option value="bag">Сумка</option><option value="cardigan">Кардиган</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="status">Статус</label>
+        <select id="status" name="status">
+          <option value="done">Готово</option><option value="wip" selected>В работе</option><option value="plan">Схема</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="palette">Цвета палитры (HEX, через запятую)</label>
+        <input type="text" id="palette" name="palette" value="#3E3E3E, #E0A43B, #F2EAD9">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="yarn">Пряжа</label>
+        <input type="text" id="yarn" name="yarn" value="Меринос aran, 200 м / 100 г">
+      </div>
+      <div class="form-group">
+        <label for="size">Размер</label>
+        <input type="text" id="size" name="size" value="S–XXL">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="difficulty">Сложность (1-5)</label>
+        <input type="number" id="difficulty" name="difficulty" min="1" max="5" value="3">
+      </div>
+      <div class="form-group">
+        <label for="hours">Часы работы</label>
+        <input type="number" id="hours" name="hours" value="20">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="tags">Теги (через запятую)</label>
+      <input type="text" id="tags" name="tags" placeholder="араны, косы, унисекс, горло">
+    </div>
+
+    <div class="form-group">
+      <label for="desc">Краткое описание</label>
+      <textarea id="desc" name="desc" placeholder="Вязание на спицах из вспушённого мериноса..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="note">Заметки по уходу</label>
+      <textarea id="note" name="note" placeholder="Стирка 30°, сушить горизонтально."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>HTML файл проекта</label>
+      <div class="file-input-wrap">
+        <input type="file" id="html_file" name="html_file" accept=".html" required>
+        <div class="hint">Нажмите или перетащите файл сюда</div>
+        <div class="file-name" id="htmlFileName"></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Превью проекта (изображение)</label>
+      <div class="file-input-wrap">
+        <input type="file" id="image_file" name="image_file" accept="image/*" required>
+        <div class="hint">Нажмите или перетащите изображение сюда</div>
+        <div class="file-name" id="imageFileName"></div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn" id="submitBtn">Сохранить проект</button>
+    <div class="message" id="message"></div>
+  </form>
+</div>
+
+<script>
+const form = document.getElementById('uploadForm');
+const msg = document.getElementById('message');
+const submitBtn = document.getElementById('submitBtn');
+
+document.getElementById('html_file').addEventListener('change', function() {
+  document.getElementById('htmlFileName').textContent = this.files[0] ? this.files[0].name : '';
+});
+document.getElementById('image_file').addEventListener('change', function() {
+  document.getElementById('imageFileName').textContent = this.files[0] ? this.files[0].name : '';
+});
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  msg.className = 'message';
+  msg.style.display = 'none';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Загрузка...';
+
+  try {
+    const response = await fetch('upload.php', { method: 'POST', body: new FormData(form) });
+    const result = await response.json();
+    
+    if (result.success) {
+      msg.className = 'message success';
+      msg.textContent = result.message + ' Файлы сохранены в projects/ и images/';
+      form.reset();
+      document.getElementById('htmlFileName').textContent = '';
+      document.getElementById('imageFileName').textContent = '';
+    } else {
+      throw new Error(result.error || 'Неизвестная ошибка');
+    }
+  } catch (error) {
+    msg.className = 'message error';
+    msg.textContent = 'Ошибка: ' + error.message;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Сохранить проект';
+  }
+});
+</script>
+</body>
+</html>

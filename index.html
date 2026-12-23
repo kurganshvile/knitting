@@ -788,7 +788,7 @@ footer b{color:var(--ink);font-family:var(--disp);font-weight:500}
     <a class="btn primary" id="dOrder" href="#">Открыть проект</a>
   </div>
 </aside>
-
+<script type="module" src="/projects/ js/projects.js"></script>
 <script>
 (function(){
 "use strict";
@@ -801,23 +801,7 @@ var IMAGE_EXT = '.jpg';
 
 
 var PROJECTS = [
-  {id:'women_oversize_shirt_yoke',title:'Женская рубашка оверсайз V4 низкое плечо',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязание на спицах 3–3,5 мм из вспушённого мериноса или кашемира. Приспущенное плечо, нагрудный карман, воротник и планки на пуговицах',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
-  {id:'oversized_shirt_pattern',title:'Женская рубашка оверсайз V3 низкое плечо',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязание на спицах 3–3,5 мм из вспушённого мериноса или кашемира. Приспущенное плечо, нагрудный карман, воротник и планки на пуговицах',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
-  {id:'oversized-shirt-pattern',title:'Женская рубашка оверсайз V2',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязание на спицах 3–3,5 мм из вспушённого мериноса или кашемира. Приспущенное плечо, нагрудный карман, воротник и планки на пуговицах',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
-  {id:'women_oversize_shirt_machine',title:'Женская рубашка оверсайз',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязание на спицах 3–3,5 мм из вспушённого мериноса или кашемира. Приспущенное плечо, нагрудный карман, воротник и планки на пуговицах',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
-  {id:'fisherman_sweater_low',title:'Свитер с низким горлом',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязаное худи со спущенным плечом, карманом-кенгуру и капюшоном на кулиске. Шнур с металлическими эглетами.',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
-  {id:'scarf_check',title:'Шарф в клетку',category:'Свитеры',type:'sweater',pattern:'cable',palette:['#EDE3CE','#D8CBB4','#C8A96A'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:4,hours:52,grams:820,date:'2026-11-18',status:'done',tags:['араны','косы','унисекс','горло'],featured:true,desc:'Классика Аранских островов: центральная коса, жгуты и соты, двойное высокое горло. Скошенное плечо, прямой корпус.',note:'Блокировка паром обязательна — иначе косы «плывут». Стирка 30°, сушить горизонтально.'},
-  {id:'hoodie-graphite',title:'Худи с утяжками',category:'Худи',type:'hoodie',pattern:'stock',palette:['#3E3E3E','#2A2F33','#E0A43B'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'4,5–5 мм',size:'S–XXL',difficulty:3,hours:44,grams:780,date:'2026-12-04',status:'wip',tags:['капюшон','утяжки','кенгуру','оверсайз'],desc:'Вязаное худи со спущенным плечом, карманом-кенгуру и капюшоном на кулиске. Шнур с металлическими эглетами.',note:'Отверстия кулиски укрепить обметкой. Шнур стирать отдельно.'},
-  {id:'burberry-scarf',title:'Шарф в крупную клетку',category:'Шарфы',type:'scarf',pattern:'check',palette:['#4B5320','#C8A96A','#7B2D26'],yarn:'Меринос DK, 250 м / 100 г',gauge:'22 п × 28 р / 10 см',needles:'3,5–4 мм',size:'30 × 180 см',difficulty:2,hours:26,grams:320,date:'2026-10-22',status:'done',tags:['клетка','олива','жаккард','бахрома'],desc:'Тёмная олива, широкая кэмел-линия и тонкий винный оверчек. Бахрома из двух цветов, полая резинка по краям.',note:'Протяжки жаккарда закреплять каждые 3–4 п. Блокировка паром.'},
-  {id:'storm-cardigan',title:'Кардиган «Шторм»',category:'Кардиганы',type:'cardigan',pattern:'rib',palette:['#22384A','#16222e','#9CC5C9'],yarn:'Шерсть worsted, 220 м / 100 г',gauge:'20 п × 26 р / 10 см',needles:'4 мм',size:'S–XL',difficulty:3,hours:38,grams:690,date:'2026-09-30',status:'done',tags:['резинка','пуговицы','море'],desc:'Плотная резинка 2×2, планка на деревянных пуговицах, глубокий карман. Держит форму и не растягивается.',note:'Пуговицы пришивать с подкладной — резинка тянет.'},
-  {id:'docker_hat_red',title:'Шапка-докер меринос',category:'Шапки',type:'hat',pattern:'rib',palette:['#A65A3A','#8f4a2e','#F2EAD9'],yarn:'Меринос DK, 250 м / 100 г',gauge:'22 п × 30 р / 10 см',needles:'3,5 мм',size:'54–60 см',difficulty:1,hours:8,grams:110,date:'2026-12-10',status:'done',tags:['бини','резинка','помпон','быстро'],desc:'Короткая шапка с высоким подворотом, резинка 2×2, слегка округлая макушка. Унисекс, обхват головы 54–58 см.',note:'Кашемир берёт глубокие красные тона мягче, чем меринос, поэтому в смеси оттенок выглядит чуть ярче. Перед вязанием свяжите образец и сверьте цвет при дневном свете.'},
-  {id:'fairisle-mittens',title:'Варежки с норвежским узором',category:'Варежки',type:'mittens',pattern:'fairisle',palette:['#22384A','#F2EAD9','#B4432F'],yarn:'Шерсть sport, 300 м / 100 г',gauge:'26 п × 32 р / 10 см',needles:'3 мм',size:'S–L',difficulty:4,hours:16,grams:140,date:'2026-11-02',status:'done',tags:['жаккард','звезда','зима','норвегия'],desc:'Восьмиконечная звезда по кругу, плотный жаккард в две нити, подкладка-резинка на запястье.',note:'Жаккард тянет полотно — брать спицы на полразмера больше.'},
-  {id:'oat-blanket',title:'Плед «Овсяный»',category:'Пледы',type:'blanket',pattern:'honeycomb',palette:['#D8CBB4','#C4B49A','#A8977A'],yarn:'Меринос chunky, 100 м / 100 г',gauge:'14 п × 20 р / 10 см',needles:'6–7 мм',size:'130 × 180 см',difficulty:2,hours:60,grams:1600,date:'2026-08-14',status:'done',tags:['соты','плед','диван','тепло'],desc:'Крупные соты, кайма платочной вязкой, кисти по углам. Тяжёлый, тёплый, живёт на диване.',note:'Стирка вручную в ванне, сушить на решётке — вес большой.'},
-  {id:'wave-socks',title:'Носки «Морская волна»',category:'Носки',type:'socks',pattern:'stripe',palette:['#2F6D6A','#9CC5C9','#F2EAD9'],yarn:'Носочная шерсть, 420 м / 100 г',gauge:'30 п × 40 р / 10 см',needles:'2,5 мм',size:'36–45',difficulty:3,hours:12,grams:100,date:'2026-11-26',status:'done',tags:['полоски','пятка-бумеранг','носочная'],desc:'Полосы шириной в четыре ряда, пятка-бумеранг, мысок закрыт кеттлевкой. Не сбиваются в сапогах.',note:'Усиленная пятка: добавлять нейлоновую нить.'},
-  {id:'sheep-toy',title:'Овечка-меринос',category:'Игрушки',type:'toy',pattern:'stock',palette:['#F2EAD9','#D8CBB4','#3E3E3E'],yarn:'Хлопок DK, 250 м / 100 г',gauge:'22 п × 28 р / 10 см',needles:'3 мм / крючок 3',size:'22 см',difficulty:2,hours:10,grams:90,date:'2026-12-15',status:'wip',tags:['амигуруми','овечка','детям','подарок'],desc:'Маскот мастерской: кудрявая шерсть петельками, вышитая мордочка, набивка холлофайбер.',note:'Глаза вышиты — безопасно для малышей.'},
-  {id:'market-bag',title:'Сумка-авоська',category:'Аксессуары',type:'bag',pattern:'lace',palette:['#C8A96A','#A8894F','#7B2D26'],yarn:'Хлопок DK, 250 м / 100 г',gauge:'22 п × 28 р / 10 см',needles:'3,5 мм',size:'40 × 38 см',difficulty:2,hours:14,grams:220,date:'2026-07-19',status:'done',tags:['ажур','хлопок','рынок','лето'],desc:'Ажурная сетка на хлопке, кожаные ручки, держит до 8 кг. Складывается в карман.',note:'Хлопок садится на 3% — стирать до сборки ручек.'},
-  {id:'fisherman_sweater_pocket_highneck',title:'Свитер с высоким горлом',category:'Худи',type:'hoodie',pattern:'half',palette:['#4B5320','#3a4119','#F2EAD9'],yarn:'Меринос aran, 200 м / 100 г',gauge:'18 п × 24 р / 10 см',needles:'5 мм',size:'M–XXL',difficulty:3,hours:46,grams:810,date:'2026-10-08',status:'plan',tags:['полуфанг','олива','накладные карманы'],desc:'Полуфанг на двухфонтурной машине, накладные карманы, крем-шнур. Схема готова, ждём пряжу.',note:'Полуфанг даёт двойную плотность — расход выше обычного.'},
-  {id:'moss-scarf',title:'Шарф мшистым рисом',category:'Шарфы',type:'scarf',pattern:'moss',palette:['#7B2D26','#5f2019','#C8A96A'],yarn:'Альпака DK, 250 м / 100 г',gauge:'22 п × 28 р / 10 см',needles:'4 мм',size:'26 × 170 см',difficulty:1,hours:18,grams:260,date:'2026-06-11',status:'done',tags:['рис','альпака','винный','мягкий'],desc:'Мшистый рис не закручивается по краям — шарф лежит ровно без блокировки. Альпака даёт лёгкий ореол.',note:'Альпака тянется: сушить строго горизонтально.'}
+
 ];
 
 var ICONS = {
@@ -1130,7 +1114,27 @@ document.addEventListener('keydown',function(e){
 });
 
 var yearEl=$('#year');if(yearEl)yearEl.textContent=new Date().getFullYear();
-buildChips();stats();render();renderHero();
+   function initApp() {
+     buildChips();
+     stats();
+     render();
+     renderHero();
+   }
+
+   // Загружаем актуальный список проектов из JSON
+   fetch('projects.json')
+     .then(response => {
+       if (!response.ok) throw new Error('Файл projects.json не найден');
+       return response.json();
+     })
+     .then(data => {
+       PROJECTS = data;
+       initApp();
+     })
+     .catch(err => {
+       console.warn('Не удалось загрузить projects.json, используется резервный список.', err);
+       initApp();
+     });
 
 var rt=null;
 window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){

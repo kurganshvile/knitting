@@ -53,8 +53,7 @@ svg{display:block}
 
 /* ---------- header ---------- */
 .header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
-  padding:13px 20px;border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  padding:13px 20px;border-bottom:1px solid var(--line);background:var(--bg);}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .mark{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .mark svg{width:19px;height:19px}
@@ -154,6 +153,8 @@ svg{display:block}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .stack{display:grid;gap:8px}
 .hint{font-size:12px;color:var(--muted);padding:8px 0;line-height:1.6}
+.storage{border:1px solid var(--line);padding:10px 12px;font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:10px}
+.storage b{color:var(--fg);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;display:block;margin-bottom:4px}
 .theme-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0}
 .theme-row span{font-size:14px;font-weight:600}
 .switch{position:relative;width:44px;height:24px;flex:0 0 auto}
@@ -187,6 +188,8 @@ svg{display:block}
 .j-tools{padding:14px 20px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .j-tools .line{display:flex;gap:8px}
 .jsel{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:600}
+.jchip{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.jchip input{margin:0;width:14px;height:14px;accent-color:var(--fg)}
 .j-list{flex:1;overflow-y:auto;padding:0 20px 26px}
 .jmonth{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:baseline;
   gap:10px;padding:15px 0 9px;border-bottom:1px solid var(--fg)}
@@ -204,6 +207,9 @@ svg{display:block}
 .jtopic{font-size:calc(var(--fs-body) + 1px);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.28}
 .jpreview{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jtags{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.jtags svg{width:13px;height:13px}
+.jtags .tg{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);padding:2px 7px}
 .jacts{display:flex;gap:6px;flex:0 0 auto}
 .jbody{display:none;padding:0 0 16px 96px}
 .jentry.open .jbody{display:block;animation:rise .24s both}
@@ -215,12 +221,50 @@ svg{display:block}
 .jfoot .acts{display:flex;gap:6px}
 .jempty{padding:46px 10px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
 .jempty .acts{display:flex;justify-content:center;margin-top:16px}
-.fta{width:100%;min-height:190px;resize:vertical;padding:12px;border:1px solid var(--line);background:var(--bg);font-size:15px;line-height:1.6}
+.fta{width:100%;min-height:170px;resize:vertical;padding:12px;border:1px solid var(--line);background:var(--bg);font-size:15px;line-height:1.6}
 .fta:focus{border-color:var(--fg);outline:none}
 .ta-meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin-top:6px}
 .date-line{display:flex;gap:8px;align-items:center}
 .date-line .fc{flex:1;min-width:0}
 .frow-date{display:grid;grid-template-columns:190px 1fr;gap:12px}
+
+/* ---------- photos ---------- */
+.ph-zone{border:1px dashed var(--line);padding:12px;transition:border-color .15s,background .15s}
+.ph-zone.over{border-color:var(--fg);background:var(--soft)}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.ph-cell{position:relative;border:1px solid var(--line);aspect-ratio:1/1;overflow:hidden;background:var(--soft)}
+.ph-cell img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph-cell .kill{position:absolute;top:0;right:0;width:24px;height:24px;background:var(--inv-bg);color:var(--inv-fg);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.ph-cell:hover .kill,.ph-cell:focus-within .kill{opacity:1}
+.ph-cell .kill svg{width:12px;height:12px}
+.ph-cell .stamp{position:absolute;left:0;bottom:0;right:0;background:rgba(0,0,0,.62);color:#fff;font-size:9px;font-weight:700;letter-spacing:.06em;padding:3px 5px;pointer-events:none}
+.ph-add{width:100%;margin-top:8px;padding:11px;border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px}
+.ph-add:hover{background:var(--soft)}
+.ph-add svg{width:15px;height:15px}
+.ph-empty{font-size:12px;color:var(--muted);text-align:center;padding:10px 0 2px;line-height:1.6}
+.ph-strip{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px}
+.ph-strip button{flex:0 0 auto;width:74px;height:74px;border:1px solid var(--line);overflow:hidden;padding:0}
+.ph-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-busy{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--muted);margin-top:8px}
+.ph-busy .bar{flex:1;height:4px;background:var(--track);overflow:hidden}
+.ph-busy .bar i{display:block;height:100%;background:var(--fg);width:0;transition:width .25s}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.94);display:none;flex-direction:column}
+.lb.show{display:flex}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;color:#fff;border-bottom:1px solid rgba(255,255,255,.16)}
+.lb-top .t{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.lb-top .s{font-size:11px;color:rgba(255,255,255,.6);margin-top:4px;word-break:break-all}
+.lb-top .acts{display:flex;gap:8px}
+.lb .ibtn{border-color:rgba(255,255,255,.28);color:#fff}
+.lb .ibtn:hover{background:rgba(255,255,255,.14)}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0;position:relative}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid rgba(255,255,255,.2)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4)}
+.lb-nav:hover{background:rgba(255,255,255,.16)}
+.lb-nav.prev{left:10px}.lb-nav.next{right:10px}
+.lb-nav svg{width:18px;height:18px}
+.lb-foot{padding:12px 18px calc(12px + env(safe-area-inset-bottom));color:rgba(255,255,255,.66);font-size:11.5px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.16)}
 
 /* ---------- modals ---------- */
 .overlay{position:fixed;inset:0;z-index:60;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:16px}
@@ -263,7 +307,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
 .prev .pfill{display:block;height:100%;border-radius:99px}
 .imp-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
 
-/* ---------- drop / toast / veil ---------- */
+/* ---------- drop / toast / veil / stage ---------- */
 .drop{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:var(--scrim);pointer-events:none}
 .drop.show{display:flex}
 .drop .card{background:var(--bg);border:2px dashed var(--fg);padding:34px 44px;text-align:center}
@@ -271,45 +315,18 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
 .drop .card b{font-size:16px}
 .drop .card p{font-size:12.5px;color:var(--muted);margin-top:6px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
-  background:var(--inv-bg);color:var(--inv-fg);font-size:13px;font-weight:600;padding:11px 16px;z-index:100;
+  background:var(--inv-bg);color:var(--inv-fg);font-size:13px;font-weight:600;padding:11px 16px;z-index:2147483600;
   opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 28px);display:flex;align-items:center;gap:14px;text-align:left;}
 .toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 .toast button{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-#pdfVeil{position:fixed;inset:0;z-index:9990;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.veil-box{text-align:center;padding:20px}
+#pdfStage{position:absolute;left:0;top:0;width:794px;background:#fff;z-index:2147483646;display:none}
+#pdfStage.build{display:block}
+#pdfVeil{position:fixed;inset:0;z-index:2147483647;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.veil-box{text-align:center;padding:20px;max-width:340px}
 .veil-box b{display:block;font-size:15px;font-weight:800}
-.veil-box span{display:block;font-size:12px;color:var(--muted);margin-top:7px}
+.veil-box span{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}
 .sq-spin{width:34px;height:34px;border:2px solid var(--line);border-top-color:var(--fg);margin:0 auto 18px;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* ---------- PDF ---------- */
-#pdf-report{display:none;background:#fff;color:#111;width:794px;padding:44px 46px;font-family:'Inter','Segoe UI',Arial,sans-serif}
-#pdf-report.build{display:block;position:absolute;left:0;top:0;z-index:9980}
-.pdf-title{font-size:22px;font-weight:800;letter-spacing:-.01em}
-.pdf-sub{font-size:12px;color:#8a8a8a;margin-top:6px}
-.pdf-rule{border:none;border-top:2px solid #111;margin:16px 0 24px}
-.pdf-stats{display:flex;gap:12px;margin-bottom:26px}
-.pdf-stat{flex:1;border:1px solid #e3e3e3;padding:14px 10px;text-align:center}
-.pdf-stat .v{font-size:25px;font-weight:800}
-.pdf-stat .l{font-size:9px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.13em;margin-top:6px}
-.pdf-h{font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#666;margin:26px 0 10px}
-.pdf-charts{display:flex;gap:26px;align-items:flex-start}
-.pdf-chart{width:338px}
-.pdf-chart .cap{font-size:12px;font-weight:700;margin-bottom:8px}
-.pdf-table{width:100%;border-collapse:collapse;font-size:11.5px}
-.pdf-table th{font-size:9px;text-transform:uppercase;letter-spacing:.11em;color:#8a8a8a;text-align:left;padding:8px;border-bottom:2px solid #111}
-.pdf-table td{padding:8px;border-bottom:1px solid #e8e8e8;vertical-align:middle}
-.pdf-table td.cat{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.025em;line-height:1.25}
-.pdf-table tr{page-break-inside:avoid}
-.pdf-avoid{page-break-inside:avoid;break-inside:avoid}
-.pbar{display:inline-block;width:64px;height:6px;background:#ececec;border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:8px}
-.pfill{display:block;height:100%;border-radius:99px}
-.pdf-jentry{padding:11px 0;border-bottom:1px solid #e8e8e8}
-.pdf-jhead{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
-.pdf-jdate{font-size:11.5px;font-weight:800;flex:0 0 88px}
-.pdf-jtopic{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.3}
-.pdf-jtext{font-size:11.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;padding-left:100px;color:#222}
-.pdf-foot{margin-top:26px;font-size:10px;color:#9a9a9a;border-top:1px solid #e8e8e8;padding-top:10px}
 
 @media (max-width:640px){
   :root{--fs-body:14.5px;--fs-cat:18px;--fs-cat-sm:16px}
@@ -334,10 +351,42 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
   .jdate{flex:0 0 78px}
   .jbody{padding-left:0}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .ph-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+</style>
+<style id="pdfStyles">
+#pdf-report{background:#fff;color:#111;width:794px;padding:44px 46px;font-family:'Inter','Segoe UI',Arial,sans-serif}
+.pdf-title{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.pdf-sub{font-size:12px;color:#8a8a8a;margin-top:6px}
+.pdf-rule{border:none;border-top:2px solid #111;margin:16px 0 24px}
+.pdf-stats{display:flex;gap:12px;margin-bottom:26px}
+.pdf-stat{flex:1;border:1px solid #e3e3e3;padding:14px 10px;text-align:center}
+.pdf-stat .v{font-size:25px;font-weight:800}
+.pdf-stat .l{font-size:9px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.13em;margin-top:6px}
+.pdf-h{font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#666;margin:26px 0 10px}
+.pdf-charts{display:flex;gap:26px;align-items:flex-start}
+.pdf-chart{width:338px}
+.pdf-chart .cap{font-size:12px;font-weight:700;margin-bottom:8px}
+.pdf-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.pdf-table th{font-size:9px;text-transform:uppercase;letter-spacing:.11em;color:#8a8a8a;text-align:left;padding:8px;border-bottom:2px solid #111}
+.pdf-table td{padding:8px;border-bottom:1px solid #e8e8e8;vertical-align:middle}
+.pdf-table td.cat{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.025em;line-height:1.25}
+.pbar{display:inline-block;width:64px;height:6px;background:#ececec;border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.pfill{display:block;height:100%;border-radius:99px}
+.pdf-jentry{padding:12px 0;border-bottom:1px solid #e8e8e8}
+.pdf-jhead{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
+.pdf-jdate{font-size:11.5px;font-weight:800;flex:0 0 88px}
+.pdf-jtopic{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.3}
+.pdf-jtext{font-size:11.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;padding-left:100px;color:#222}
+.pdf-jphotos{display:flex;flex-wrap:wrap;gap:8px;padding-left:100px;margin-top:9px}
+.pdf-jphotos figure{width:158px;margin:0}
+.pdf-jphotos img{width:158px;height:112px;object-fit:cover;display:block;border:1px solid #dcdcdc}
+.pdf-jphotos figcaption{font-size:8.5px;color:#8a8a8a;margin-top:3px;letter-spacing:.04em}
+.pdf-jmore{font-size:9.5px;color:#8a8a8a;padding-left:100px;margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
+.pdf-foot{margin-top:26px;font-size:10px;color:#9a9a9a;border-top:1px solid #e8e8e8;padding-top:10px}
 </style>
 </head>
 <body>
@@ -393,6 +442,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
         <option value="old">Сначала старые</option>
         <option value="topic">По теме А–Я</option>
       </select>
+      <label class="jchip" title="Показать только записи с фотографиями"><input type="checkbox" id="jPhotoOnly"><span data-icon="clip"></span>Фото</label>
     </div>
     <button class="btn solid block" id="jNewBtn"><span data-icon="plus"></span>Новая запись</button>
   </div>
@@ -434,13 +484,19 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
       <span>Журнал в PDF-отчёте</span>
       <label class="switch"><input type="checkbox" id="pdfJournalSwitch" checked aria-label="Журнал в PDF-отчёте"><span class="sl"></span></label>
     </div>
+    <div class="theme-row" style="margin-top:10px">
+      <span>Фотографии в PDF-отчёте</span>
+      <label class="switch"><input type="checkbox" id="pdfPhotoSwitch" checked aria-label="Фотографии в PDF-отчёте"><span class="sl"></span></label>
+    </div>
+    <div class="storage" id="storageInfo"></div>
 
     <div class="sect">Отчёт и данные</div>
     <div class="grid2">
       <button class="btn" id="pdfBtn" onclick="generatePDF()"><span data-icon="pdf"></span>PDF-отчёт</button>
-      <button class="btn" onclick="exportJSON()"><span data-icon="down"></span>Экспорт JSON</button>
+      <button class="btn" id="printBtn" onclick="printReport()"><span data-icon="print"></span>Печать</button>
     </div>
     <div class="stack" style="margin-top:8px">
+      <button class="btn block" onclick="exportJSON()"><span data-icon="down"></span>Экспорт задач — task.json</button>
       <button class="btn block" onclick="triggerImport('__file__')"><span data-icon="up"></span>Импорт файла — Excel / CSV / JSON</button>
     </div>
     <div class="hint">Принимает .xlsx, .xls, .csv и .json. Файл можно просто перетащить на страницу. Импорт в отдельную категорию — кнопка ⬆ у категории ниже.</div>
@@ -528,16 +584,27 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
             <input id="entryTopic" class="fc" type="text" placeholder="Например: Первый снегопад — выезд бригады" autocomplete="off">
           </div>
         </div>
-        <div class="fg" style="margin-bottom:0">
+        <div class="fg">
           <label>Текст записи</label>
           <textarea id="entryText" class="fta" placeholder="Что сделано, что выявлено, какие решения приняты…"></textarea>
           <div class="ta-meta"><span id="entryStats">0 слов · 0 знаков</span><span id="entryStamp"></span></div>
+        </div>
+        <div class="fg" style="margin-bottom:0">
+          <label>Фотографии · <span id="phLabel">0</span></label>
+          <div class="ph-zone" id="phZone">
+            <div class="ph-grid" id="phGrid"></div>
+            <div class="ph-empty" id="phEmpty">Перетащите снимки сюда, вставьте из буфера (Ctrl+V) или выберите файлы.</div>
+            <button type="button" class="ph-add" id="phAdd"><span data-icon="image"></span>Добавить фото</button>
+            <input type="file" id="phInput" accept="image/*" multiple hidden>
+          </div>
+          <div class="ph-busy" id="phBusy" hidden><span id="phBusyText">Обработка…</span><span class="bar"><i id="phBar"></i></span></div>
+          <div class="hint" id="phHint"></div>
         </div>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn" id="entryDeleteBtn" style="margin-right:auto;display:none" onclick="deleteFromEntryModal()"><span data-icon="trash"></span>Удалить</button>
         <button type="button" class="btn" onclick="closeEntryModal()">Отмена</button>
-        <button type="submit" class="btn solid">Сохранить</button>
+        <button type="submit" class="btn solid" id="entrySaveBtn">Сохранить</button>
       </div>
     </form>
   </div>
@@ -558,11 +625,32 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
   </div>
 </div>
 
+<!-- ===== просмотр фото ===== -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <div class="lb-top">
+    <div style="min-width:0">
+      <div class="t" id="lbTitle">Фото</div>
+      <div class="s" id="lbPath"></div>
+    </div>
+    <div class="acts">
+      <button class="ibtn" id="lbDown" title="Скачать оригинал"><span data-icon="down"></span></button>
+      <button class="ibtn" id="lbDel" title="Удалить фото"><span data-icon="trash"></span></button>
+      <button class="ibtn" id="lbClose" title="Закрыть (Esc)"><span data-icon="x"></span></button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-nav prev" id="lbPrev" aria-label="Предыдущее фото"><span data-icon="chevL"></span></button>
+    <img id="lbImg" alt="Фотография записи журнала">
+    <button class="lb-nav next" id="lbNext" aria-label="Следующее фото"><span data-icon="chevR"></span></button>
+  </div>
+  <div class="lb-foot"><span id="lbMeta"></span><span id="lbCount"></span></div>
+</div>
+
 <div class="drop" id="dropOverlay">
   <div class="card">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-    <b>Отпустите файл</b>
-    <p>.xlsx · .xls · .csv · .json</p>
+    <b id="dropTitle">Отпустите файл</b>
+    <p id="dropSub">.xlsx · .xls · .csv · .json</p>
   </div>
 </div>
 
@@ -570,7 +658,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
   <div class="veil-box">
     <div class="sq-spin"></div>
     <b>Формирование PDF-отчёта</b>
-    <span>Собираем сводку, графики, таблицы и журнал…</span>
+    <span id="veilStep">Собираем сводку, графики, таблицы и журнал…</span>
   </div>
 </div>
 
@@ -579,35 +667,39 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--fg);
 <div class="toast" id="toast"></div>
 
 <!-- ===== PDF ===== -->
-<div id="pdf-report">
-  <div class="pdf-title">Зимние работы 26–27 — отчёт по проекту</div>
-  <div class="pdf-sub" id="pdfSub"></div>
-  <hr class="pdf-rule">
-  <div class="pdf-stats pdf-avoid">
-    <div class="pdf-stat"><div class="v" id="pTotal">0</div><div class="l">Всего задач</div></div>
-    <div class="pdf-stat"><div class="v" id="pDone">0</div><div class="l">Завершено</div></div>
-    <div class="pdf-stat"><div class="v" id="pAvg">0%</div><div class="l">Общий прогресс</div></div>
-    <div class="pdf-stat"><div class="v" id="pCats">0</div><div class="l">Категорий</div></div>
+<div id="pdfStage">
+  <div id="pdf-report">
+    <div>
+      <div class="pdf-title">Зимние работы 26–27 — отчёт по проекту</div>
+      <div class="pdf-sub" id="pdfSub"></div>
+      <hr class="pdf-rule">
+    </div>
+    <div class="pdf-stats">
+      <div class="pdf-stat"><div class="v" id="pTotal">0</div><div class="l">Всего задач</div></div>
+      <div class="pdf-stat"><div class="v" id="pDone">0</div><div class="l">Завершено</div></div>
+      <div class="pdf-stat"><div class="v" id="pAvg">0%</div><div class="l">Общий прогресс</div></div>
+      <div class="pdf-stat"><div class="v" id="pCats">0</div><div class="l">Категорий</div></div>
+    </div>
+    <div class="pdf-charts">
+      <div class="pdf-chart"><div class="cap">Статус задач</div><canvas id="chStatus" width="338" height="240"></canvas></div>
+      <div class="pdf-chart"><div class="cap">Прогресс по категориям</div><canvas id="chCats" width="338" height="240"></canvas></div>
+    </div>
+    <div class="pdf-h" data-pdf-keep>Сводка по категориям</div>
+    <table class="pdf-table">
+      <thead><tr><th>Категория</th><th style="width:64px">Задач</th><th style="width:84px">Завершено</th><th style="width:150px">Средний прогресс</th></tr></thead>
+      <tbody id="pdfCatsBody"></tbody>
+    </table>
+    <div class="pdf-h" data-pdf-keep>Детализация задач</div>
+    <table class="pdf-table">
+      <thead><tr><th style="width:170px">Категория</th><th>Задача</th><th style="width:96px">Срок</th><th style="width:128px">Прогресс</th></tr></thead>
+      <tbody id="pdfTasksBody"></tbody>
+    </table>
+    <div id="pdfJournalSection" data-pdf-split hidden>
+      <div class="pdf-h" data-pdf-keep id="pdfJournalHead">Журнал работ</div>
+      <div id="pdfJournalBody" data-pdf-split></div>
+    </div>
+    <div class="pdf-foot" id="pdfFoot"></div>
   </div>
-  <div class="pdf-charts pdf-avoid">
-    <div class="pdf-chart"><div class="cap">Статус задач</div><canvas id="chStatus" width="338" height="240"></canvas></div>
-    <div class="pdf-chart"><div class="cap">Прогресс по категориям</div><canvas id="chCats" width="338" height="240"></canvas></div>
-  </div>
-  <div class="pdf-h">Сводка по категориям</div>
-  <table class="pdf-table">
-    <thead><tr><th>Категория</th><th style="width:64px">Задач</th><th style="width:84px">Завершено</th><th style="width:150px">Средний прогресс</th></tr></thead>
-    <tbody id="pdfCatsBody"></tbody>
-  </table>
-  <div class="pdf-h">Детализация задач</div>
-  <table class="pdf-table">
-    <thead><tr><th style="width:170px">Категория</th><th>Задача</th><th style="width:96px">Срок</th><th style="width:128px">Прогресс</th></tr></thead>
-    <tbody id="pdfTasksBody"></tbody>
-  </table>
-  <div id="pdfJournalSection" hidden>
-    <div class="pdf-h" id="pdfJournalHead">Журнал работ</div>
-    <div id="pdfJournalBody"></div>
-  </div>
-  <div class="pdf-foot" id="pdfFoot"></div>
 </div>
 
 <script>
@@ -621,10 +713,14 @@ trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 
 down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
 up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
 pdf:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+print:'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
 folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>',
 file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
 book:'<path d="M4 3h13a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V3z"/><path d="M4 17h15"/><line x1="8" y1="7" x2="15" y2="7"/><line x1="8" y1="11" x2="13" y2="11"/>',
-copy:'<rect x="9" y="9" width="12" height="12"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+clip:'<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+image:'<rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+chevL:'<polyline points="15 18 9 12 15 6"/>',
+chevR:'<polyline points="9 18 15 12 9 6"/>',
 snow:'<path d="M12 2v20M4 6l16 12M20 6L4 18"/>'
 };
 const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n]+'</svg>';
@@ -650,9 +746,11 @@ const DEMO_JOURNAL=[
  {date:'2026-12-29',topic:'Итоги недели 22–29 декабря',text:'Кровля корпуса А очищена на 80%, корпус Б — доступ ограничен наледью.\nПосыпка дорожек выполняется по графику, расход в норме.\nУтепление наружных труб — 45%, мешают морозы ниже -22.\nНа неделю 30.12–05.01: завершить водостоки корпуса Б, закрыть порыв на К2–К3, добрать реагенты до 6 т.'}
 ];
 let tasks=[],categories=[],journal=[],filter='Все',sortMode='default',query='',drawerQuery='',serverMode=false;
-let jSearch='',jSort='new',jMonth='all',jOpenId=null;
+let jSearch='',jSort='new',jMonth='all',jOpenId=null,jPhotoOnly=false;
 let imp=null,undoState=null,jUndoState=null,chStatus=null,chCats=null;
 let persistTimer=null,jPersistTimer=null,toastTimer=null,pdfBusy=false;
+let entryPhotos=[],entryRemoved=[],entryObjUrls=[],entrySaving=false;
+let lb={list:[],i:0,entryId:null,fromModal:false};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -663,7 +761,6 @@ const fillClass=p=>p>=100?'high':(p<40?'low':'mid');
 const fillColor=p=>p>=100?'#16a34a':(p<40?'#dc2626':'#f59e0b');
 const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y;};
 const MONTHS=['ЯНВАРЬ','ФЕВРАЛЬ','МАРТ','АПРЕЛЬ','МАЙ','ИЮНЬ','ИЮЛЬ','АВГУСТ','СЕНТЯБРЬ','ОКТЯБРЬ','НОЯБРЬ','ДЕКАБРЬ'];
-const MONTHS_FULL=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const WD=['ВС','ПН','ВТ','СР','ЧТ','ПТ','СБ'];
 const WD_FULL=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 const dateObj=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
@@ -677,6 +774,10 @@ const avg=a=>a.length?Math.round(a.reduce((s,t)=>s+t.progress,0)/a.length):0;
 const nextId=()=>tasks.reduce((m,t)=>Math.max(m,t.id),0)+1;
 const jNextId=()=>journal.reduce((m,e)=>Math.max(m,e.id),0)+1;
 const clampPct=n=>Math.max(0,Math.min(100,Math.round(n)));
+const fmtTime=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+const fmtStamp=ts=>{const d=new Date(ts);return fmtDate(iso(d.getFullYear(),d.getMonth()+1,d.getDate()))+' '+fmtTime(ts);};
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
+const photoCount=()=>journal.reduce((s,e)=>s+(e.photos?e.photos.length:0),0);
 
 /* ================= нормализация ================= */
 function iso(y,m,d){if(!(y>=1900&&y<2200&&m>=1&&m<=12&&d>=1&&d<=31))return'';return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
@@ -709,6 +810,15 @@ function cleanStored(r){
   if(!title)return null;
   return{id:Number(r.id)||0,category:String(r.category??'Без категории').trim()||'Без категории',title,progress:normProgress(r.progress),dueDate:normDate(r.dueDate)};
 }
+function cleanPhoto(p){
+  if(!p||typeof p!=='object')return null;
+  const url=String(p.url??p.src??p.data??'').trim();
+  if(!url)return null;
+  return{id:String(p.id||('p'+Math.random().toString(36).slice(2,9))),
+    name:String(p.name||'фото.jpg'),url,path:String(p.path||''),
+    added:Number(p.added)||Date.now(),w:Number(p.w)||0,h:Number(p.h)||0,
+    size:Number(p.size)||0,local:!!p.local||url.startsWith('data:')};
+}
 function cleanEntry(r){
   if(!r||typeof r!=='object')return null;
   const date=normDate(r.date??r.day??r['Дата'])||todayStr();
@@ -717,7 +827,8 @@ function cleanEntry(r){
   if(!topic&&text)topic=text.split('\n')[0].slice(0,70);
   if(!topic&&!text)return null;
   if(!topic)topic='Без темы';
-  return{id:Number(r.id)||0,date,topic,text,created:Number(r.created)||Date.now(),updated:Number(r.updated)||Date.now()};
+  const photos=Array.isArray(r.photos)?r.photos.map(cleanPhoto).filter(Boolean):[];
+  return{id:Number(r.id)||0,date,topic,text,photos,created:Number(r.created)||Date.now(),updated:Number(r.updated)||Date.now()};
 }
 
 /* ================= данные ================= */
@@ -746,9 +857,17 @@ async function loadData(){
     if(p.sort)sortMode=p.sort;
     if(p.jSort)jSort=p.jSort;
     if(p.pdfJournal===false)$('pdfJournalSwitch').checked=false;
+    if(p.pdfPhotos===false)$('pdfPhotoSwitch').checked=false;
     if(p.filter&&(p.filter==='Все'||allCategories().includes(p.filter)))filter=p.filter;
   }catch(e){}
   $('sortSel').value=sortMode;$('jSort').value=jSort;
+  renderStorageInfo();
+}
+function renderStorageInfo(){
+  const n=photoCount();
+  $('storageInfo').innerHTML=serverMode
+    ? '<b>Хранилище фото</b>Серверный режим. Снимки пишутся в папку <b style="display:inline;font-size:11.5px">pictures/</b> и раскладываются по подпапкам даты добавления, имя файла начинается со времени добавления. Всего фото: '+n+'.'
+    : '<b>Хранилище фото</b>Автономный режим. Снимки сжимаются и хранятся в браузере (localStorage), всего: '+n+'. Запустите <b style="display:inline;font-size:11.5px">server.py</b> — фото будут сохраняться в папку pictures/ по датам и времени.';
 }
 function persist(){
   try{localStorage.setItem(TKEY,JSON.stringify(tasks));localStorage.setItem(CKEY,JSON.stringify(categories));}catch(e){}
@@ -763,7 +882,8 @@ function persist(){
   }
 }
 function persistJournal(){
-  try{localStorage.setItem(JKEY,JSON.stringify(journal));}catch(e){}
+  try{localStorage.setItem(JKEY,JSON.stringify(journal));}
+  catch(e){toast('Хранилище браузера переполнено — удалите часть фото или включите сервер');}
   if(serverMode){
     clearTimeout(jPersistTimer);
     jPersistTimer=setTimeout(async()=>{
@@ -771,20 +891,21 @@ function persistJournal(){
       catch(e){toast('Сервер недоступен — журнал сохранён локально');}
     },150);
   }
+  renderStorageInfo();
 }
-function savePrefs(){try{localStorage.setItem(PKEY,JSON.stringify({sort:sortMode,filter,jSort,pdfJournal:$('pdfJournalSwitch').checked}));}catch(e){}}
+function savePrefs(){try{localStorage.setItem(PKEY,JSON.stringify({sort:sortMode,filter,jSort,pdfJournal:$('pdfJournalSwitch').checked,pdfPhotos:$('pdfPhotoSwitch').checked}));}catch(e){}}
 
 /* ================= undo / toast ================= */
 function snapshot(){undoState={tasks:tasks.map(t=>({...t})),categories:[...categories],filter};}
 function undo(){if(!undoState)return;tasks=undoState.tasks;categories=undoState.categories;filter=undoState.filter;undoState=null;persist();renderAll();toast('Действие отменено');}
-function jSnapshot(){jUndoState=journal.map(e=>({...e}));}
+function jSnapshot(){jUndoState=journal.map(e=>({...e,photos:(e.photos||[]).map(p=>({...p}))}));}
 function jUndo(){if(!jUndoState)return;journal=jUndoState;jUndoState=null;persistJournal();renderJournal();toast('Действие отменено');}
 function toast(msg,actionLabel,actionFn){
   const t=$('toast');t.innerHTML='';
   const span=document.createElement('span');span.textContent=msg;t.appendChild(span);
   if(actionLabel&&actionFn){const b=document.createElement('button');b.textContent=actionLabel;b.onclick=()=>{t.classList.remove('show');actionFn();};t.appendChild(b);}
   t.classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),actionLabel?6000:2600);
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),actionLabel?6000:3000);
 }
 function download(content,name,mime){
   const blob=new Blob([content],{type:mime});
@@ -869,7 +990,7 @@ function renderTasks(){
 }
 function seedDemo(){
   snapshot();tasks=DEMO_TASKS.map(x=>({...x}));categories=[...DEMO_CATS];persist();renderAll();
-  if(!journal.length){journal=DEMO_JOURNAL.map((x,i)=>({...x,id:i+1,created:Date.now(),updated:Date.now()}));persistJournal();renderJournal();}
+  if(!journal.length){journal=DEMO_JOURNAL.map((x,i)=>({...x,id:i+1,photos:[],created:Date.now(),updated:Date.now()}));persistJournal();renderJournal();}
   toast('Пример загружен','Отменить',undo);
 }
 
@@ -896,6 +1017,7 @@ function renderTaskList(){
 /* ================= журнал ================= */
 function jVisible(){
   let a=journal.slice();
+  if(jPhotoOnly)a=a.filter(e=>e.photos&&e.photos.length);
   if(jMonth!=='all')a=a.filter(e=>e.date.slice(0,7)===jMonth);
   const q=jSearch.trim().toLowerCase();
   if(q)a=a.filter(e=>e.topic.toLowerCase().includes(q)||e.text.toLowerCase().includes(q)||fmtDate(e.date).includes(q));
@@ -914,15 +1036,15 @@ function renderJournal(){
 function renderJournalList(){
   const list=jVisible(),today=todayStr(),box=$('jList');
   $('jFabCount').textContent=journal.length;
-  $('jCount').textContent=(list.length===journal.length)?plural(journal.length,'запись','записи','записей'):(list.length+' из '+journal.length);
+  $('jCount').textContent=(list.length===journal.length?plural(journal.length,'запись','записи','записей'):list.length+' из '+journal.length)+' · фото '+photoCount();
   const last=journal.slice().sort((a,b)=>a.date<b.date?1:-1)[0];
   $('jHeadSub').textContent=journal.length?('последняя запись · '+fmtDate(last.date)):'записи по датам';
   if(!journal.length){
-    box.innerHTML='<div class="jempty">Журнал пуст.<br>Создайте первую запись — дата, тема и текст, как в блокноте.'+
+    box.innerHTML='<div class="jempty">Журнал пуст.<br>Создайте первую запись — дата, тема, текст и фотографии.'+
       '<div class="acts"><button class="btn solid" onclick="openEntryModal()">'+icon('plus')+'Новая запись</button></div></div>';
     return;
   }
-  if(!list.length){box.innerHTML='<div class="jempty">Ничего не найдено.<br>Измените запрос или выберите другой месяц.</div>';return;}
+  if(!list.length){box.innerHTML='<div class="jempty">Ничего не найдено.<br>Измените запрос, месяц или отключите фильтр «Фото».</div>';return;}
   let h='',curGroup=null,i=0;
   list.forEach(e=>{
     const g=jSort==='topic'?'topic':e.date.slice(0,7);
@@ -934,17 +1056,21 @@ function renderJournalList(){
     const isToday=e.date===today;
     const preview=e.text?e.text.replace(/\n+/g,' · '):'Без текста';
     const words=e.text?e.text.trim().split(/\s+/).filter(Boolean).length:0;
+    const ph=e.photos||[];
     h+='<article class="jentry'+(jOpenId===e.id?' open':'')+'" data-entry="'+e.id+'" style="--i:'+Math.min(i,12)+'">'+
       '<div class="jrow" data-id="'+e.id+'" role="button" tabindex="0" aria-expanded="'+(jOpenId===e.id)+'">'+
         '<div class="jdate"><b>'+fmtDate(e.date)+'</b><span'+(isToday?' class="today"':'')+'>'+(isToday?'сегодня':weekday(e.date))+'</span></div>'+
-        '<div class="jmain"><div class="jtopic">'+esc(upper(e.topic))+'</div><div class="jpreview">'+esc(preview)+'</div></div>'+
+        '<div class="jmain"><div class="jtopic">'+esc(upper(e.topic))+'</div><div class="jpreview">'+esc(preview)+'</div>'+
+          (ph.length?'<div class="jtags"><span class="tg">'+icon('clip')+ph.length+' фото</span></div>':'')+
+        '</div>'+
         '<div class="jacts">'+
           '<button class="ibtn" data-jedit="'+e.id+'" title="Редактировать запись" aria-label="Редактировать">'+icon('edit')+'</button>'+
           '<button class="ibtn" data-jdel="'+e.id+'" title="Удалить запись" aria-label="Удалить">'+icon('trash')+'</button>'+
         '</div>'+
       '</div>'+
       '<div class="jbody"><div class="jtext">'+esc(e.text||'—')+'</div>'+
-        '<div class="jmeta"><span>'+plural(words,'слово','слова','слов')+' · '+e.text.length+' знаков</span>'+
+        (ph.length?'<div class="ph-strip">'+ph.map((p,pi)=>'<button data-jphoto="'+e.id+':'+pi+'" title="'+esc(p.name)+'"><img src="'+esc(p.url)+'" alt="'+esc(p.name)+'" loading="lazy"></button>').join('')+'</div>':'')+
+        '<div class="jmeta"><span>'+plural(words,'слово','слова','слов')+' · '+e.text.length+' знаков'+(ph.length?' · '+ph.length+' фото':'')+'</span>'+
         '<button class="mini" data-jcopy="'+e.id+'">Копировать</button></div>'+
       '</div></article>';
     i++;
@@ -964,39 +1090,148 @@ function closeJournal(){
   syncLock();
 }
 function toggleJournal(){$('journalPanel').classList.contains('show')?closeJournal():openJournal();}
+
+/* ================= фото: обработка ================= */
+function loadImgEl(src){
+  return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('не удалось прочитать изображение'));i.src=src;});
+}
+async function compressImage(file,maxSide,quality){
+  let src=null,bmp=null,img=null;
+  try{ if(window.createImageBitmap) bmp=await createImageBitmap(file); }catch(e){ bmp=null; }
+  if(!bmp){ src=URL.createObjectURL(file); img=await loadImgEl(src); }
+  const w=bmp?bmp.width:img.naturalWidth, h=bmp?bmp.height:img.naturalHeight;
+  if(!w||!h){ if(src)URL.revokeObjectURL(src); throw new Error('пустое изображение'); }
+  const k=Math.min(1,maxSide/Math.max(w,h));
+  const cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
+  const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);
+  ctx.drawImage(bmp||img,0,0,cw,ch);
+  if(bmp&&bmp.close)bmp.close();
+  if(src)URL.revokeObjectURL(src);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',quality));
+  if(!blob)throw new Error('не удалось сжать изображение');
+  return{blob,w:cw,h:ch};
+}
+const blobToDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('ошибка чтения'));r.readAsDataURL(b);});
+function baseName(n){return String(n||'photo').replace(/\.[^.]+$/,'').slice(0,60)||'photo';}
+
+async function addPhotos(files){
+  const imgs=[...files].filter(f=>f&&/^image\//.test(f.type||'')||/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name||''));
+  if(!imgs.length){toast('Не найдено изображений');return;}
+  if(entryPhotos.length+imgs.length>40){toast('Не более 40 фото на запись');return;}
+  const maxSide=serverMode?2000:1280, q=serverMode?.86:.72;
+  $('phBusy').hidden=false;$('phAdd').disabled=true;
+  let ok=0,fail=0;
+  for(let i=0;i<imgs.length;i++){
+    $('phBusyText').textContent='Обработка '+(i+1)+' из '+imgs.length+'…';
+    $('phBar').style.width=Math.round(i/imgs.length*100)+'%';
+    try{
+      const{blob,w,h}=await compressImage(imgs[i],maxSide,q);
+      const url=URL.createObjectURL(blob);entryObjUrls.push(url);
+      entryPhotos.push({id:'tmp'+Date.now()+'_'+i,name:baseName(imgs[i].name)+'.jpg',url,path:'',
+        added:Date.now(),w,h,size:blob.size,local:!serverMode,pending:true,_blob:blob});
+      ok++;
+    }catch(e){fail++;}
+    renderPhotoGrid();
+    await wait(0);
+  }
+  $('phBar').style.width='100%';
+  await wait(220);
+  $('phBusy').hidden=true;$('phAdd').disabled=false;$('phBar').style.width='0';
+  renderPhotoGrid();
+  toast(fail?('Добавлено фото: '+ok+', пропущено: '+fail):('Добавлено фото: '+ok));
+}
+function renderPhotoGrid(){
+  const g=$('phGrid');
+  $('phLabel').textContent=entryPhotos.length;
+  $('phEmpty').hidden=entryPhotos.length>0;
+  g.innerHTML=entryPhotos.map((p,i)=>
+    '<div class="ph-cell"><img src="'+esc(p.url)+'" alt="'+esc(p.name)+'" data-ph="'+i+'">'+
+    '<span class="stamp">'+fmtTime(p.added)+(p.pending?' · новое':'')+'</span>'+
+    '<button type="button" class="kill" data-phkill="'+i+'" aria-label="Убрать фото">'+icon('x')+'</button></div>').join('');
+  $('phHint').textContent=serverMode
+    ? 'При сохранении снимки уйдут в pictures/ГГГГ-ММ-ДД/ЧЧ-ММ-СС_имя.jpg — сортировка по дате и времени добавления.'
+    : 'Автономный режим: фото сжимаются до 1280 px и хранятся в браузере. С сервером они лягут в папку pictures/.';
+}
+function removePhotoAt(i){
+  const p=entryPhotos[i];if(!p)return;
+  if(p.pending){ if(p.url.startsWith('blob:'))URL.revokeObjectURL(p.url); }
+  else if(p.path) entryRemoved.push(p.path);
+  entryPhotos.splice(i,1);renderPhotoGrid();
+}
+async function uploadPending(entryId){
+  const pending=entryPhotos.filter(p=>p.pending);
+  if(!pending.length)return;
+  if(serverMode){
+    const fd=new FormData();fd.append('entry',String(entryId));
+    pending.forEach(p=>fd.append('files',p._blob,p.name));
+    const r=await fetch('/api/photos',{method:'POST',body:fd});
+    if(!r.ok)throw new Error('сервер отклонил загрузку ('+r.status+')');
+    const saved=await r.json();
+    if(!Array.isArray(saved)||saved.length!==pending.length)throw new Error('некорректный ответ сервера');
+    pending.forEach((p,i)=>{
+      const s=saved[i];
+      p.url=s.url;p.path=s.path;p.name=s.name;p.added=s.added||p.added;
+      p.size=s.size||p.size;p.local=false;delete p.pending;delete p._blob;
+    });
+  }else{
+    for(const p of pending){
+      p.url=await blobToDataURL(p._blob);p.local=true;delete p.pending;delete p._blob;
+    }
+  }
+}
+async function deleteServerPhotos(paths){
+  if(!serverMode||!paths.length)return;
+  try{await fetch('/api/photos/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paths})});}catch(e){}
+}
+
+/* ================= запись журнала ================= */
+function resetEntryMedia(){
+  entryObjUrls.forEach(u=>{try{URL.revokeObjectURL(u);}catch(e){}});
+  entryObjUrls=[];entryPhotos=[];entryRemoved=[];
+}
 function openEntryModal(id){
+  resetEntryMedia();
   const editing=!!id;
   if(editing){
     const e=journal.find(x=>x.id===id);if(!e)return;
     $('entryModalTitle').textContent='Запись · '+fmtDate(e.date);
     $('entryId').value=e.id;$('entryDate').value=e.date;$('entryTopic').value=e.topic;$('entryText').value=e.text;
+    entryPhotos=(e.photos||[]).map(p=>({...p}));
     $('entryDeleteBtn').style.display='inline-flex';
-    $('entryStamp').textContent='изменено '+new Date(e.updated).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    $('entryStamp').textContent='изменено '+fmtStamp(e.updated);
   }else{
     $('entryModalTitle').textContent='Новая запись';
     $('entryId').value='';$('entryDate').value=todayStr();$('entryTopic').value='';$('entryText').value='';
     $('entryDeleteBtn').style.display='none';$('entryStamp').textContent='';
   }
-  updateEntryStats();
+  updateEntryStats();renderPhotoGrid();
   $('entryOverlay').classList.add('show');syncLock();
   setTimeout(()=>$('entryTopic').focus(),60);
 }
-function closeEntryModal(){$('entryOverlay').classList.remove('show');syncLock();}
+function closeEntryModal(){
+  if(entrySaving)return;
+  $('entryOverlay').classList.remove('show');resetEntryMedia();renderPhotoGrid();syncLock();
+}
 function updateEntryStats(){
   const t=$('entryText').value;
   const w=t.trim()?t.trim().split(/\s+/).length:0;
   $('entryStats').textContent=plural(w,'слово','слова','слов')+' · '+t.length+' знаков';
 }
-function deleteEntry(id){
+async function deleteEntry(id){
   const e=journal.find(x=>x.id===id);if(!e)return;
-  jSnapshot();journal=journal.filter(x=>x.id!==id);
+  jSnapshot();
+  const paths=(e.photos||[]).map(p=>p.path).filter(Boolean);
+  journal=journal.filter(x=>x.id!==id);
   if(jOpenId===id)jOpenId=null;
-  persistJournal();renderJournal();toast('Запись удалена','Отменить',jUndo);
+  persistJournal();renderJournal();
+  await deleteServerPhotos(paths);
+  toast('Запись удалена'+(paths.length?' и '+paths.length+' фото':''),'Отменить',jUndo);
 }
 function deleteFromEntryModal(){const id=parseInt($('entryId').value);closeEntryModal();deleteEntry(id);}
 async function copyEntry(id){
   const e=journal.find(x=>x.id===id);if(!e)return;
-  const payload=fmtDate(e.date)+' — '+upper(e.topic)+'\n\n'+e.text;
+  const payload=fmtDate(e.date)+' — '+upper(e.topic)+'\n\n'+e.text+((e.photos||[]).length?'\n\nФото: '+e.photos.length:'');
   try{await navigator.clipboard.writeText(payload);toast('Текст записи скопирован');}
   catch(err){
     const ta=document.createElement('textarea');ta.value=payload;ta.style.position='fixed';ta.style.opacity='0';
@@ -1008,27 +1243,72 @@ async function copyEntry(id){
 function exportJournalTXT(){
   if(!journal.length){toast('Журнал пуст');return;}
   const sorted=journal.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id);
-  const L=['ЗИМНИЕ РАБОТЫ 26–27 — ЖУРНАЛ РАБОТ',plural(journal.length,'запись','записи','записей')+' · выгружено '+new Date().toLocaleString('ru-RU'),''];
+  const L=['ЗИМНИЕ РАБОТЫ 26–27 — ЖУРНАЛ РАБОТ',plural(journal.length,'запись','записи','записей')+' · фото '+photoCount()+' · выгружено '+new Date().toLocaleString('ru-RU'),''];
   sorted.forEach(e=>{
     L.push('='.repeat(66));
     L.push(fmtDate(e.date)+' ('+weekdayFull(e.date)+') — '+upper(e.topic));
     L.push('-'.repeat(66));
-    L.push(e.text||'—');L.push('');
+    L.push(e.text||'—');
+    (e.photos||[]).forEach(p=>L.push('  [фото] '+fmtStamp(p.added)+'  '+(p.path||p.name)));
+    L.push('');
   });
   download('\ufeff'+L.join('\r\n'),'Журнал_Зимние_работы_26-27_'+todayStr()+'.txt','text/plain;charset=utf-8');
   toast('Журнал сохранён в .txt');
 }
-function exportJournalJSON(){
-  download(JSON.stringify(journal,null,2),'journal.json','application/json');
-  toast('journal.json сохранён');
+function exportJournalJSON(){download(JSON.stringify(journal,null,2),'journal.json','application/json');toast('journal.json сохранён');}
+
+/* ================= просмотр фото ================= */
+function openLightbox(list,index,entryId,fromModal){
+  if(!list.length)return;
+  lb={list,i:Math.max(0,Math.min(index,list.length-1)),entryId,fromModal:!!fromModal};
+  $('lightbox').classList.add('show');renderLightbox();syncLock();
+}
+function renderLightbox(){
+  const p=lb.list[lb.i];if(!p)return;
+  $('lbImg').src=p.url;
+  $('lbTitle').textContent=upper(p.name);
+  $('lbPath').textContent=p.path?('pictures → '+p.path):(p.local?'хранится в браузере':'новое фото, ещё не сохранено');
+  $('lbMeta').textContent='добавлено '+fmtStamp(p.added)+(p.w?' · '+p.w+'×'+p.h:'')+(p.size?' · '+kb(p.size):'');
+  $('lbCount').textContent=(lb.i+1)+' / '+lb.list.length;
+  $('lbPrev').style.display=lb.list.length>1?'flex':'none';
+  $('lbNext').style.display=lb.list.length>1?'flex':'none';
+}
+function closeLightbox(){$('lightbox').classList.remove('show');$('lbImg').src='';syncLock();}
+function lbStep(d){if(lb.list.length<2)return;lb.i=(lb.i+d+lb.list.length)%lb.list.length;renderLightbox();}
+function lbDelete(){
+  const p=lb.list[lb.i];if(!p)return;
+  if(lb.fromModal){
+    const idx=entryPhotos.findIndex(x=>x===p||x.id===p.id);
+    if(idx>=0)removePhotoAt(idx);
+    lb.list=entryPhotos;
+    if(!lb.list.length){closeLightbox();return;}
+    lb.i=Math.min(lb.i,lb.list.length-1);renderLightbox();
+  }else{
+    const e=journal.find(x=>x.id===lb.entryId);if(!e)return;
+    jSnapshot();
+    e.photos=(e.photos||[]).filter(x=>x.id!==p.id);
+    e.updated=Date.now();
+    if(p.path)deleteServerPhotos([p.path]);
+    persistJournal();renderJournal();
+    lb.list=e.photos;
+    if(!lb.list.length){closeLightbox();toast('Фото удалено','Отменить',jUndo);return;}
+    lb.i=Math.min(lb.i,lb.list.length-1);renderLightbox();
+    toast('Фото удалено','Отменить',jUndo);
+  }
+}
+function lbDownload(){
+  const p=lb.list[lb.i];if(!p)return;
+  const a=document.createElement('a');a.href=p.url;a.download=p.name||'photo.jpg';
+  document.body.appendChild(a);a.click();a.remove();
 }
 
 /* ================= слои ================= */
 function syncLock(){
   document.body.classList.toggle('locked',
-    pdfBusy||$('drawer').classList.contains('show')||$('journalPanel').classList.contains('show')||!!document.querySelector('.overlay.show'));
+    pdfBusy||$('drawer').classList.contains('show')||$('journalPanel').classList.contains('show')||
+    $('lightbox').classList.contains('show')||!!document.querySelector('.overlay.show'));
 }
-function openDrawer(){closeJournal();$('drawer').classList.add('show');$('scrim').classList.add('show');syncLock();}
+function openDrawer(){closeJournal();$('drawer').classList.add('show');$('scrim').classList.add('show');renderStorageInfo();syncLock();}
 function closeDrawer(){$('drawer').classList.remove('show');if(!$('journalPanel').classList.contains('show'))$('scrim').classList.remove('show');syncLock();}
 $('gearBtn').onclick=openDrawer;$('drawerClose').onclick=closeDrawer;
 $('scrim').onclick=()=>{closeDrawer();closeJournal();};
@@ -1326,137 +1606,302 @@ function applyImport(){
 function closeImport(){$('impOverlay').classList.remove('show');imp=null;syncLock();}
 function exportJSON(){download(JSON.stringify(tasks,null,2),'task.json','application/json');toast('task.json сохранён');}
 
-/* ================= drag & drop ================= */
+/* ================= drag & drop / paste ================= */
 let dragDepth=0;
-window.addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){dragDepth++;$('dropOverlay').classList.add('show');}});
+const entryOpen=()=>$('entryOverlay').classList.contains('show');
+function setDropText(){
+  const photo=entryOpen();
+  $('dropTitle').textContent=photo?'Отпустите фотографии':'Отпустите файл';
+  $('dropSub').textContent=photo?'они прикрепятся к записи журнала':'.xlsx · .xls · .csv · .json';
+}
+window.addEventListener('dragenter',e=>{
+  if([...(e.dataTransfer?.types||[])].includes('Files')){dragDepth++;setDropText();$('dropOverlay').classList.add('show');}
+});
 window.addEventListener('dragleave',()=>{dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)$('dropOverlay').classList.remove('show');});
 window.addEventListener('dragover',e=>e.preventDefault());
 window.addEventListener('drop',e=>{
   e.preventDefault();dragDepth=0;$('dropOverlay').classList.remove('show');
-  const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)handleFile(f,'__file__');
+  const files=[...(e.dataTransfer?.files||[])];if(!files.length)return;
+  if(entryOpen()){addPhotos(files);return;}
+  handleFile(files[0],'__file__');
+});
+document.addEventListener('paste',e=>{
+  if(!entryOpen())return;
+  const items=[...(e.clipboardData?.items||[])];
+  const files=items.filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);
+  if(files.length){e.preventDefault();addPhotos(files);}
 });
 
 /* ================= PDF ================= */
+const PDF_W=794, A4_W=210, A4_H=297, ML=8, MR=8, MT=10, MB=12;
+const CONTENT_MM=A4_W-ML-MR;
+const CAP_PX=(A4_H-MT-MB)*PDF_W/CONTENT_MM;
 function pdfFileName(){return 'Отчёт_Зимние_работы_26-27_'+todayStr()+'.pdf';}
-function pdfCaptureOpts(){
-  return {
-    scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,
-    scrollX:0,scrollY:0,windowWidth:Math.max(820,document.documentElement.clientWidth),
+
+function buildReportDOM(){
+  const cats=allCategories(),done=tasks.filter(t=>t.progress>=100).length,a=avg(tasks),now=new Date();
+  const jOn=$('pdfJournalSwitch').checked&&journal.length>0;
+  const phOn=$('pdfPhotoSwitch').checked;
+  const shownPhotos=jOn&&phOn?journal.reduce((s,e)=>s+Math.min((e.photos||[]).length,6),0):0;
+  $('pdfSub').textContent='Дата формирования: '+now.toLocaleDateString('ru-RU')+' · Категорий: '+cats.length+
+    (jOn?' · Записей журнала: '+journal.length:'')+(shownPhotos?' · Фотографий: '+shownPhotos:'');
+  $('pTotal').textContent=tasks.length;$('pDone').textContent=done;$('pAvg').textContent=a+'%';$('pCats').textContent=cats.length;
+  $('pdfFoot').textContent='Сформировано трекером проекта «Зимние работы 26–27» · '+now.toLocaleString('ru-RU');
+  const bar=p=>'<span class="pbar"><span class="pfill" style="width:'+p+'%;background:'+fillColor(p)+'"></span></span><b>'+p+'%</b>';
+  $('pdfCatsBody').innerHTML=cats.map(c=>{const l=inCat(c);
+    return'<tr><td class="cat">'+esc(upper(c))+'</td><td>'+l.length+'</td><td>'+l.filter(t=>t.progress>=100).length+'</td><td>'+bar(avg(l))+'</td></tr>';}).join('')||'<tr><td colspan="4">Задач нет</td></tr>';
+  let rows='';
+  cats.forEach(c=>inCat(c).forEach(t=>{
+    const od=t.dueDate&&t.dueDate<todayStr()&&t.progress<100;
+    rows+='<tr><td class="cat">'+esc(upper(c))+'</td><td>'+esc(t.title)+'</td><td>'+(t.dueDate?fmtDate(t.dueDate)+(od?' <b>!</b>':''):'—')+'</td><td>'+bar(t.progress)+'</td></tr>';
+  }));
+  $('pdfTasksBody').innerHTML=rows||'<tr><td colspan="4">Задач нет</td></tr>';
+  const jSec=$('pdfJournalSection');
+  if(jOn){
+    jSec.hidden=false;
+    $('pdfJournalHead').textContent='Журнал работ · '+plural(journal.length,'запись','записи','записей');
+    const js=journal.slice().sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);
+    $('pdfJournalBody').innerHTML=js.map(e=>{
+      const ph=(e.photos||[]);
+      const show=phOn?ph.slice(0,6):[];
+      const figs=show.map(p=>'<figure><img src="'+esc(p.url)+'" alt=""><figcaption>'+fmtStamp(p.added)+'</figcaption></figure>').join('');
+      const more=(phOn&&ph.length>6)?'<div class="pdf-jmore">и ещё '+(ph.length-6)+' фото</div>':'';
+      return '<div class="pdf-jentry"><div class="pdf-jhead"><span class="pdf-jdate">'+fmtDate(e.date)+'</span>'+
+        '<span class="pdf-jtopic">'+esc(upper(e.topic))+'</span></div>'+
+        '<div class="pdf-jtext">'+esc(e.text||'—')+'</div>'+
+        (figs?'<div class="pdf-jphotos">'+figs+'</div>':'')+more+'</div>';
+    }).join('');
+  }else{jSec.hidden=true;$('pdfJournalBody').innerHTML='';}
+}
+function buildCharts(){
+  if(chStatus){chStatus.destroy();chStatus=null;}
+  if(chCats){chCats.destroy();chCats=null;}
+  const cats=allCategories();
+  const done=tasks.filter(t=>t.progress>=100).length;
+  const inWork=tasks.filter(t=>t.progress>0&&t.progress<100).length;
+  const notStarted=tasks.filter(t=>t.progress===0).length;
+  const centerText={id:'centerText',afterDraw(c){const{ctx,chartArea}=c;const x=(chartArea.left+chartArea.right)/2,y=(chartArea.top+chartArea.bottom)/2;
+    ctx.save();ctx.textAlign='center';ctx.fillStyle='#111';ctx.font='800 22px Inter,Arial';ctx.fillText(String(tasks.length),x,y-1);
+    ctx.font='600 8.5px Inter,Arial';ctx.fillStyle='#8a8a8a';ctx.fillText('ЗАДАЧ',x,y+13);ctx.restore();}};
+  const barLabels={id:'barLabels',afterDatasetsDraw(c){const{ctx}=c;const meta=c.getDatasetMeta(0);
+    ctx.save();ctx.font='700 10px Inter,Arial';ctx.fillStyle='#111';ctx.textBaseline='middle';
+    meta.data.forEach((b,i)=>ctx.fillText(c.data.datasets[0].data[i]+'%',b.x+6,b.y));ctx.restore();}};
+  chStatus=new Chart($('chStatus'),{type:'doughnut',
+    data:{labels:['Завершено · '+done,'В работе · '+inWork,'Не начато · '+notStarted],
+      datasets:[{data:[done,inWork,notStarted],backgroundColor:['#111111','#9a9a9a','#e4e4e4'],borderColor:'#ffffff',borderWidth:2}]},
+    options:{responsive:false,animation:false,devicePixelRatio:2,cutout:'62%',
+      plugins:{legend:{position:'bottom',labels:{color:'#111',font:{size:10.5,family:'Inter'},boxWidth:10,padding:10}}}},
+    plugins:[centerText]});
+  const sorted=[...cats].sort((x,y)=>avg(inCat(y))-avg(inCat(x)));
+  const labels=sorted.map(c=>upper(c));
+  const cv=$('chCats');
+  cv.width=338;cv.height=Math.min(460,Math.max(240,sorted.length*26+52));
+  chCats=new Chart(cv,{type:'bar',
+    data:{labels,datasets:[{data:sorted.map(c=>avg(inCat(c))),backgroundColor:'#111111',barThickness:13}]},
+    options:{responsive:false,animation:false,devicePixelRatio:2,indexAxis:'y',layout:{padding:{right:36}},
+      scales:{x:{min:0,max:100,grid:{color:'#ececec'},ticks:{color:'#666',font:{size:9.5,family:'Inter'}}},
+              y:{grid:{display:false},ticks:{color:'#111',font:{size:10,weight:'700',family:'Inter'},
+                callback:v=>{const l=labels[v]||'';return l.length>24?l.slice(0,23)+'…':l;}}}},
+      plugins:{legend:{display:false}}},
+    plugins:[barLabels]});
+}
+function destroyCharts(){
+  if(chStatus){chStatus.destroy();chStatus=null;}
+  if(chCats){chCats.destroy();chCats=null;}
+}
+async function waitReportImages(report){
+  const imgs=[...report.querySelectorAll('img')];
+  await Promise.all(imgs.map(img=>{
+    if(img.complete&&img.naturalWidth)return Promise.resolve();
+    return new Promise(res=>{const done=()=>res();img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});setTimeout(done,8000);});
+  }));
+}
+function collectBlocks(root,base,out){
+  [...root.children].forEach(el=>{
+    if(el.hasAttribute('data-pdf-split')){collectBlocks(el,base,out);return;}
+    if(el.tagName==='TABLE'){
+      const thead=el.querySelector('thead');
+      const rows=[...el.querySelectorAll('tbody tr')];
+      if(thead&&rows.length){
+        const t=thead.getBoundingClientRect(),r0=rows[0].getBoundingClientRect();
+        out.push({top:t.top-base,bottom:r0.bottom-base,keep:false});
+        rows.slice(1).forEach(r=>{const b=r.getBoundingClientRect();out.push({top:b.top-base,bottom:b.bottom-base,keep:false});});
+      }else{const b=el.getBoundingClientRect();out.push({top:b.top-base,bottom:b.bottom-base,keep:false});}
+      return;
+    }
+    const b=el.getBoundingClientRect();
+    if(b.height<=0)return;
+    out.push({top:b.top-base,bottom:b.bottom-base,keep:el.hasAttribute('data-pdf-keep')});
+  });
+}
+function computeCuts(blocks,total,cap){
+  const bs=blocks.filter(b=>b.bottom>0&&b.bottom<=total+1).sort((a,b)=>a.bottom-b.bottom);
+  const merged=[];let carry=null;
+  for(const b of bs){
+    const item=carry?{top:carry.top,bottom:b.bottom,keep:b.keep}:{top:b.top,bottom:b.bottom,keep:b.keep};
+    if(item.keep){carry=item;continue;}
+    merged.push(item);carry=null;
+  }
+  if(carry)merged.push(carry);
+  const cuts=[0];let start=0,guard=0;
+  while(start<total-1&&guard++<800){
+    const limit=start+cap;
+    if(total<=limit){cuts.push(total);break;}
+    let end=0;
+    for(const b of merged){if(b.bottom>start+2&&b.bottom<=limit)end=Math.max(end,b.bottom);}
+    if(end<=start+2)end=limit;
+    cuts.push(end);start=end;
+  }
+  if(cuts[cuts.length-1]<total)cuts.push(total);
+  return cuts;
+}
+function canvasHasInk(cv){
+  try{
+    const w=180,h=Math.max(1,Math.round(cv.height*w/cv.width));
+    const s=document.createElement('canvas');s.width=w;s.height=h;
+    const c=s.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(cv,0,0,w,h);
+    const d=c.getImageData(0,0,w,h).data;
+    for(let i=0;i<d.length;i+=4){if(d[i]<242||d[i+1]<242||d[i+2]<242)return true;}
+    return false;
+  }catch(e){return true;}
+}
+function captureOptions(total){
+  return{
+    scale:Math.max(1,Math.min(2,Math.sqrt(15e6/(PDF_W*Math.max(total,1))))),
+    backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,
+    imageTimeout:15000,removeContainer:true,
+    scrollX:0,scrollY:0,
+    windowWidth:Math.max(860,PDF_W+60),
+    windowHeight:Math.max(900,Math.ceil(total)+80),
     onclone:doc=>{
-      const el=doc.getElementById('pdf-report');
-      if(el)el.style.cssText+=';position:static !important;left:auto !important;top:auto !important;transform:none !important;display:block !important;visibility:visible !important;opacity:1 !important;width:794px;margin:0;';
+      const veil=doc.getElementById('pdfVeil');if(veil)veil.remove();
+      const drop=doc.getElementById('dropOverlay');if(drop)drop.remove();
+      const tst=doc.getElementById('toast');if(tst)tst.remove();
+      [...doc.body.children].forEach(el=>{if(el.id!=='pdfStage')el.style.display='none';});
+      const stage=doc.getElementById('pdfStage');
+      if(stage){stage.style.display='block';stage.style.position='absolute';stage.style.left='0';stage.style.top='0';stage.style.zIndex='1';stage.style.background='#ffffff';}
+      const b=doc.body;b.style.background='#ffffff';b.style.overflow='visible';b.classList.remove('locked');
+      const st=doc.createElement('style');
+      st.textContent='body::before,body::after{display:none!important}*{animation:none!important;transition:none!important}';
+      doc.head.appendChild(st);
     }
   };
 }
-function addPdfPageNumbers(pdf){
-  const total=pdf.internal.getNumberOfPages();
-  const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
-  for(let i=1;i<=total;i++){
-    pdf.setPage(i);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(150);
-    pdf.text(i+' / '+total,pw/2,ph-5,{align:'center'});
-  }
+async function renderPdfCanvas(report){
+  const total=Math.ceil(report.getBoundingClientRect().height);
+  const opts=captureOptions(total);
+  const canvas=await html2canvas(report,opts);
+  if(!canvas||!canvas.width||!canvas.height)throw new Error('пустой холст');
+  if(!canvasHasInk(canvas))throw new Error('пустая отрисовка');
+  return{canvas,total,scale:opts.scale};
 }
-async function fallbackPDF(report){
-  const canvas=await html2canvas(report,pdfCaptureOpts());
-  const {jsPDF}=window.jspdf;
-  const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
-  const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
-  const margin=8,iw=pw-margin*2,ih=canvas.height*iw/canvas.width,pageH=ph-margin*2;
-  const img=canvas.toDataURL('image/jpeg',0.95);
-  let left=ih;
-  pdf.addImage(img,'JPEG',margin,margin,iw,ih);left-=pageH;
-  while(left>0){pdf.addPage();pdf.addImage(img,'JPEG',margin,margin-(ih-left),iw,ih);left-=pageH;}
-  addPdfPageNumbers(pdf);
+async function canvasToPdf(canvas,total){
+  const JS=window.jspdf&&window.jspdf.jsPDF;
+  if(!JS)throw new Error('jsPDF недоступен');
+  const report=$('pdf-report');
+  const base=report.getBoundingClientRect().top;
+  const blocks=[];collectBlocks(report,base,blocks);
+  const cuts=computeCuts(blocks,total,CAP_PX);
+  const pdf=new JS({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+  const pxToMm=CONTENT_MM/PDF_W;
+  for(let i=0;i<cuts.length-1;i++){
+    const top=cuts[i],h=cuts[i+1]-cuts[i];
+    if(h<1)continue;
+    const sw=canvas.width;
+    const sy=Math.round(top*(canvas.height/total));
+    const sh=Math.max(1,Math.round(h*(canvas.height/total)));
+    const page=document.createElement('canvas');
+    page.width=sw;page.height=sh;
+    const ctx=page.getContext('2d');
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,sw,sh);
+    ctx.drawImage(canvas,0,sy,sw,sh,0,0,sw,sh);
+    if(i>0)pdf.addPage();
+    pdf.addImage(page.toDataURL('image/jpeg',0.94),'JPEG',ML,MT,CONTENT_MM,h*pxToMm,undefined,'FAST');
+    page.width=page.height=0;
+  }
+  const n=pdf.internal.getNumberOfPages();
+  for(let i=1;i<=n;i++){
+    pdf.setPage(i);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(150);
+    pdf.text(i+' / '+n,A4_W/2,A4_H-5,{align:'center'});
+  }
   pdf.save(pdfFileName());
+  return n;
+}
+function reportPrintHTML(){
+  const css=$('pdfStyles').textContent;
+  const body=$('pdf-report').outerHTML;
+  return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><base href="'+location.origin+'/">'+
+    '<title>Отчёт — Зимние работы 26–27</title>'+
+    '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">'+
+    '<style>'+css+'@page{size:A4;margin:12mm 10mm}html,body{background:#fff;margin:0}'+
+    '#pdf-report{display:block!important;width:auto;max-width:794px;margin:0 auto;padding:0}'+
+    'tr,.pdf-jentry,.pdf-stats,.pdf-charts{page-break-inside:avoid}'+
+    '</style></head><body>'+body+'</body></html>';
+}
+async function printReport(){
+  if(!tasks.length&&!journal.length){toast('Нет данных для отчёта');return;}
+  const stage=$('pdfStage');
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    buildReportDOM();stage.classList.add('build');
+    if(typeof Chart!=='undefined')buildCharts();
+    await waitReportImages($('pdf-report'));
+    await wait(120);
+    const html=reportPrintHTML();
+    destroyCharts();stage.classList.remove('build');
+    const w=window.open('','_blank');
+    if(!w){toast('Разрешите всплывающие окна для печати');return;}
+    w.document.open();w.document.write(html);w.document.close();
+    const go=()=>{try{w.focus();w.print();}catch(e){}};
+    if(w.document.readyState==='complete')setTimeout(go,600);else w.addEventListener('load',()=>setTimeout(go,600),{once:true});
+    toast('Отчёт открыт для печати — сохраните как PDF');
+  }catch(e){
+    destroyCharts();stage.classList.remove('build');
+    toast('Не удалось открыть печать: '+e.message);
+  }
 }
 async function generatePDF(){
   if(pdfBusy)return;
-  if(typeof html2pdf==='undefined'||typeof Chart==='undefined'){toast('Библиотеки не загружены — нужен интернет');return;}
+  if(typeof html2canvas==='undefined'||typeof Chart==='undefined'||!(window.jspdf&&window.jspdf.jsPDF)){
+    toast('Библиотеки не загружены — нужен интернет');return;
+  }
   if(!tasks.length&&!journal.length){toast('Нет данных для отчёта');return;}
   pdfBusy=true;
-  const btn=$('pdfBtn');btn.disabled=true;
-  const report=$('pdf-report'),veil=$('pdfVeil');
+  const btn=$('pdfBtn'),pbtn=$('printBtn');btn.disabled=true;pbtn.disabled=true;
+  const stage=$('pdfStage'),report=$('pdf-report'),veil=$('pdfVeil');
   const prevScroll=window.scrollY;
   document.body.classList.add('locked');
-  veil.hidden=false;
+  veil.hidden=false;$('veilStep').textContent='Собираем сводку, графики, таблицы и журнал…';
   window.scrollTo(0,0);
   try{
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-    const cats=allCategories(),done=tasks.filter(t=>t.progress>=100).length,a=avg(tasks),now=new Date();
-    const jOn=$('pdfJournalSwitch').checked&&journal.length>0;
-    $('pdfSub').textContent='Дата формирования: '+now.toLocaleDateString('ru-RU')+' · Категорий: '+cats.length+(jOn?' · Записей журнала: '+journal.length:'');
-    $('pTotal').textContent=tasks.length;$('pDone').textContent=done;$('pAvg').textContent=a+'%';$('pCats').textContent=cats.length;
-    $('pdfFoot').textContent='Сформировано трекером проекта «Зимние работы 26–27» · '+now.toLocaleString('ru-RU');
-    const bar=p=>'<span class="pbar"><span class="pfill" style="width:'+p+'%;background:'+fillColor(p)+'"></span></span><b>'+p+'%</b>';
-    $('pdfCatsBody').innerHTML=cats.map(c=>{const l=inCat(c);
-      return'<tr><td class="cat">'+esc(upper(c))+'</td><td>'+l.length+'</td><td>'+l.filter(t=>t.progress>=100).length+'</td><td>'+bar(avg(l))+'</td></tr>';}).join('')||'<tr><td colspan="4">Задач нет</td></tr>';
-    let rows='';
-    cats.forEach(c=>inCat(c).forEach(t=>{
-      const od=t.dueDate&&t.dueDate<todayStr()&&t.progress<100;
-      rows+='<tr><td class="cat">'+esc(upper(c))+'</td><td>'+esc(t.title)+'</td><td>'+(t.dueDate?fmtDate(t.dueDate)+(od?' <b>!</b>':''):'—')+'</td><td>'+bar(t.progress)+'</td></tr>';
-    }));
-    $('pdfTasksBody').innerHTML=rows||'<tr><td colspan="4">Задач нет</td></tr>';
-    const jSec=$('pdfJournalSection');
-    if(jOn){
-      jSec.hidden=false;
-      $('pdfJournalHead').textContent='Журнал работ · '+plural(journal.length,'запись','записи','записей');
-      const js=journal.slice().sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);
-      $('pdfJournalBody').innerHTML=js.map(e=>
-        '<div class="pdf-jentry pdf-avoid"><div class="pdf-jhead"><span class="pdf-jdate">'+fmtDate(e.date)+'</span>'+
-        '<span class="pdf-jtopic">'+esc(upper(e.topic))+'</span></div>'+
-        '<div class="pdf-jtext">'+esc(e.text||'—')+'</div></div>').join('');
-    }else{jSec.hidden=true;$('pdfJournalBody').innerHTML='';}
-    report.classList.add('build');
-    void report.offsetHeight;
-    if(chStatus){chStatus.destroy();chStatus=null;}
-    if(chCats){chCats.destroy();chCats=null;}
-    const inWork=tasks.filter(t=>t.progress>0&&t.progress<100).length,notStarted=tasks.filter(t=>t.progress===0).length;
-    const centerText={id:'centerText',afterDraw(c){const{ctx,chartArea}=c;const x=(chartArea.left+chartArea.right)/2,y=(chartArea.top+chartArea.bottom)/2;
-      ctx.save();ctx.textAlign='center';ctx.fillStyle='#111';ctx.font='800 22px Inter,Arial';ctx.fillText(String(tasks.length),x,y-1);
-      ctx.font='600 8.5px Inter,Arial';ctx.fillStyle='#8a8a8a';ctx.fillText('ЗАДАЧ',x,y+13);ctx.restore();}};
-    const barLabels={id:'barLabels',afterDatasetsDraw(c){const{ctx}=c;const meta=c.getDatasetMeta(0);
-      ctx.save();ctx.font='700 10px Inter,Arial';ctx.fillStyle='#111';ctx.textBaseline='middle';
-      meta.data.forEach((b,i)=>ctx.fillText(c.data.datasets[0].data[i]+'%',b.x+6,b.y));ctx.restore();}};
-    chStatus=new Chart($('chStatus'),{type:'doughnut',
-      data:{labels:['Завершено · '+done,'В работе · '+inWork,'Не начато · '+notStarted],
-        datasets:[{data:[done,inWork,notStarted],backgroundColor:['#111111','#9a9a9a','#e4e4e4'],borderColor:'#ffffff',borderWidth:2}]},
-      options:{responsive:false,animation:false,devicePixelRatio:2,cutout:'62%',
-        plugins:{legend:{position:'bottom',labels:{color:'#111',font:{size:10.5,family:'Inter'},boxWidth:10,padding:10}}}},
-      plugins:[centerText]});
-    const sorted=[...cats].sort((x,y)=>avg(inCat(y))-avg(inCat(x)));
-    const chartLabels=sorted.map(c=>upper(c));
-    const cv=$('chCats');
-    cv.height=Math.min(460,Math.max(240,sorted.length*26+52));
-    chCats=new Chart(cv,{type:'bar',
-      data:{labels:chartLabels,datasets:[{data:sorted.map(c=>avg(inCat(c))),backgroundColor:'#111111',barThickness:13}]},
-      options:{responsive:false,animation:false,devicePixelRatio:2,indexAxis:'y',layout:{padding:{right:36}},
-        scales:{x:{min:0,max:100,grid:{color:'#ececec'},ticks:{color:'#666',font:{size:9.5,family:'Inter'}}},
-                y:{grid:{display:false},ticks:{color:'#111',font:{size:10,weight:'700',family:'Inter'},
-                  callback:v=>{const l=chartLabels[v]||'';return l.length>24?l.slice(0,23)+'…':l;}}}},
-        plugins:{legend:{display:false}}},
-      plugins:[barLabels]});
-    await wait(180);
-    const worker=html2pdf().set({
-      margin:[10,8,12,8],
-      filename:pdfFileName(),
-      image:{type:'jpeg',quality:.95},
-      html2canvas:pdfCaptureOpts(),
-      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-      pagebreak:{mode:['css','legacy'],avoid:['tr','.pdf-avoid']}
-    }).from(report).toPdf();
-    const pdf=await worker.get('pdf');
-    addPdfPageNumbers(pdf);
-    await worker.save();
-    toast('PDF-отчёт сохранён');
+    buildReportDOM();
+    stage.classList.add('build');
+    buildCharts();
+    await waitReportImages(report);
+    await wait(200);
+    $('veilStep').textContent='Отрисовываем страницы…';
+    const{canvas,total}=await renderPdfCanvas(report);
+    $('veilStep').textContent='Собираем PDF…';
+    const pages=await canvasToPdf(canvas,total);
+    canvas.width=canvas.height=0;
+    toast('PDF-отчёт сохранён · '+plural(pages,'страница','страницы','страниц'));
   }catch(err){
-    try{await fallbackPDF(report);toast('PDF-отчёт сохранён');}
-    catch(e2){toast('Не удалось сформировать PDF: '+e2.message);}
+    try{
+      await wait(60);
+      const{canvas,total}=await renderPdfCanvas(report);
+      const pages=await canvasToPdf(canvas,total);
+      canvas.width=canvas.height=0;
+      toast('PDF-отчёт сохранён · '+plural(pages,'страница','страницы','страниц'));
+    }catch(e2){
+      toast('PDF не собрался: '+e2.message+'. Открываю печать…');
+      await printReport();
+    }
   }finally{
-    if(chStatus){chStatus.destroy();chStatus=null;}
-    if(chCats){chCats.destroy();chCats=null;}
-    report.classList.remove('build');
+    destroyCharts();
+    stage.classList.remove('build');
     veil.hidden=true;
-    btn.disabled=false;
+    btn.disabled=false;pbtn.disabled=false;
     pdfBusy=false;
     window.scrollTo(0,prevScroll);
     syncLock();
@@ -1496,13 +1941,14 @@ $('mainSearch').addEventListener('input',e=>{query=e.target.value;renderTasks();
 $('drawerSearch').addEventListener('input',e=>{drawerQuery=e.target.value;renderTaskList();});
 $('sortSel').addEventListener('change',e=>{sortMode=e.target.value;savePrefs();renderTasks();});
 
-/* журнал — события */
+/* журнал */
 $('journalBtn').onclick=toggleJournal;
 $('jClose').onclick=closeJournal;
 $('jNewBtn').onclick=()=>openEntryModal();
 $('jSearch').addEventListener('input',e=>{jSearch=e.target.value;renderJournalList();});
 $('jSort').addEventListener('change',e=>{jSort=e.target.value;jOpenId=null;savePrefs();renderJournalList();});
 $('jMonth').addEventListener('change',e=>{jMonth=e.target.value;jOpenId=null;renderJournalList();});
+$('jPhotoOnly').addEventListener('change',e=>{jPhotoOnly=e.target.checked;jOpenId=null;renderJournalList();});
 $('jTxtBtn').onclick=exportJournalTXT;
 $('jExpBtn').onclick=exportJournalJSON;
 $('jImpBtn').onclick=()=>{const f=$('journalFileInput');f.value='';f.click();};
@@ -1512,7 +1958,7 @@ $('journalFileInput').addEventListener('change',function(){
   reader.onload=ev=>{
     try{
       let data=JSON.parse(ev.target.result);
-      if(data&&!Array.isArray(data))data=data.journal||data.entries||data.tasks||findRecordArray(data);
+      if(data&&!Array.isArray(data))data=data.journal||data.entries||findRecordArray(data);
       if(!Array.isArray(data)){toast('Неверный формат журнала');return;}
       const items=data.map(cleanEntry).filter(Boolean);
       if(!items.length){toast('В файле не найдено записей');return;}
@@ -1525,10 +1971,15 @@ $('journalFileInput').addEventListener('change',function(){
   reader.readAsText(file);
 });
 $('jList').addEventListener('click',e=>{
-  const ed=e.target.closest('[data-jedit]'),del=e.target.closest('[data-jdel]'),cp=e.target.closest('[data-jcopy]');
+  const ed=e.target.closest('[data-jedit]'),del=e.target.closest('[data-jdel]'),cp=e.target.closest('[data-jcopy]'),ph=e.target.closest('[data-jphoto]');
   if(ed){openEntryModal(parseInt(ed.dataset.jedit));return;}
   if(del){deleteEntry(parseInt(del.dataset.jdel));return;}
   if(cp){copyEntry(parseInt(cp.dataset.jcopy));return;}
+  if(ph){
+    const[eid,pi]=ph.dataset.jphoto.split(':').map(Number);
+    const en=journal.find(x=>x.id===eid);if(!en)return;
+    openLightbox(en.photos||[],pi,eid,false);return;
+  }
   const row=e.target.closest('.jrow');
   if(row){
     const entry=row.closest('.jentry'),id=parseInt(row.dataset.id),wasOpen=entry.classList.contains('open');
@@ -1541,32 +1992,79 @@ $('jList').addEventListener('keydown',e=>{
   const row=e.target.closest('.jrow');
   if(row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();row.click();}
 });
+
+/* фото в модалке */
+$('phAdd').onclick=()=>{const f=$('phInput');f.value='';f.click();};
+$('phInput').addEventListener('change',function(){const files=[...this.files];this.value='';if(files.length)addPhotos(files);});
+$('phGrid').addEventListener('click',e=>{
+  const kill=e.target.closest('[data-phkill]');
+  if(kill){removePhotoAt(parseInt(kill.dataset.phkill));return;}
+  const img=e.target.closest('[data-ph]');
+  if(img)openLightbox(entryPhotos,parseInt(img.dataset.ph),null,true);
+});
+['dragenter','dragover'].forEach(ev=>$('phZone').addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();$('phZone').classList.add('over');}));
+['dragleave','drop'].forEach(ev=>$('phZone').addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();$('phZone').classList.remove('over');}));
+$('phZone').addEventListener('drop',e=>{const files=[...(e.dataTransfer?.files||[])];if(files.length)addPhotos(files);});
 $('entryText').addEventListener('input',updateEntryStats);
 $('entryToday').onclick=()=>{$('entryDate').value=todayStr();};
-$('entryForm').addEventListener('submit',e=>{
+$('entryForm').addEventListener('submit',async e=>{
   e.preventDefault();
+  if(entrySaving)return;
   const date=$('entryDate').value||todayStr();
   const topic=$('entryTopic').value.replace(/\u00A0/g,' ').trim();
   const text=$('entryText').value.replace(/\r\n/g,'\n').trim();
   if(!topic){toast('Введите тему даты');$('entryTopic').focus();return;}
+  entrySaving=true;
+  const saveBtn=$('entrySaveBtn');saveBtn.disabled=true;
   const id=$('entryId').value,now=Date.now();
-  if(id){
-    const en=journal.find(x=>x.id==id);
-    if(en)Object.assign(en,{date,topic,text,updated:now});
-    jOpenId=parseInt(id);
-  }else{
-    const en={id:jNextId(),date,topic,text,created:now,updated:now};
-    journal.push(en);jOpenId=en.id;
+  const entryId=id?parseInt(id):jNextId();
+  try{
+    if(entryPhotos.some(p=>p.pending)){
+      $('phBusy').hidden=false;$('phBusyText').textContent=serverMode?'Загрузка в pictures/…':'Сжатие в хранилище…';$('phBar').style.width='60%';
+      await uploadPending(entryId);
+      $('phBar').style.width='100%';await wait(180);$('phBusy').hidden=true;$('phBar').style.width='0';
+    }
+    const photos=entryPhotos.map(p=>({id:p.id,name:p.name,url:p.url,path:p.path,added:p.added,w:p.w,h:p.h,size:p.size,local:!!p.local}));
+    if(id){
+      const en=journal.find(x=>x.id==id);
+      if(en)Object.assign(en,{date,topic,text,photos,updated:now});
+      jOpenId=parseInt(id);
+    }else{
+      journal.push({id:entryId,date,topic,text,photos,created:now,updated:now});
+      jOpenId=entryId;
+    }
+    if(entryRemoved.length){await deleteServerPhotos(entryRemoved);entryRemoved=[];}
+    if(jMonth!=='all'&&jMonth!==date.slice(0,7))jMonth='all';
+    persistJournal();renderJournal();
+    entrySaving=false;saveBtn.disabled=false;
+    $('entryOverlay').classList.remove('show');resetEntryMedia();renderPhotoGrid();syncLock();
+    toast('Запись сохранена'+(photos.length?' · фото '+photos.length:''));
+  }catch(err){
+    entrySaving=false;saveBtn.disabled=false;$('phBusy').hidden=true;$('phBar').style.width='0';
+    toast('Не удалось сохранить фото: '+err.message);
   }
-  if(jMonth!=='all'&&jMonth!==date.slice(0,7))jMonth='all';
-  persistJournal();renderJournal();closeEntryModal();toast('Запись сохранена');
 });
 $('pdfJournalSwitch').addEventListener('change',savePrefs);
+$('pdfPhotoSwitch').addEventListener('change',savePrefs);
+
+/* лайтбокс */
+$('lbClose').onclick=closeLightbox;
+$('lbPrev').onclick=()=>lbStep(-1);
+$('lbNext').onclick=()=>lbStep(1);
+$('lbDel').onclick=lbDelete;
+$('lbDown').onclick=lbDownload;
+$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox')||e.target.classList.contains('lb-stage'))closeLightbox();});
 
 [['taskOverlay',closeTaskModal],['catOverlay',closeCategoryModal],['impOverlay',closeImport],['entryOverlay',closeEntryModal]].forEach(([id,fn])=>{
   $(id).addEventListener('click',e=>{if(e.target===$(id))fn();});
 });
 document.addEventListener('keydown',e=>{
+  if($('lightbox').classList.contains('show')){
+    if(e.key==='Escape'){e.preventDefault();closeLightbox();}
+    if(e.key==='ArrowLeft'){e.preventDefault();lbStep(-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();lbStep(1);}
+    return;
+  }
   if(e.key==='Escape'){
     if($('entryOverlay').classList.contains('show'))closeEntryModal();
     else if($('impOverlay').classList.contains('show'))closeImport();

@@ -1,77 +1,65 @@
+from flask import Flask, jsonify, request, send_file
 import json
 import os
-from flask import Flask, jsonify, request, send_from_directory
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-TASKS_FILE = os.path.join(BASE, 'task.json')        # только задачи
-CATS_FILE = os.path.join(BASE, 'categories.json')   # только категории
+app = Flask(__name__)
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
+TASKS_FILE = 'task.json'        # только задачи
+CATS_FILE = 'categories.json'   # категории отдельно
 
-SEED_CATS = ['Уборка и расчистка', 'Обогрев и коммуникации', 'Транспорт и техника', 'Склад и запасы']
-SEED_TASKS = [
-    {"id": 1, "category": "Уборка и расчистка", "title": "Очистка кровли от снега и наледи", "progress": 80, "dueDate": "2027-01-15"},
-    {"id": 2, "category": "Уборка и расчистка", "title": "Обработка дорожек противогололёдными материалами", "progress": 100, "dueDate": "2026-12-20"},
-    {"id": 3, "category": "Обогрев и коммуникации", "title": "Утепление наружных трубопроводов", "progress": 45, "dueDate": "2027-02-01"},
-    {"id": 4, "category": "Транспорт и техника", "title": "Замена шин и проверка АКБ", "progress": 100, "dueDate": "2026-11-30"},
-    {"id": 5, "category": "Склад и запасы", "title": "Закупка реагентов на сезон", "progress": 60, "dueDate": "2026-12-10"},
-]
+def read_json(path, default):
+    try:
+        if os.path.exists(path):
+            with open(path, 'r', encoding='utf-8') as f:
+                return json.load(f)
+    except (json.JSONDecodeError, OSError):
+        pass
+    return default
 
-app = Flask(__name__, static_folder=BASE, static_url_path='')
-
-
-def write(path, data):
+def write_json(path, data):
     tmp = path + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, path)
 
+@app.after_request
+def no_cache(resp):
+    resp.headers['Cache-Control'] = 'no-store'
+    return resp
 
-def read(path, default):
-    if not os.path.exists(path):
-        write(path, default)
-        return default
-    try:
-        with open(path, encoding='utf-8') as f:
-            data = json.load(f)
-        return data if isinstance(data, list) else default
-    except (ValueError, OSError):
-        return default
-
-
-@app.get('/')
+@app.route('/')
 def index():
-    return send_from_directory(BASE, 'index.html')
+    return send_file('index.html')
 
-
-@app.get('/api/tasks')
+@app.route('/api/tasks', methods=['GET'])
 def get_tasks():
-    return jsonify(read(TASKS_FILE, SEED_TASKS))
+    return jsonify(read_json(TASKS_FILE, []))
 
-
-@app.post('/api/tasks')
+@app.route('/api/tasks', methods=['POST'])
 def set_tasks():
     data = request.get_json(silent=True)
     if not isinstance(data, list):
-        return jsonify(error='Ожидается массив задач'), 400
-    write(TASKS_FILE, data)
-    return jsonify(ok=True, count=len(data))
+        return jsonify({"error": "expected list"}), 400
+    write_json(TASKS_FILE, data)
+    return jsonify({"status": "ok"})
 
+@app.route('/api/categories', methods=['GET'])
+def get_categories():
+    return jsonify(read_json(CATS_FILE, []))
 
-@app.get('/api/categories')
-def get_cats():
-    return jsonify(read(CATS_FILE, SEED_CATS))
-
-
-@app.post('/api/categories')
-def set_cats():
+@app.route('/api/categories', methods=['POST'])
+def set_categories():
     data = request.get_json(silent=True)
     if not isinstance(data, list):
-        return jsonify(error='Ожидается массив названий'), 400
-    write(CATS_FILE, [str(c) for c in data])
-    return jsonify(ok=True, count=len(data))
-
+        return jsonify({"error": "expected list"}), 400
+    write_json(CATS_FILE, data)
+    return jsonify({"status": "ok"})
 
 if __name__ == '__main__':
-    read(TASKS_FILE, SEED_TASKS)
-    read(CATS_FILE, SEED_CATS)
-    print('Откройте в браузере: http://localhost:5000')
+    if not os.path.exists(TASKS_FILE):
+        write_json(TASKS_FILE, [])
+    if not os.path.exists(CATS_FILE):
+        write_json(CATS_FILE, [])
+    print("Сервер запущен: http://localhost:5000")
+    print("Задачи -> task.json | Категории -> categories.json")
     app.run(port=5000, debug=True)

@@ -1,612 +1,789 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Трекер: Зимние работы 26-27</title>
-    <!-- Библиотеки для графиков и PDF -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <style>
-        :root {
-            --bg-color: #f1f5f9;
-            --text-color: #0f172a;
-            --card-bg: #ffffff;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --border-color: #cbd5e1;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-        }
-        .dark-theme {
-            --bg-color: #0f172a;
-            --text-color: #f8fafc;
-            --card-bg: #1e293b;
-            --primary: #3b82f6;
-            --primary-hover: #60a5fa;
-            --border-color: #334155;
-            --shadow: 0 4px 6px -1px rgba(0,0,0,0.5);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: var(--bg-color); color: var(--text-color); transition: background 0.3s, color 0.3s; padding-bottom: 2rem; }
-        
-        /* Header */
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: var(--card-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 20; box-shadow: var(--shadow); }
-        .header h1 { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
-        .header-actions { display: flex; gap: 0.5rem; }
-        .icon-btn { background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-color); width: 40px; height: 40px; border-radius: 0.5rem; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
-        .icon-btn:hover { background: var(--border-color); }
-        .btn-primary-sm { background: var(--primary); color: white; border: none; padding: 0 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
-        .btn-primary-sm:hover { background: var(--primary-hover); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зимние работы 26–27</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+    :root{
+        --bg:#ffffff; --fg:#111111; --muted:#7a7a7a; --line:#e7e7e7; --soft:#f5f5f5;
+        --inv-bg:#111111; --inv-fg:#ffffff; --track:#ececec;
+        --ok:#16a34a; --warn:#f59e0b; --low:#dc2626;
+    }
+    body.dark{
+        --bg:#0d0d0d; --fg:#f2f2f2; --muted:#8f8f8f; --line:#262626; --soft:#171717;
+        --inv-bg:#f2f2f2; --inv-fg:#0d0d0d; --track:#262626;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%}
+    body{
+        background:var(--bg);color:var(--fg);
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        transition:background .25s,color .25s;
+    }
+    body.locked{overflow:hidden}
+    button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+    input,select{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+    ::selection{background:var(--fg);color:var(--bg)}
+    svg{display:block}
 
-        /* Container */
-        .container { padding: 1rem; max-width: 900px; margin: 0 auto; }
+    /* ---------- Шапка ---------- */
+    .header{
+        position:sticky;top:0;z-index:30;background:var(--bg);
+        border-bottom:1px solid var(--line);
+        display:flex;align-items:center;justify-content:space-between;
+        padding:14px 20px;
+    }
+    .header h1{font-size:15px;font-weight:700;letter-spacing:.02em}
+    .header .sub{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+    .gear{
+        width:42px;height:42px;border:1px solid var(--line);border-radius:10px;
+        display:flex;align-items:center;justify-content:center;transition:background .15s;
+    }
+    .gear:hover{background:var(--soft)}
+    .gear svg{width:20px;height:20px}
 
-        /* Categories Filter */
-        .category-filter { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1rem; scrollbar-width: thin; }
-        .cat-pill { padding: 0.5rem 1rem; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
-        .cat-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
-        .cat-pill:hover:not(.active) { background: var(--border-color); }
+    .wrap{max-width:760px;margin:0 auto;padding:18px 20px 60px}
 
-        /* Task Cards */
-        .task-card { background: var(--card-bg); border-radius: 0.75rem; padding: 1rem; margin-bottom: 0.75rem; border: 1px solid var(--border-color); box-shadow: var(--shadow); transition: transform 0.2s; }
-        .task-card:hover { transform: translateY(-2px); }
-        .task-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
-        .task-title { font-weight: 600; font-size: 1rem; line-height: 1.4; }
-        .task-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
-        .dark-theme .task-meta { color: #94a3b8; }
-        .badge { background: var(--bg-color); padding: 0.2rem 0.6rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border-color); }
-        
-        .progress-container { display: flex; align-items: center; gap: 0.75rem; }
-        .progress-track { flex: 1; background: var(--border-color); border-radius: 999px; height: 8px; overflow: hidden; }
-        .progress-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
-        .progress-fill.low { background: var(--danger); }
-        .progress-fill.mid { background: var(--warning); }
-        .progress-fill.high { background: var(--success); }
-        .progress-text { font-size: 0.85rem; font-weight: 700; min-width: 40px; text-align: right; }
+    /* ---------- Вкладки категорий ---------- */
+    .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+    .pill{
+        flex:0 0 auto;display:flex;align-items:center;gap:7px;
+        padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+        font-size:13px;font-weight:500;white-space:nowrap;transition:.15s;
+    }
+    .pill .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .pill:hover{background:var(--soft)}
+    .pill.active{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+    .pill.active .n{color:var(--inv-fg);opacity:.6}
+    .pill.add{padding:8px 11px}
+    .pill.add svg{width:15px;height:15px}
 
-        /* Action Bar */
-        .action-bar { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-        .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); padding: 0.6rem 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
-        .btn-outline:hover { background: var(--border-color); }
+    /* ---------- Сводка ---------- */
+    .summary{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:22px}
+    .summary .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:12px}
+    .summary .name{font-size:14px;font-weight:700}
+    .summary .meta{font-size:12px;color:var(--muted);margin-top:3px}
+    .summary .avg{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-        /* Modal / Editor */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(4px); }
-        .modal-overlay.active { display: flex; }
-        .modal { background: var(--card-bg); border-radius: 1rem; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border: 1px solid var(--border-color); }
-        .modal-header { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
-        .modal-body { padding: 1.5rem; }
-        .form-group { margin-bottom: 1rem; }
-        .form-group label { display: block; font-size: 0.875rem; margin-bottom: 0.35rem; font-weight: 600; }
-        .form-control { width: 100%; padding: 0.7rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color); font-size: 1rem; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .modal-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--border-color); display: flex; gap: 0.75rem; justify-content: flex-end; }
-        .btn-cancel { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); padding: 0.6rem 1.2rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; }
-        .btn-save { background: var(--primary); color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; }
+    /* ---------- Шкала прогресса (единственный цвет) ---------- */
+    .track{height:6px;background:var(--track);border-radius:999px;overflow:hidden}
+    .track.thin{height:4px}
+    .fill{height:100%;border-radius:999px;transition:width .45s ease}
+    .fill.low{background:var(--low)} .fill.mid{background:var(--warn)} .fill.high{background:var(--ok)}
 
-        /* Table in Editor */
-        .editor-list { margin-top: 1.5rem; }
-        .editor-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; border-bottom: 1px solid var(--border-color); gap: 0.5rem; }
-        .editor-item-info { flex: 1; min-width: 0; }
-        .editor-item-title { font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .editor-item-meta { font-size: 0.8rem; color: #64748b; }
-        .editor-actions { display: flex; gap: 0.25rem; }
-        .btn-icon { width: 32px; height: 32px; border-radius: 0.35rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
-        .btn-icon.edit { background: var(--warning); color: white; }
-        .btn-icon.delete { background: var(--danger); color: white; }
+    /* ---------- Задачи ---------- */
+    .group-head{margin:26px 0 4px}
+    .group-head .line{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:10px}
+    .group-head .cat{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .group-head .stat{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+    .task{padding:15px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+    .task:hover .task-title{text-decoration:underline;text-underline-offset:3px}
+    .task-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:9px}
+    .task-title{font-size:15px;font-weight:550;line-height:1.4}
+    .task-title .tick{color:var(--muted);margin-right:6px;font-weight:400}
+    .task-pct{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+    .task-meta{font-size:12px;color:var(--muted);margin-top:8px}
+    .task-meta b{color:var(--fg);font-weight:700}
+    .empty{padding:56px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+    .empty .btn{margin:6px 4px 0}
+    .empty-cat{padding:14px 2px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}
 
-        /* PDF Report Container (Hidden from normal view) */
-        #pdf-report { display: none; background: #ffffff; color: #0f172a; padding: 40px; font-family: 'Segoe UI', sans-serif; }
-        .pdf-header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #2563eb; padding-bottom: 20px; }
-        .pdf-header h1 { color: #0f172a; font-size: 24px; margin-bottom: 5px; }
-        .pdf-header p { color: #64748b; font-size: 14px; }
-        .pdf-stats { display: flex; justify-content: space-around; margin-bottom: 30px; text-align: center; }
-        .pdf-stat-box { background: #f8fafc; padding: 15px; border-radius: 8px; flex: 1; margin: 0 10px; border: 1px solid #e2e8f0; }
-        .pdf-stat-val { font-size: 28px; font-weight: bold; color: #2563eb; }
-        .pdf-stat-label { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
-        .pdf-charts { display: flex; gap: 20px; margin-bottom: 30px; page-break-inside: avoid; }
-        .pdf-chart-box { flex: 1; background: #fff; padding: 10px; }
-        .pdf-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 20px; }
-        .pdf-table th { background: #f1f5f9; text-align: left; padding: 10px; border-bottom: 2px solid #cbd5e1; color: #334155; }
-        .pdf-table td { padding: 10px; border-bottom: 1px solid #e2e8f0; color: #0f172a; }
-        
-        @media (max-width: 640px) {
-            .form-row { grid-template-columns: 1fr; }
-            .pdf-charts { flex-direction: column; }
-            .header h1 span { display: none; } /* Скрыть текст "Зимние работы" на очень узких экранах, оставить иконку */
-        }
-    </style>
+    /* ---------- Кнопки ---------- */
+    .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:9px;
+        padding:11px 16px;border-radius:9px;font-size:14px;font-weight:600;
+        border:1px solid var(--line);transition:.15s;
+    }
+    .btn svg{width:17px;height:17px;flex:0 0 auto}
+    .btn:hover{background:var(--soft)}
+    .btn.solid{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+    .btn.solid:hover{opacity:.85}
+    .btn.block{width:100%}
+    .btn:disabled{opacity:.5;cursor:default}
+    .ibtn{
+        width:34px;height:34px;border:1px solid var(--line);border-radius:8px;flex:0 0 auto;
+        display:flex;align-items:center;justify-content:center;transition:.15s;
+    }
+    .ibtn:hover{background:var(--soft)}
+    .ibtn svg{width:15px;height:15px}
+
+    /* ---------- Панель настроек (шестерёнка) ---------- */
+    .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+    .scrim.show{opacity:1;pointer-events:auto}
+    .drawer{
+        position:fixed;top:0;right:0;height:100%;width:min(420px,100vw);z-index:50;
+        background:var(--bg);border-left:1px solid var(--line);
+        transform:translateX(102%);transition:transform .28s ease;
+        display:flex;flex-direction:column;
+    }
+    .drawer.show{transform:translateX(0)}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+    .drawer-head h2{font-size:15px;font-weight:700}
+    .drawer-body{overflow-y:auto;padding:18px 20px 40px;scrollbar-width:thin}
+    .sect{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+    .sect:first-child{margin-top:0}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .stack{display:grid;gap:8px}
+
+    /* Переключатель темы */
+    .theme-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0 2px}
+    .theme-row span{font-size:14px;font-weight:600}
+    .switch{position:relative;width:44px;height:24px;flex:0 0 auto}
+    .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+    .switch .sl{position:absolute;inset:0;border:1px solid var(--line);border-radius:999px;transition:.2s;pointer-events:none}
+    .switch .sl::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--fg);transition:.2s}
+    .switch input:checked + .sl{background:var(--inv-bg);border-color:var(--inv-bg)}
+    .switch input:checked + .sl::after{transform:translateX(20px);background:var(--inv-fg)}
+
+    /* Списки в панели */
+    .mrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+    .mrow .info{flex:1;min-width:0}
+    .mrow .t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mrow .m{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mrow .acts{display:flex;gap:6px}
+    .search{
+        width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+        background:var(--bg);font-size:14px;margin-bottom:4px;
+    }
+    .search::placeholder{color:var(--muted)}
+    .hint{font-size:12px;color:var(--muted);padding:10px 0}
+
+    /* ---------- Модальные окна ---------- */
+    .overlay{
+        position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);
+        display:none;align-items:center;justify-content:center;padding:16px;
+    }
+    .overlay.show{display:flex}
+    .modal{background:var(--bg);border:1px solid var(--line);border-radius:14px;width:min(460px,100%);max-height:90vh;overflow-y:auto}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+    .modal-head h3{font-size:15px;font-weight:700}
+    .modal-body{padding:20px}
+    .modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line)}
+    .fg{margin-bottom:15px}
+    .fg label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;margin-bottom:6px;color:var(--muted)}
+    .fc{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:15px}
+    .fc:focus{border-color:var(--fg);outline:none}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .preview{margin-top:8px}
+
+    /* ---------- Тост ---------- */
+    .toast{
+        position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);
+        background:var(--inv-bg);color:var(--inv-fg);font-size:13px;font-weight:600;
+        padding:11px 18px;border-radius:9px;z-index:100;opacity:0;pointer-events:none;
+        transition:.25s;max-width:calc(100vw - 32px);text-align:center;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    /* ---------- PDF (монохром, цвет только у шкал) ---------- */
+    #pdf-report{display:none;background:#fff;color:#111;width:794px;padding:44px 46px;font-family:"Segoe UI",Arial,sans-serif}
+    #pdf-report.build{display:block;position:absolute;left:-10000px;top:0}
+    .pdf-title{font-size:23px;font-weight:700;letter-spacing:.01em}
+    .pdf-sub{font-size:12px;color:#8a8a8a;margin-top:5px}
+    .pdf-rule{border:none;border-top:2px solid #111;margin:16px 0 24px}
+    .pdf-stats{display:flex;gap:12px;margin-bottom:26px}
+    .pdf-stat{flex:1;border:1px solid #e3e3e3;border-radius:8px;padding:14px 10px;text-align:center}
+    .pdf-stat .v{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums}
+    .pdf-stat .l{font-size:9.5px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.12em;margin-top:5px}
+    .pdf-h{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#666;margin:24px 0 10px}
+    .pdf-charts{display:flex;gap:24px}
+    .pdf-chart{width:338px}
+    .pdf-chart .cap{font-size:12px;font-weight:700;margin-bottom:8px}
+    .pdf-table{width:100%;border-collapse:collapse;font-size:11.5px}
+    .pdf-table th{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:#8a8a8a;text-align:left;padding:8px 8px;border-bottom:2px solid #111}
+    .pdf-table td{padding:8px;border-bottom:1px solid #e8e8e8;vertical-align:middle}
+    .pdf-table tr{page-break-inside:avoid}
+    .pdf-avoid{page-break-inside:avoid;break-inside:avoid}
+    .pbar{display:inline-block;width:64px;height:6px;background:#ececec;border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:8px}
+    .pfill{display:block;height:100%;border-radius:99px}
+    .pdf-foot{margin-top:26px;font-size:10px;color:#9a9a9a;border-top:1px solid #e8e8e8;padding-top:10px}
+
+    @media (max-width:600px){
+        .wrap{padding:14px 14px 60px}
+        .header{padding:12px 14px}
+        .frow{grid-template-columns:1fr}
+        .grid2{grid-template-columns:1fr}
+        .summary .avg{font-size:22px}
+        .task-title{font-size:14.5px}
+    }
+</style>
 </head>
 <body>
-    <header class="header">
-        <h1>❄️ <span>Зимние работы 26-27</span></h1>
-        <div class="header-actions">
-            <button class="icon-btn" id="themeToggle" title="Сменить тему">🌙</button>
-            <button class="btn-primary-sm" onclick="openModal()">➕ Задача</button>
-        </div>
-    </header>
 
-    <div class="container">
-        <div class="action-bar">
-            <button class="btn-outline" onclick="generatePDF()">📄 Скачать PDF-отчет</button>
-            <button class="btn-outline" onclick="exportJSON()">💾 Экспорт JSON</button>
-            <label class="btn-outline" style="cursor: pointer;">
-                📁 Импорт JSON
-                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importJSON(this)">
-            </label>
+<header class="header">
+    <div>
+        <h1>Зимние работы 26–27</h1>
+        <div class="sub">трекер проекта</div>
+    </div>
+    <button class="gear" id="gearBtn" aria-label="Настройки и редактор" title="Настройки и редактор">
+        <span data-icon="gear"></span>
+    </button>
+</header>
+
+<main class="wrap">
+    <div class="pills" id="pills"></div>
+    <div id="summary"></div>
+    <div id="tasks"></div>
+</main>
+
+<!-- ===== Панель под шестерёнкой ===== -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Панель управления">
+    <div class="drawer-head">
+        <h2>Управление</h2>
+        <button class="ibtn" id="drawerClose" aria-label="Закрыть"><span data-icon="x"></span></button>
+    </div>
+    <div class="drawer-body">
+
+        <div class="theme-row">
+            <span>Ночная тема</span>
+            <label class="switch"><input type="checkbox" id="themeSwitch"><span class="sl"></span></label>
         </div>
 
-        <div class="category-filter" id="category-filter">
-            <!-- Категории генерируются JS -->
+        <div class="sect">Создать</div>
+        <div class="stack">
+            <button class="btn solid block" onclick="openTaskModal()"><span data-icon="plus"></span>Новая задача</button>
+            <button class="btn block" onclick="openCategoryModal()"><span data-icon="folder"></span>Новая категория</button>
         </div>
 
-        <div id="tasks-container">
-            <!-- Задачи генерируются JS -->
+        <div class="sect">Отчёт и данные</div>
+        <div class="grid2">
+            <button class="btn" id="pdfBtn" onclick="generatePDF()"><span data-icon="pdf"></span>PDF-отчёт</button>
+            <button class="btn" onclick="exportJSON()"><span data-icon="down"></span>Экспорт JSON</button>
+        </div>
+        <div class="stack" style="margin-top:8px">
+            <button class="btn block" onclick="triggerImport({type:'global'})"><span data-icon="up"></span>Импорт task.json — все задачи</button>
+        </div>
+
+        <div class="sect" id="catsSect">Категории</div>
+        <div id="catList"></div>
+
+        <div class="sect" id="tasksSect">Задачи</div>
+        <input class="search" id="taskSearch" type="search" placeholder="Поиск задачи…">
+        <div id="taskList"></div>
+    </div>
+</aside>
+
+<!-- ===== Модалка задачи ===== -->
+<div class="overlay" id="taskOverlay">
+    <div class="modal">
+        <div class="modal-head">
+            <h3 id="taskModalTitle">Новая задача</h3>
+            <button class="ibtn" onclick="closeTaskModal()" aria-label="Закрыть"><span data-icon="x"></span></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="taskId">
+            <div class="fg">
+                <label>Категория</label>
+                <select id="taskCat" class="fc"></select>
+            </div>
+            <div class="fg">
+                <label>Название задачи</label>
+                <input id="taskTitle" class="fc" type="text" placeholder="Что нужно сделать">
+            </div>
+            <div class="frow">
+                <div class="fg">
+                    <label>Выполнение, %</label>
+                    <input id="taskProgress" class="fc" type="number" min="0" max="100" value="0">
+                    <div class="track preview"><div class="fill low" id="progressPreview" style="width:0%"></div></div>
+                </div>
+                <div class="fg">
+                    <label>Срок выполнения</label>
+                    <input id="taskDate" class="fc" type="date">
+                </div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn" onclick="closeTaskModal()">Отмена</button>
+            <button class="btn solid" onclick="saveTaskForm()">Сохранить</button>
         </div>
     </div>
+</div>
 
-    <!-- Modal Editor -->
-    <div class="modal-overlay" id="editor-modal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 id="modal-title">Новая задача</h3>
-                <button class="icon-btn" style="width:32px; height:32px; font-size:1rem;" onclick="closeModal()">✕</button>
+<!-- ===== Модалка категории ===== -->
+<div class="overlay" id="catOverlay">
+    <div class="modal">
+        <div class="modal-head">
+            <h3 id="catModalTitle">Новая категория</h3>
+            <button class="ibtn" onclick="closeCategoryModal()" aria-label="Закрыть"><span data-icon="x"></span></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="catOldName">
+            <div class="fg" style="margin-bottom:0">
+                <label>Название категории</label>
+                <input id="catName" class="fc" type="text" placeholder="Например: Кровля и водостоки">
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="edit-id">
-                <div class="form-group">
-                    <label>Категория (введите новую или выберите)</label>
-                    <input list="categories-datalist" id="task-category" class="form-control" placeholder="Например: Уборка снега" required>
-                    <datalist id="categories-datalist"></datalist>
-                </div>
-                <div class="form-group">
-                    <label>Название задачи</label>
-                    <input type="text" id="task-title" class="form-control" placeholder="Что нужно сделать?" required>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Выполнение (%)</label>
-                        <input type="number" id="task-progress" class="form-control" min="0" max="100" value="0" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Дата выполнения</label>
-                        <input type="date" id="task-date" class="form-control" required>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn-cancel" onclick="closeModal()">Отмена</button>
-                <button class="btn-save" onclick="saveTask()">Сохранить</button>
-            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn" onclick="closeCategoryModal()">Отмена</button>
+            <button class="btn solid" onclick="saveCategoryForm()">Сохранить</button>
         </div>
     </div>
+</div>
 
-    <!-- Editor List (внизу модального окна или на отдельной вкладке, сделаем скролл внутри модалки для простоты, но лучше вынести в отдельный режим. Оставим компактный список в модалке) -->
-    <div class="modal-overlay" id="manager-modal">
-        <div class="modal" style="max-width: 600px;">
-            <div class="modal-header">
-                <h3>Управление всеми задачами</h3>
-                <button class="icon-btn" style="width:32px; height:32px; font-size:1rem;" onclick="closeManager()">✕</button>
-            </div>
-            <div class="modal-body">
-                <button class="btn-primary-sm" style="width:100%; justify-content:center; margin-bottom:1rem;" onclick="closeManager(); openModal();">➕ Добавить новую задачу</button>
-                <div class="editor-list" id="editor-list">
-                    <!-- Список для редактирования -->
-                </div>
-            </div>
-        </div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<div class="toast" id="toast"></div>
+
+<!-- ===== PDF-шаблон ===== -->
+<div id="pdf-report">
+    <div class="pdf-title">Зимние работы 26–27 — отчёт по проекту</div>
+    <div class="pdf-sub" id="pdfSub"></div>
+    <hr class="pdf-rule">
+    <div class="pdf-stats pdf-avoid">
+        <div class="pdf-stat"><div class="v" id="pTotal">0</div><div class="l">Всего задач</div></div>
+        <div class="pdf-stat"><div class="v" id="pDone">0</div><div class="l">Завершено</div></div>
+        <div class="pdf-stat"><div class="v" id="pAvg">0%</div><div class="l">Общий прогресс</div></div>
+        <div class="pdf-stat"><div class="v" id="pCats">0</div><div class="l">Категорий</div></div>
     </div>
-
-    <!-- Hidden PDF Template -->
-    <div id="pdf-report">
-        <div class="pdf-header">
-            <h1>Отчет по проекту: Зимние работы 26-27</h1>
-            <p id="pdf-date">Дата формирования: </p>
-        </div>
-        
-        <div class="pdf-stats">
-            <div class="pdf-stat-box">
-                <div class="pdf-stat-val" id="pdf-total-tasks">0</div>
-                <div class="pdf-stat-label">Всего задач</div>
-            </div>
-            <div class="pdf-stat-box">
-                <div class="pdf-stat-val" id="pdf-avg-progress">0%</div>
-                <div class="pdf-stat-label">Общий прогресс</div>
-            </div>
-            <div class="pdf-stat-box">
-                <div class="pdf-stat-val" id="pdf-completed">0</div>
-                <div class="pdf-stat-label">Завершено</div>
-            </div>
-        </div>
-
-        <div class="pdf-charts">
-            <div class="pdf-chart-box">
-                <canvas id="chart-status"></canvas>
-            </div>
-            <div class="pdf-chart-box">
-                <canvas id="chart-categories"></canvas>
-            </div>
-        </div>
-
-        <h3 style="margin-bottom: 10px; color: #0f172a;">Детализация задач</h3>
-        <table class="pdf-table">
-            <thead>
-                <tr>
-                    <th>Категория</th>
-                    <th>Задача</th>
-                    <th>Дата</th>
-                    <th>Прогресс</th>
-                </tr>
-            </thead>
-            <tbody id="pdf-table-body"></tbody>
-        </table>
+    <div class="pdf-charts pdf-avoid">
+        <div class="pdf-chart"><div class="cap">Статус задач</div><canvas id="chStatus" width="338" height="240"></canvas></div>
+        <div class="pdf-chart"><div class="cap">Прогресс по категориям, %</div><canvas id="chCats" width="338" height="240"></canvas></div>
     </div>
+    <div class="pdf-h">Сводка по категориям</div>
+    <table class="pdf-table">
+        <thead><tr><th>Категория</th><th>Задач</th><th>Завершено</th><th style="width:150px">Средний прогресс</th></tr></thead>
+        <tbody id="pdfCatsBody"></tbody>
+    </table>
+    <div class="pdf-h">Детализация задач</div>
+    <table class="pdf-table">
+        <thead><tr><th style="width:150px">Категория</th><th>Задача</th><th style="width:86px">Срок</th><th style="width:130px">Прогресс</th></tr></thead>
+        <tbody id="pdfTasksBody"></tbody>
+    </table>
+    <div class="pdf-foot" id="pdfFoot"></div>
+</div>
 
-    <script>
-        // Демо-данные
-        let tasks = [
-            { id: 1, category: "Уборка и расчистка", title: "Очистка крыши от снега и наледи", progress: 80, dueDate: "2027-01-15" },
-            { id: 2, category: "Уборка и расчистка", title: "Посыпка дорожек противогололедными материалами", progress: 100, dueDate: "2026-12-20" },
-            { id: 3, category: "Обогрев и коммуникации", title: "Проверка и утепление наружных труб", progress: 45, dueDate: "2027-02-01" },
-            { id: 4, category: "Транспорт и техника", title: "Замена шин на зимние и проверка АКБ", progress: 100, dueDate: "2026-11-30" },
-            { id: 5, category: "Склад и запасы", title: "Закупка реагентов и соли на сезон", progress: 60, dueDate: "2026-12-10" }
-        ];
+<script>
+/* ================= Иконки (монохром SVG) ================= */
+const ICONS = {
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    x:'<path d="M18 6L6 18M6 6l12 12"/>',
+    edit:'<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+    trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
+    down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+    pdf:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>'
+};
+function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n]+'</svg>';}
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 
-        let currentFilter = 'Все';
-        let chartStatusInstance = null;
-        let chartCatInstance = null;
+/* ================= Состояние ================= */
+const TKEY='winter_tasks_26_27', CKEY='winter_categories_26_27';
+const DEMO_CATS=['Уборка и расчистка','Обогрев и коммуникации','Транспорт и техника','Склад и запасы'];
+const DEMO_TASKS=[
+    {id:1,category:'Уборка и расчистка',title:'Очистка крыши от снега и наледи',progress:80,dueDate:'2027-01-15'},
+    {id:2,category:'Уборка и расчистка',title:'Посыпка дорожек противогололёдными материалами',progress:100,dueDate:'2026-12-20'},
+    {id:3,category:'Обогрев и коммуникации',title:'Проверка и утепление наружных труб',progress:45,dueDate:'2027-02-01'},
+    {id:4,category:'Транспорт и техника',title:'Замена шин на зимние и проверка АКБ',progress:100,dueDate:'2026-11-30'},
+    {id:5,category:'Склад и запасы',title:'Закупка реагентов и соли на сезон',progress:60,dueDate:'2026-12-10'}
+];
+let tasks=[], categories=[], filter='Все', importTarget=null, taskSearch='';
+let chStatus=null, chCats=null;
 
-        // --- Инициализация ---
-        async function init() {
-            loadTheme();
-            await loadTasks();
-            renderCategories();
-            renderTasks();
-        }
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const fillClass=p=>p>=100?'high':(p<40?'low':'mid');
+const fillColor=p=>p>=100?'#16a34a':(p<40?'#dc2626':'#f59e0b');
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y;};
+const allCategories=()=>[...new Set([...categories,...tasks.map(t=>t.category)])].sort((a,b)=>a.localeCompare(b,'ru'));
+const inCat=c=>tasks.filter(t=>t.category===c);
+const avg=a=>a.length?Math.round(a.reduce((s,t)=>s+t.progress,0)/a.length):0;
+const nextId=()=>tasks.reduce((m,t)=>Math.max(m,t.id),0)+1;
 
-        async function loadTasks() {
-            try {
-                const response = await fetch('/api/tasks');
-                if (response.ok) { tasks = await response.json(); return; }
-            } catch (e) {}
-            const saved = localStorage.getItem('winter_tasks_26_27');
-            if (saved) tasks = JSON.parse(saved);
-        }
+/* ================= Загрузка / сохранение ================= */
+function normalizeDate(s){
+    s=String(s||'').trim();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+    let m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+    if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+    if(/^\d+(\.\d+)?$/.test(s)){const n=+s;if(n>25000&&n<80000)return new Date(Date.UTC(1899,11,30)+n*864e5).toISOString().slice(0,10);} // serial Excel
+    return '';
+}
+function normalizeTask(raw,forcedCat){
+    if(!raw||typeof raw!=='object')return null;
+    const title=String(raw.title??raw.name??raw.task??raw['Задача']??raw['Название']??'').trim();
+    if(!title)return null;
+    let p=raw.progress??raw['Прогресс']??raw['Выполнение']??0;
+    if(typeof p==='string')p=p.replace('%','').replace(',','.');
+    p=parseFloat(p);if(isNaN(p))p=0;
+    if(p>0&&p<1)p*=100;
+    p=Math.max(0,Math.min(100,Math.round(p)));
+    const d=normalizeDate(raw.dueDate??raw.date??raw.deadline??raw['Дата']??raw['Срок']??'');
+    const category=forcedCat||String(raw.category??raw['Категория']??'Без категории').trim()||'Без категории';
+    return{id:0,category,title,progress:p,dueDate:d};
+}
+function sanitize(arr){
+    if(!Array.isArray(arr))return[];
+    const out=arr.map(t=>normalizeTask(t)).filter(Boolean);
+    out.forEach((t,i)=>t.id=i+1);
+    return out;
+}
+async function loadData(){
+    let server=false;
+    try{
+        const r=await fetch('/api/tasks');
+        if(r.ok){const d=await r.json();if(Array.isArray(d)){tasks=sanitize(d);server=true;}}
+    }catch(e){}
+    if(server){
+        try{const r=await fetch('/api/categories');if(r.ok){const d=await r.json();if(Array.isArray(d))categories=d.map(String);}}catch(e){}
+    }else{
+        const t=localStorage.getItem(TKEY), c=localStorage.getItem(CKEY);
+        if(t){tasks=sanitize(JSON.parse(t));categories=c?JSON.parse(c):[];}
+        else{tasks=DEMO_TASKS.map(t=>({...t}));categories=DEMO_CATS.slice();persist();}
+    }
+    categories=[...new Set([...categories,...tasks.map(t=>t.category)])];
+}
+async function persist(){
+    try{
+        const [a,b]=await Promise.all([
+            fetch('/api/tasks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(tasks)}),
+            fetch('/api/categories',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(categories)})
+        ]);
+        if(a.ok&&b.ok)return;
+    }catch(e){}
+    localStorage.setItem(TKEY,JSON.stringify(tasks));
+    localStorage.setItem(CKEY,JSON.stringify(categories));
+}
 
-        async function saveTasks() {
-            try {
-                const response = await fetch('/api/tasks', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tasks)
-                });
-                if (response.ok) return;
-            } catch (e) {}
-            localStorage.setItem('winter_tasks_26_27', JSON.stringify(tasks));
-        }
+/* ================= Рендер главной ================= */
+function renderAll(){renderPills();renderSummary();renderTasks();renderCatList();renderTaskList();fillCatSelect();}
 
-        // --- Рендеринг ---
-        function getCategories() {
-            const cats = [...new Set(tasks.map(t => t.category))].sort();
-            return ['Все', ...cats];
-        }
-
-        function renderCategories() {
-            const container = document.getElementById('category-filter');
-            const cats = getCategories();
-            const datalist = document.getElementById('categories-datalist');
-            
-            container.innerHTML = cats.map(cat => 
-                `<button class="cat-pill ${currentFilter === cat ? 'active' : ''}" onclick="setFilter('${cat}')">${cat}</button>`
-            ).join('');
-            
-            datalist.innerHTML = cats.filter(c => c !== 'Все').map(c => `<option value="${c}">`).join('');
-        }
-
-        function setFilter(cat) {
-            currentFilter = cat;
-            renderCategories();
-            renderTasks();
-        }
-
-        function renderTasks() {
-            const container = document.getElementById('tasks-container');
-            const filtered = currentFilter === 'Все' ? tasks : tasks.filter(t => t.category === currentFilter);
-            
-            // Группировка для отображения, если выбрано "Все"
-            const groups = currentFilter === 'Все' 
-                ? { 'Все задачи': filtered } 
-                : { [currentFilter]: filtered };
-
-            container.innerHTML = Object.entries(groups).map(([groupName, groupTasks]) => {
-                if (groupTasks.length === 0) return `<div style="text-align:center; padding:2rem; color:#64748b;">Нет задач в этой категории</div>`;
-                
-                const tasksHtml = groupTasks.map(task => {
-                    const colorClass = task.progress === 100 ? 'high' : (task.progress < 40 ? 'low' : 'mid');
-                    return `
-                        <div class="task-card">
-                            <div class="task-top">
-                                <div>
-                                    <div class="task-title">${task.title}</div>
-                                    <div class="task-meta">
-                                        <span class="badge">${task.category}</span>
-                                        <span>📅 ${formatDate(task.dueDate)}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="progress-container">
-                                <div class="progress-track">
-                                    <div class="progress-fill ${colorClass}" style="width: ${task.progress}%"></div>
-                                </div>
-                                <span class="progress-text">${task.progress}%</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-                
-                return `<div>${currentFilter === 'Все' ? `<h3 style="margin: 1rem 0 0.5rem; font-size:1.1rem; color:var(--primary);">${groupName}</h3>` : ''}${tasksHtml}</div>`;
-            }).join('');
-        }
-
-        // --- Модальное окно и Редактирование ---
-        function openModal(id = null) {
-            document.getElementById('editor-modal').classList.add('active');
-            if (id) {
-                const task = tasks.find(t => t.id === id);
-                document.getElementById('modal-title').innerText = "Редактировать задачу";
-                document.getElementById('edit-id').value = task.id;
-                document.getElementById('task-category').value = task.category;
-                document.getElementById('task-title').value = task.title;
-                document.getElementById('task-progress').value = task.progress;
-                document.getElementById('task-date').value = task.dueDate;
-            } else {
-                document.getElementById('modal-title').innerText = "Новая задача";
-                document.getElementById('edit-id').value = '';
-                document.getElementById('task-category').value = '';
-                document.getElementById('task-title').value = '';
-                document.getElementById('task-progress').value = '0';
-                document.getElementById('task-date').value = new Date().toISOString().split('T')[0];
-            }
-        }
-
-        function closeModal() {
-            document.getElementById('editor-modal').classList.remove('active');
-        }
-
-        function saveTask() {
-            const id = document.getElementById('edit-id').value;
-            const category = document.getElementById('task-category').value.trim();
-            const title = document.getElementById('task-title').value.trim();
-            const progress = parseInt(document.getElementById('task-progress').value) || 0;
-            const dueDate = document.getElementById('task-date').value;
-
-            if (!category || !title || !dueDate) {
-                alert("Заполните все поля");
-                return;
-            }
-
-            if (id) {
-                const index = tasks.findIndex(t => t.id == id);
-                tasks[index] = { id: parseInt(id), category, title, progress, dueDate };
-            } else {
-                const newId = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
-                tasks.push({ id: newId, category, title, progress, dueDate });
-            }
-
-            saveTasks();
-            closeModal();
-            renderCategories();
-            renderTasks();
-            if (document.getElementById('manager-modal').classList.contains('active')) renderEditorList();
-        }
-
-        function deleteTask(id) {
-            if (confirm("Удалить эту задачу?")) {
-                tasks = tasks.filter(t => t.id !== id);
-                saveTasks();
-                renderCategories();
-                renderTasks();
-                renderEditorList();
-            }
-        }
-
-        // --- Менеджер задач (список) ---
-        // Добавим кнопку "Управление" в фильтр или в шапку. Добавим в action-bar
-        document.querySelector('.action-bar').innerHTML += `<button class="btn-outline" onclick="openManager()">⚙️ Управление списком</button>` + document.querySelector('.action-bar').innerHTML;
-
-        function openManager() {
-            document.getElementById('manager-modal').classList.add('active');
-            renderEditorList();
-        }
-        function closeManager() {
-            document.getElementById('manager-modal').classList.remove('active');
-        }
-        function renderEditorList() {
-            const list = document.getElementById('editor-list');
-            list.innerHTML = tasks.map(t => `
-                <div class="editor-item">
-                    <div class="editor-item-info">
-                        <div class="editor-item-title">${t.title}</div>
-                        <div class="editor-item-meta">${t.category} • ${t.progress}% • ${formatDate(t.dueDate)}</div>
-                    </div>
-                    <div class="editor-actions">
-                        <button class="btn-icon edit" onclick="closeManager(); openModal(${t.id})">✏️</button>
-                        <button class="btn-icon delete" onclick="deleteTask(${t.id})">🗑️</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // --- PDF Генерация ---
-        async function generatePDF() {
-            const reportDiv = document.getElementById('pdf-report');
-            reportDiv.style.display = 'block'; // Показываем для рендера
-            
-            document.getElementById('pdf-date').innerText = 'Дата формирования: ' + new Date().toLocaleDateString('ru-RU');
-            
-            // Статистика
-            const total = tasks.length;
-            const completed = tasks.filter(t => t.progress === 100).length;
-            const avg = total > 0 ? Math.round(tasks.reduce((sum, t) => sum + t.progress, 0) / total) : 0;
-            
-            document.getElementById('pdf-total-tasks').innerText = total;
-            document.getElementById('pdf-avg-progress').innerText = avg + '%';
-            document.getElementById('pdf-completed').innerText = completed;
-
-            // Таблица
-            document.getElementById('pdf-table-body').innerHTML = tasks.map(t => `
-                <tr>
-                    <td>${t.category}</td>
-                    <td>${t.title}</td>
-                    <td>${formatDate(t.dueDate)}</td>
-                    <td><b>${t.progress}%</b></td>
-                </tr>
-            `).join('');
-
-            // Графики
-            await renderPDFCharts();
-
-            // Настройки html2pdf
-            const opt = {
-                margin: 10,
-                filename: `Отчет_Зимние_работы_26-27_${new Date().toISOString().split('T')[0]}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
-
-            // Генерация
-            await html2pdf().set(opt).from(reportDiv).save();
-            
-            // Скрываем обратно
-            reportDiv.style.display = 'none';
-        }
-
-        async function renderPDFCharts() {
-            // Уничтожаем старые, если есть
-            if (chartStatusInstance) chartStatusInstance.destroy();
-            if (chartCatInstance) chartCatInstance.destroy();
-
-            // 1. Круговая диаграмма: Статус задач
-            const completed = tasks.filter(t => t.progress === 100).length;
-            const inProgress = tasks.filter(t => t.progress > 0 && t.progress < 100).length;
-            const notStarted = tasks.filter(t => t.progress === 0).length;
-
-            const ctx1 = document.getElementById('chart-status').getContext('2d');
-            chartStatusInstance = new Chart(ctx1, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Завершено', 'В работе', 'Не начато'],
-                    datasets: [{
-                        data: [completed, inProgress, notStarted],
-                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        title: { display: true, text: 'Общий статус задач', font: { size: 16 } },
-                        legend: { position: 'bottom' }
-                    }
-                }
-            });
-
-            // 2. Столбчатая диаграмма: Прогресс по категориям
-            const cats = [...new Set(tasks.map(t => t.category))];
-            const catAvg = cats.map(cat => {
-                const catTasks = tasks.filter(t => t.category === cat);
-                return Math.round(catTasks.reduce((sum, t) => sum + t.progress, 0) / catTasks.length);
-            });
-
-            const ctx2 = document.getElementById('chart-categories').getContext('2d');
-            chartCatInstance = new Chart(ctx2, {
-                type: 'bar',
-                data: {
-                    labels: cats,
-                    datasets: [{
-                        label: 'Средний прогресс (%)',
-                        data: catAvg,
-                        backgroundColor: '#3b82f6',
-                        borderRadius: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    scales: { y: { beginAtZero: true, max: 100 } },
-                    plugins: {
-                        title: { display: true, text: 'Выполнение по категориям', font: { size: 16 } },
-                        legend: { display: false }
-                    }
-                }
-            });
-            
-            // Даем Chart.js время на отрисовку перед снятием "скриншота" для PDF
-            await new Promise(resolve => setTimeout(resolve, 300));
-        }
-
-        // --- Импорт / Экспорт ---
-        function exportJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tasks, null, 2));
-            const a = document.createElement('a');
-            a.href = dataStr;
-            a.download = "task.json";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-        }
-
-        function importJSON(input) {
-            const file = input.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    if (Array.isArray(imported)) {
-                        tasks = imported;
-                        saveTasks();
-                        renderCategories();
-                        renderTasks();
-                        alert("Данные успешно загружены из task.json!");
-                    } else {
-                        alert("Неверный формат: ожидается массив задач.");
-                    }
-                } catch (err) {
-                    alert("Ошибка чтения JSON: " + err.message);
-                }
-            };
-            reader.readAsText(file);
-            input.value = '';
-        }
-
-        // --- Утилиты ---
-        function formatDate(dateStr) {
-            if (!dateStr) return '';
-            const [y, m, d] = dateStr.split('-');
-            return `${d}.${m}.${y}`;
-        }
-
-        function loadTheme() {
-            const isDark = localStorage.getItem('theme') === 'dark' || 
-                          (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            if (isDark) document.body.classList.add('dark-theme');
-            updateThemeIcon(isDark);
-        }
-
-        document.getElementById('themeToggle').addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-            const isDark = document.body.classList.contains('dark-theme');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            updateThemeIcon(isDark);
+function renderPills(){
+    const cats=allCategories();
+    if(filter!=='Все'&&!cats.includes(filter))filter='Все';
+    let html='<button class="pill'+(filter==='Все'?' active':'')+'" data-cat="Все">Все<span class="n">'+tasks.length+'</span></button>';
+    html+=cats.map(c=>'<button class="pill'+(filter===c?' active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'<span class="n">'+inCat(c).length+'</span></button>').join('');
+    html+='<button class="pill add" id="pillAdd" title="Новая категория" aria-label="Новая категория">'+icon('plus')+'</button>';
+    $('pills').innerHTML=html;
+}
+function renderSummary(){
+    const list=filter==='Все'?tasks:inCat(filter);
+    const done=list.filter(t=>t.progress>=100).length, a=avg(list);
+    $('summary').innerHTML=
+        '<div class="summary"><div class="row"><div>'+
+        '<div class="name">'+esc(filter==='Все'?'Все категории':filter)+'</div>'+
+        '<div class="meta">'+list.length+' задач · завершено '+done+'</div>'+
+        '</div><div class="avg">'+a+'%</div></div>'+
+        '<div class="track"><div class="fill '+fillClass(a)+'" style="width:'+a+'%"></div></div></div>';
+}
+function taskRow(t){
+    const overdue=t.dueDate&&t.dueDate<todayStr()&&t.progress<100;
+    const meta=t.dueDate?('Срок: '+fmtDate(t.dueDate)+(overdue?' · <b>просрочено</b>':'')):'Без срока';
+    return '<div class="task" data-id="'+t.id+'" title="Нажмите, чтобы изменить">'+
+        '<div class="task-line"><div class="task-title">'+(t.progress>=100?'<span class="tick">✓</span>':'')+esc(t.title)+'</div>'+
+        '<div class="task-pct">'+t.progress+'%</div></div>'+
+        '<div class="track"><div class="fill '+fillClass(t.progress)+'" style="width:'+t.progress+'%"></div></div>'+
+        '<div class="task-meta">'+meta+'</div></div>';
+}
+function groupHead(c){
+    const list=inCat(c), a=avg(list);
+    return '<div class="group-head"><div class="line"><span class="cat">'+esc(c)+'</span>'+
+        '<span class="stat">'+list.length+' задач · '+a+'%</span></div>'+
+        '<div class="track thin"><div class="fill '+fillClass(a)+'" style="width:'+a+'%"></div></div></div>';
+}
+function renderTasks(){
+    const box=$('tasks'), cats=allCategories();
+    if(!cats.length&&!tasks.length){
+        box.innerHTML='<div class="empty">Пока пусто.<br>Создайте первую категорию или импортируйте задачи из JSON.<br>'+
+            '<button class="btn" onclick="openCategoryModal()">'+icon('folder')+'Создать категорию</button>'+
+            '<button class="btn" onclick="triggerImport({type:\'global\'})">'+icon('up')+'Импорт JSON</button></div>';
+        return;
+    }
+    let html='';
+    if(filter==='Все'){
+        cats.forEach(c=>{
+            html+=groupHead(c);
+            const list=inCat(c);
+            html+=list.length?list.map(taskRow).join(''):'<div class="empty-cat">Пока нет задач</div>';
         });
+    }else{
+        const list=inCat(filter);
+        html=list.length?list.map(taskRow).join(''):'<div class="empty">В этой категории пока нет задач.<br>Добавьте их через ⚙ или импортируйте JSON прямо в категорию.</div>';
+    }
+    box.innerHTML=html;
+}
 
-        function updateThemeIcon(isDark) {
-            document.getElementById('themeToggle').innerText = isDark ? '☀️' : '🌙';
-        }
+/* ================= Рендер панели ================= */
+function renderCatList(){
+    const cats=allCategories();
+    $('catsSect').textContent='Категории · '+cats.length;
+    $('catList').innerHTML=cats.length?cats.map(c=>
+        '<div class="mrow"><div class="info"><div class="t">'+esc(c)+'</div><div class="m">'+inCat(c).length+' задач</div></div>'+
+        '<div class="acts">'+
+        '<button class="ibtn" data-imp="'+esc(c)+'" title="Импорт JSON в эту категорию">'+icon('up')+'</button>'+
+        '<button class="ibtn" data-ren="'+esc(c)+'" title="Переименовать">'+icon('edit')+'</button>'+
+        '<button class="ibtn" data-delcat="'+esc(c)+'" title="Удалить категорию">'+icon('trash')+'</button>'+
+        '</div></div>').join(''):'<div class="hint">Категорий пока нет</div>';
+}
+function renderTaskList(){
+    $('tasksSect').textContent='Задачи · '+tasks.length;
+    const q=taskSearch.trim().toLowerCase();
+    const list=q?tasks.filter(t=>t.title.toLowerCase().includes(q)||t.category.toLowerCase().includes(q)):tasks;
+    $('taskList').innerHTML=list.length?list.map(t=>
+        '<div class="mrow"><div class="info"><div class="t">'+esc(t.title)+'</div>'+
+        '<div class="m">'+esc(t.category)+' · '+t.progress+'%'+(t.dueDate?' · '+fmtDate(t.dueDate):'')+'</div></div>'+
+        '<div class="acts">'+
+        '<button class="ibtn" data-edit="'+t.id+'" title="Редактировать">'+icon('edit')+'</button>'+
+        '<button class="ibtn" data-del="'+t.id+'" title="Удалить">'+icon('trash')+'</button>'+
+        '</div></div>').join(''):'<div class="hint">Ничего не найдено</div>';
+}
+function fillCatSelect(){
+    const sel=$('taskCat'), cur=sel.value;
+    sel.innerHTML=allCategories().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+    if(cur&&allCategories().includes(cur))sel.value=cur;
+}
 
-        // Запуск
-        init();
-    </script>
+/* ================= Панель и модалки ================= */
+function openDrawer(){$('drawer').classList.add('show');$('scrim').classList.add('show');document.body.classList.add('locked');}
+function closeDrawer(){$('drawer').classList.remove('show');$('scrim').classList.remove('show');if(!document.querySelector('.overlay.show'))document.body.classList.remove('locked');}
+$('gearBtn').onclick=openDrawer;
+$('drawerClose').onclick=closeDrawer;
+$('scrim').onclick=closeDrawer;
+
+function openTaskModal(id){
+    if(!allCategories().length){toast('Сначала создайте категорию');openCategoryModal();return;}
+    fillCatSelect();
+    if(id){
+        const t=tasks.find(x=>x.id===id);if(!t)return;
+        $('taskModalTitle').textContent='Редактировать задачу';
+        $('taskId').value=t.id;$('taskCat').value=t.category;$('taskTitle').value=t.title;
+        $('taskProgress').value=t.progress;$('taskDate').value=t.dueDate;
+    }else{
+        $('taskModalTitle').textContent='Новая задача';
+        $('taskId').value='';
+        $('taskCat').value=filter!=='Все'?filter:allCategories()[0];
+        $('taskTitle').value='';$('taskProgress').value=0;$('taskDate').value=todayStr();
+    }
+    updatePreview();
+    $('taskOverlay').classList.add('show');document.body.classList.add('locked');
+    setTimeout(()=>$('taskTitle').focus(),60);
+}
+function closeTaskModal(){$('taskOverlay').classList.remove('show');if(!$('drawer').classList.contains('show'))document.body.classList.remove('locked');}
+function updatePreview(){
+    const p=Math.max(0,Math.min(100,parseInt($('taskProgress').value)||0));
+    const el=$('progressPreview');el.style.width=p+'%';el.className='fill '+fillClass(p);
+}
+$('taskProgress').addEventListener('input',updatePreview);
+function saveTaskForm(){
+    const title=$('taskTitle').value.trim(), cat=$('taskCat').value;
+    if(!title){toast('Введите название задачи');return;}
+    if(!cat){toast('Выберите категорию');return;}
+    const p=Math.max(0,Math.min(100,parseInt($('taskProgress').value)||0));
+    const d=$('taskDate').value, id=$('taskId').value;
+    if(id){
+        const t=tasks.find(x=>x.id==id);
+        if(t)Object.assign(t,{title,category:cat,progress:p,dueDate:d});
+    }else{
+        tasks.push({id:nextId(),category:cat,title,progress:p,dueDate:d});
+    }
+    persist();renderAll();closeTaskModal();toast('Задача сохранена');
+}
+function deleteTask(id){
+    const t=tasks.find(x=>x.id===id);if(!t)return;
+    if(!confirm('Удалить задачу «'+t.title+'»?'))return;
+    tasks=tasks.filter(x=>x.id!==id);
+    persist();renderAll();toast('Задача удалена');
+}
+
+function openCategoryModal(oldName){
+    $('catModalTitle').textContent=oldName?'Переименовать категорию':'Новая категория';
+    $('catOldName').value=oldName||'';
+    $('catName').value=oldName||'';
+    $('catOverlay').classList.add('show');document.body.classList.add('locked');
+    setTimeout(()=>$('catName').focus(),60);
+}
+function closeCategoryModal(){$('catOverlay').classList.remove('show');if(!$('drawer').classList.contains('show'))document.body.classList.remove('locked');}
+function saveCategoryForm(){
+    const name=$('catName').value.trim(), old=$('catOldName').value;
+    if(!name){toast('Введите название');return;}
+    const dup=allCategories().some(c=>c.toLowerCase()===name.toLowerCase()&&c!==old);
+    if(dup){toast('Такая категория уже есть');return;}
+    if(old){
+        categories=categories.map(c=>c===old?name:c);
+        tasks.forEach(t=>{if(t.category===old)t.category=name;});
+        if(filter===old)filter=name;
+    }else{
+        categories.push(name);
+    }
+    persist();renderAll();closeCategoryModal();toast(old?'Категория переименована':'Категория создана');
+}
+function deleteCategory(name){
+    const n=inCat(name).length;
+    if(!confirm('Удалить категорию «'+name+'»'+(n?' вместе с '+n+' задач(ами)':'')+'?'))return;
+    categories=categories.filter(c=>c!==name);
+    tasks=tasks.filter(t=>t.category!==name);
+    if(filter===name)filter='Все';
+    persist();renderAll();toast('Категория удалена');
+}
+
+/* ================= Импорт / экспорт ================= */
+function triggerImport(target){importTarget=target;const f=$('fileInput');f.value='';f.click();}
+$('fileInput').addEventListener('change',function(){
+    const file=this.files[0];if(!file||!importTarget)return;
+    const target=importTarget;importTarget=null;
+    const reader=new FileReader();
+    reader.onload=e=>{
+        try{
+            let data=JSON.parse(e.target.result);
+            if(data&&!Array.isArray(data)&&Array.isArray(data.tasks))data=data.tasks;
+            if(!Array.isArray(data)){toast('Неверный формат: ожидается массив задач');return;}
+            const forced=target.type==='category'?target.name:null;
+            const items=data.map(t=>normalizeTask(t,forced)).filter(Boolean);
+            if(!items.length){toast('В файле не найдено задач');return;}
+            if(target.type==='global'){
+                if(tasks.length&&!confirm('Заменить текущие задачи ('+tasks.length+') на импортируемые ('+items.length+')?'))return;
+                items.forEach((t,i)=>t.id=i+1);
+                tasks=items;
+                categories=[...new Set([...categories,...tasks.map(t=>t.category)])];
+            }else{
+                let id=nextId();
+                items.forEach(t=>{t.id=id++;tasks.push(t);});
+                if(!categories.includes(target.name))categories.push(target.name);
+            }
+            persist();renderAll();
+            toast(target.type==='category'?('Добавлено '+items.length+' задач в «'+target.name+'»'):('Импортировано задач: '+items.length));
+        }catch(err){toast('Ошибка чтения JSON: '+err.message);}
+    };
+    reader.readAsText(file);
+});
+function exportJSON(){
+    const blob=new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='task.json';
+    document.body.appendChild(a);a.click();a.remove();
+    URL.revokeObjectURL(a.href);
+    toast('task.json сохранён');
+}
+
+/* ================= PDF-отчёт (монохром) ================= */
+async function generatePDF(){
+    if(typeof html2pdf==='undefined'||typeof Chart==='undefined'){toast('Библиотеки не загружены — нужен интернет');return;}
+    if(!tasks.length){toast('Нет задач для отчёта');return;}
+    const btn=$('pdfBtn');btn.disabled=true;
+    const report=$('pdf-report');
+    try{
+        const cats=allCategories();
+        const done=tasks.filter(t=>t.progress>=100).length;
+        const a=avg(tasks);
+        const now=new Date();
+        $('pdfSub').textContent='Дата формирования: '+now.toLocaleDateString('ru-RU')+' · Категорий: '+cats.length;
+        $('pTotal').textContent=tasks.length;
+        $('pDone').textContent=done;
+        $('pAvg').textContent=a+'%';
+        $('pCats').textContent=cats.length;
+        $('pdfFoot').textContent='Сформировано трекером проекта «Зимние работы 26–27» · '+now.toLocaleString('ru-RU');
+
+        const bar=p=>'<span class="pbar"><span class="pfill" style="width:'+p+'%;background:'+fillColor(p)+'"></span></span><b>'+p+'%</b>';
+        $('pdfCatsBody').innerHTML=cats.map(c=>{
+            const l=inCat(c);
+            return '<tr><td>'+esc(c)+'</td><td>'+l.length+'</td><td>'+l.filter(t=>t.progress>=100).length+'</td><td>'+bar(avg(l))+'</td></tr>';
+        }).join('');
+        let rows='';
+        cats.forEach(c=>inCat(c).forEach(t=>{
+            rows+='<tr><td>'+esc(c)+'</td><td>'+esc(t.title)+'</td><td>'+(t.dueDate?fmtDate(t.dueDate):'—')+'</td><td>'+bar(t.progress)+'</td></tr>';
+        }));
+        $('pdfTasksBody').innerHTML=rows;
+
+        report.classList.add('build');
+        if(chStatus){chStatus.destroy();chStatus=null;}
+        if(chCats){chCats.destroy();chCats=null;}
+        const inWork=tasks.filter(t=>t.progress>0&&t.progress<100).length;
+        const notStarted=tasks.filter(t=>t.progress===0).length;
+        const base={responsive:false,animation:false,devicePixelRatio:2,plugins:{legend:{labels:{color:'#111',font:{size:11},boxWidth:10}}}};
+        chStatus=new Chart($('chStatus'),{
+            type:'doughnut',
+            data:{labels:['Завершено','В работе','Не начато'],datasets:[{data:[done,inWork,notStarted],backgroundColor:['#111111','#9a9a9a','#e4e4e4'],borderWidth:0}]},
+            options:{...base,cutout:'62%',plugins:{...base.plugins,legend:{position:'bottom',labels:{color:'#111',font:{size:11},boxWidth:10,padding:12}}}}
+        });
+        chCats=new Chart($('chCats'),{
+            type:'bar',
+            data:{labels:cats,datasets:[{data:cats.map(c=>avg(inCat(c))),backgroundColor:'#111111',barThickness:14}]},
+            options:{...base,indexAxis:'y',
+                scales:{x:{min:0,max:100,grid:{color:'#ececec'},ticks:{color:'#666',font:{size:10}}},
+                        y:{grid:{display:false},ticks:{color:'#111',font:{size:10}}}},
+                plugins:{legend:{display:false}}}
+        });
+        await new Promise(r=>setTimeout(r,120));
+        await html2pdf().set({
+            margin:[10,8,12,8],
+            filename:'Отчёт_Зимние_работы_26-27_'+todayStr()+'.pdf',
+            image:{type:'jpeg',quality:.95},
+            html2canvas:{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0},
+            jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+            pagebreak:{mode:['css','legacy'],avoid:['tr','.pdf-avoid']}
+        }).from(report).save();
+        toast('PDF-отчёт сохранён');
+    }catch(err){
+        toast('Не удалось сформировать PDF: '+err.message);
+    }finally{
+        if(chStatus){chStatus.destroy();chStatus=null;}
+        if(chCats){chCats.destroy();chCats=null;}
+        report.classList.remove('build');
+        btn.disabled=false;
+    }
+}
+
+/* ================= Тема ================= */
+function applyTheme(dark){
+    document.body.classList.toggle('dark',dark);
+    $('themeSwitch').checked=dark;
+    localStorage.setItem('theme',dark?'dark':'light');
+}
+$('themeSwitch').addEventListener('change',e=>applyTheme(e.target.checked));
+(function(){
+    const saved=localStorage.getItem('theme');
+    const dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(dark);
+})();
+
+/* ================= Делегирование событий ================= */
+$('pills').addEventListener('click',e=>{
+    if(e.target.closest('#pillAdd')){openCategoryModal();return;}
+    const p=e.target.closest('[data-cat]');
+    if(p){filter=p.dataset.cat;renderPills();renderSummary();renderTasks();}
+});
+$('tasks').addEventListener('click',e=>{
+    const row=e.target.closest('.task');
+    if(row)openTaskModal(parseInt(row.dataset.id));
+});
+$('catList').addEventListener('click',e=>{
+    const imp=e.target.closest('[data-imp]'), ren=e.target.closest('[data-ren]'), del=e.target.closest('[data-delcat]');
+    if(imp)triggerImport({type:'category',name:imp.dataset.imp});
+    else if(ren)openCategoryModal(ren.dataset.ren);
+    else if(del)deleteCategory(del.dataset.delcat);
+});
+$('taskList').addEventListener('click',e=>{
+    const ed=e.target.closest('[data-edit]'), del=e.target.closest('[data-del]');
+    if(ed)openTaskModal(parseInt(ed.dataset.edit));
+    else if(del)deleteTask(parseInt(del.dataset.del));
+});
+$('taskSearch').addEventListener('input',e=>{taskSearch=e.target.value;renderTaskList();});
+[['taskOverlay',closeTaskModal],['catOverlay',closeCategoryModal]].forEach(([id,fn])=>{
+    $(id).addEventListener('click',e=>{if(e.target===$(id))fn();});
+});
+document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+        if($('taskOverlay').classList.contains('show'))closeTaskModal();
+        else if($('catOverlay').classList.contains('show'))closeCategoryModal();
+        else if($('drawer').classList.contains('show'))closeDrawer();
+    }
+});
+
+/* ================= Тост ================= */
+let toastTimer=null;
+function toast(msg){
+    const t=$('toast');t.textContent=msg;t.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ================= Старт ================= */
+(async function(){await loadData();renderAll();})();
+</script>
 </body>
 </html>

@@ -21,6 +21,7 @@ body.dark{
   --inv-bg:#f2f2f2;--inv-fg:#0d0d0d;--track:#272727;--scrim:rgba(0,0,0,.6);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);color:var(--fg);color-scheme:light;
@@ -38,13 +39,13 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 body.dark::after{background:radial-gradient(640px 380px at 88% -8%,rgba(255,255,255,.05),transparent 70%)}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 ::selection{background:var(--fg);color:var(--bg)}
 svg{display:block}
 *{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:0}
 ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
 
 /* ---------- header ---------- */
@@ -52,14 +53,15 @@ svg{display:block}
   padding:13px 20px;border-bottom:1px solid var(--line);
   background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.mark{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.mark{width:34px;height:34px;border:1px solid var(--line);border-radius:0;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .mark svg{width:19px;height:19px}
 .brand h1{font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand .sub{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-top:2px}
-.gear{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .3s}
+.gear{width:42px;height:42px;border:1px solid var(--line);border-radius:0;display:flex;align-items:center;justify-content:center;transition:background .15s}
 .gear:hover{background:var(--soft)}
 .gear:hover svg{transform:rotate(45deg)}
 .gear svg{width:20px;height:20px;transition:transform .35s ease}
+.gear:active,.btn:active,.ibtn:active,.pill:active{transform:translateY(1px)}
 
 .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 20px 70px}
 
@@ -68,18 +70,18 @@ svg{display:block}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);
   mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);}
 .pill{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);
-  border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s,transform .15s;}
-.pill:hover{background:var(--soft);transform:translateY(-1px)}
-.pill .n{font-size:11px;color:var(--muted)}
+  border-radius:0;font-size:15px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s;}
+.pill:hover{background:var(--soft)}
+.pill .n{font-size:11px;font-weight:600;color:var(--muted)}
 .pill.active{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
 .pill.active .n{color:var(--inv-fg);opacity:.6}
 .pill.add{padding:8px 11px}
 .pill.add svg{width:15px;height:15px}
 
 /* ---------- summary ---------- */
-.summary{border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin-bottom:14px;background:var(--bg)}
+.summary{border:1px solid var(--line);border-radius:0;padding:16px 18px;margin-bottom:14px;background:var(--bg)}
 .summary .row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:13px}
-.summary .name{font-size:14px;font-weight:700}
+.summary .name{font-size:17px;font-weight:800;letter-spacing:.01em}
 .summary .meta{font-size:12px;color:var(--muted);margin-top:4px}
 .summary .avg{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 
@@ -92,15 +94,15 @@ svg{display:block}
 /* ---------- toolbar ---------- */
 .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 .toolbar.hide{display:none}
-.search{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:14px}
+.search{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:0;background:var(--bg);font-size:14px}
 .search::placeholder{color:var(--muted)}
-.sortsel{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:13px;font-weight:500}
+.sortsel{padding:9px 10px;border:1px solid var(--line);border-radius:0;background:var(--bg);font-size:13px;font-weight:500}
 .found{font-size:12px;color:var(--muted);white-space:nowrap}
 
 /* ---------- tasks ---------- */
 .group-head{margin:24px 0 2px;animation:rise .3s both;animation-delay:calc(var(--i,0)*24ms)}
 .group-head .line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
-.group-head .cat{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.group-head .cat{font-size:17px;font-weight:800;letter-spacing:.01em}
 .group-head .stat{font-size:12px;color:var(--muted);white-space:nowrap}
 .task{padding:15px 2px;border-bottom:1px solid var(--line);cursor:pointer;animation:rise .32s both;animation-delay:calc(var(--i,0)*24ms)}
 .task:hover{background:var(--soft)}
@@ -118,7 +120,7 @@ svg{display:block}
 .empty-cat{padding:14px 2px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;border-radius:9px;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;border-radius:0;
   font-size:14px;font-weight:600;border:1px solid var(--line);transition:background .15s,opacity .15s;}
 .btn svg{width:17px;height:17px;flex:0 0 auto}
 .btn:hover{background:var(--soft)}
@@ -126,7 +128,7 @@ svg{display:block}
 .btn.solid:hover{opacity:.86;background:var(--inv-bg)}
 .btn.block{width:100%}
 .btn:disabled{opacity:.45;cursor:default}
-.ibtn{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.ibtn{width:34px;height:34px;border:1px solid var(--line);border-radius:0;flex:0 0 auto;display:flex;align-items:center;justify-content:center;transition:background .15s}
 .ibtn:hover{background:var(--soft)}
 .ibtn svg{width:15px;height:15px}
 
@@ -149,20 +151,21 @@ svg{display:block}
 .theme-row span{font-size:14px;font-weight:600}
 .switch{position:relative;width:44px;height:24px;flex:0 0 auto}
 .switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.switch .sl{position:absolute;inset:0;border:1px solid var(--line);border-radius:999px;transition:.2s;pointer-events:none}
-.switch .sl::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--fg);transition:.2s}
+.switch .sl{position:absolute;inset:0;border:1px solid var(--line);border-radius:0;transition:.2s;pointer-events:none}
+.switch .sl::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:0;background:var(--fg);transition:.2s}
 .switch input:checked+.sl{background:var(--inv-bg);border-color:var(--inv-bg)}
 .switch input:checked+.sl::after{transform:translateX(20px);background:var(--inv-fg)}
 .mrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .mrow .info{flex:1;min-width:0}
 .mrow .t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow.cat .t{font-size:15px;font-weight:800}
 .mrow .m{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrow .acts{display:flex;gap:6px}
 
 /* ---------- modals ---------- */
 .overlay{position:fixed;inset:0;z-index:60;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:16px}
 .overlay.show{display:flex}
-.modal{background:var(--bg);border:1px solid var(--line);border-radius:14px;width:min(460px,100%);max-height:90vh;overflow-y:auto;animation:pop .22s cubic-bezier(.22,.8,.3,1)}
+.modal{background:var(--bg);border:1px solid var(--line);border-radius:0;width:min(460px,100%);max-height:90vh;overflow-y:auto;animation:pop .22s cubic-bezier(.22,.8,.3,1)}
 .modal.wide{width:min(660px,100%)}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 .modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
@@ -171,23 +174,23 @@ svg{display:block}
 .modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}
 .fg{margin-bottom:15px}
 .fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;color:var(--muted)}
-.fc{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:16px}
+.fc{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:0;background:var(--bg);font-size:16px}
 .fc:focus{border-color:var(--fg);outline:none}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pct-line{display:flex;align-items:center;gap:12px}
 .pct-line input[type=number]{width:86px}
 .pct-val{font-size:13px;font-weight:700;min-width:44px;text-align:right}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:99px;background:var(--track);outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--fg);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--fg);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:0;background:var(--track);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:0;background:var(--fg);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:0;background:var(--fg);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
 
 /* ---------- import wizard ---------- */
-.src{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:16px}
+.src{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:0;padding:11px 13px;margin-bottom:16px}
 .src svg{width:18px;height:18px;flex:0 0 auto}
 .src .fn{font-size:13.5px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .src .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
 .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.prev-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
+.prev-wrap{border:1px solid var(--line);border-radius:0;overflow:hidden;margin-top:4px}
 .prev-scroll{overflow-x:auto}
 .prev{width:100%;border-collapse:collapse;font-size:12.5px;min-width:430px}
 .prev th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--soft)}
@@ -197,27 +200,33 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .prev .pfill{display:block;height:100%;border-radius:99px}
 .imp-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
 
-/* ---------- drop / toast ---------- */
+/* ---------- drop / toast / pdf veil ---------- */
 .drop{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:var(--scrim);pointer-events:none}
 .drop.show{display:flex}
-.drop .card{background:var(--bg);border:2px dashed var(--fg);border-radius:16px;padding:34px 44px;text-align:center}
+.drop .card{background:var(--bg);border:2px dashed var(--fg);border-radius:0;padding:34px 44px;text-align:center}
 .drop .card svg{width:34px;height:34px;margin:0 auto 12px}
 .drop .card b{font-size:16px}
 .drop .card p{font-size:12.5px;color:var(--muted);margin-top:6px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
-  background:var(--inv-bg);color:var(--inv-fg);font-size:13px;font-weight:600;padding:11px 16px;border-radius:10px;z-index:100;
+  background:var(--inv-bg);color:var(--inv-fg);font-size:13px;font-weight:600;padding:11px 16px;border-radius:0;z-index:100;
   opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 28px);display:flex;align-items:center;gap:14px;text-align:left;}
 .toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 .toast button{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#pdfVeil{position:fixed;inset:0;z-index:9990;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.veil-box{text-align:center;padding:20px}
+.veil-box b{display:block;font-size:15px;font-weight:800}
+.veil-box span{display:block;font-size:12px;color:var(--muted);margin-top:7px}
+.sq-spin{width:34px;height:34px;border:2px solid var(--line);border-top-color:var(--fg);border-radius:0;margin:0 auto 18px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- PDF ---------- */
 #pdf-report{display:none;background:#fff;color:#111;width:794px;padding:44px 46px;font-family:'Inter','Segoe UI',Arial,sans-serif}
-#pdf-report.build{display:block;position:absolute;left:-10000px;top:0}
+#pdf-report.build{display:block;position:absolute;left:0;top:0;z-index:9980}
 .pdf-title{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .pdf-sub{font-size:12px;color:#8a8a8a;margin-top:6px}
 .pdf-rule{border:none;border-top:2px solid #111;margin:16px 0 24px}
 .pdf-stats{display:flex;gap:12px;margin-bottom:26px}
-.pdf-stat{flex:1;border:1px solid #e3e3e3;border-radius:9px;padding:14px 10px;text-align:center}
+.pdf-stat{flex:1;border:1px solid #e3e3e3;padding:14px 10px;text-align:center}
 .pdf-stat .v{font-size:25px;font-weight:800}
 .pdf-stat .l{font-size:9px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.13em;margin-top:6px}
 .pdf-h{font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#666;margin:26px 0 10px}
@@ -227,6 +236,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .pdf-table{width:100%;border-collapse:collapse;font-size:11.5px}
 .pdf-table th{font-size:9px;text-transform:uppercase;letter-spacing:.11em;color:#8a8a8a;text-align:left;padding:8px;border-bottom:2px solid #111}
 .pdf-table td{padding:8px;border-bottom:1px solid #e8e8e8;vertical-align:middle}
+.pdf-table td.cat{font-weight:700;font-size:12.5px}
 .pdf-table tr{page-break-inside:avoid}
 .pdf-avoid{page-break-inside:avoid;break-inside:avoid}
 .pbar{display:inline-block;width:64px;height:6px;background:#ececec;border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:8px}
@@ -240,8 +250,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .frow,.map-grid,.grid2{grid-template-columns:1fr}
   .summary .avg{font-size:25px}
   .task-title{font-size:14.5px}
+  .group-head .cat{font-size:16px}
   .overlay{padding:0;align-items:flex-end}
-  .modal,.modal.wide{width:100%;max-height:92vh;border-radius:16px 16px 0 0;border-bottom:none}
+  .modal,.modal.wide{width:100%;max-height:92vh;border-radius:0;border-bottom:none}
   .toolbar{flex-wrap:wrap}
   .found{width:100%;order:3}
 }
@@ -390,6 +401,14 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   </div>
 </div>
 
+<div id="pdfVeil" hidden>
+  <div class="veil-box">
+    <div class="sq-spin"></div>
+    <b>Формирование PDF-отчёта</b>
+    <span>Собираем сводку, графики и таблицы…</span>
+  </div>
+</div>
+
 <input type="file" id="fileInput" accept=".json,.xlsx,.xls,.csv,application/json" hidden>
 <div class="toast" id="toast"></div>
 
@@ -450,10 +469,11 @@ const DEMO_TASKS=[
  {id:5,category:'Склад и запасы',title:'Закупка реагентов и соли на сезон',progress:60,dueDate:'2026-12-10'}
 ];
 let tasks=[],categories=[],filter='Все',sortMode='default',query='',drawerQuery='',serverMode=false;
-let imp=null,undoState=null,chStatus=null,chCats=null,persistTimer=null,toastTimer=null;
+let imp=null,undoState=null,chStatus=null,chCats=null,persistTimer=null,toastTimer=null,pdfBusy=false;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const fillClass=p=>p>=100?'high':(p<40?'low':'mid');
 const fillColor=p=>p>=100?'#16a34a':(p<40?'#dc2626':'#f59e0b');
@@ -604,7 +624,7 @@ function renderTasks(){
     return;
   }
   const vis=visibleTasks();let h='',i=0;
-  if(query&& !vis.length){h='<div class="empty">Ничего не найдено по запросу «'+esc(query)+'»</div>';}
+  if(query&&!vis.length){h='<div class="empty">Ничего не найдено по запросу «'+esc(query)+'»</div>';}
   else if(filter==='Все'){
     cats.forEach(c=>{
       const list=vis.filter(t=>t.category===c);
@@ -615,7 +635,7 @@ function renderTasks(){
       h+=list.length?list.map(t=>taskRow(t,i++)).join(''):'<div class="empty-cat">Пока нет задач</div>';
     });
   }else{
-    h=vis.length?vis.map(t=>taskRow(t,i++)).join(''):'<div class="empty">В этой категории пока нет задач.<br>Добавьте через ⚙ или импортируйте файл прямо в неё.</div>';
+    h=vis.length?vis.map(t=>taskRow(t,i++)).join(''):'<div class="empty">В этой категории пока нет задач.<br>Добавьте через шестерёнку или импортируйте файл прямо в неё.</div>';
   }
   box.innerHTML=h;animateBars(box);
 }
@@ -626,7 +646,7 @@ function renderCatList(){
   const cats=allCategories();
   $('catsSect').textContent='Категории · '+cats.length;
   $('catList').innerHTML=cats.length?cats.map(c=>
-    '<div class="mrow"><div class="info"><div class="t">'+esc(c)+'</div><div class="m">'+inCat(c).length+' задач</div></div><div class="acts">'+
+    '<div class="mrow cat"><div class="info"><div class="t">'+esc(c)+'</div><div class="m">'+inCat(c).length+' задач</div></div><div class="acts">'+
     '<button class="ibtn" data-imp="'+esc(c)+'" title="Импорт файла в эту категорию">'+icon('up')+'</button>'+
     '<button class="ibtn" data-ren="'+esc(c)+'" title="Переименовать">'+icon('edit')+'</button>'+
     '<button class="ibtn" data-delcat="'+esc(c)+'" title="Удалить категорию">'+icon('trash')+'</button></div></div>').join(''):'<div class="hint">Категорий пока нет</div>';
@@ -642,7 +662,7 @@ function renderTaskList(){
 }
 
 /* ================= слои ================= */
-function syncLock(){document.body.classList.toggle('locked',$('drawer').classList.contains('show')||!!document.querySelector('.overlay.show'));}
+function syncLock(){document.body.classList.toggle('locked',pdfBusy||$('drawer').classList.contains('show')||!!document.querySelector('.overlay.show'));}
 function openDrawer(){$('drawer').classList.add('show');$('scrim').classList.add('show');syncLock();}
 function closeDrawer(){$('drawer').classList.remove('show');$('scrim').classList.remove('show');syncLock();}
 $('gearBtn').onclick=openDrawer;$('drawerClose').onclick=closeDrawer;$('scrim').onclick=closeDrawer;
@@ -901,7 +921,7 @@ function renderImport(){
   h+='<div class="sect" style="margin:6px 0 10px">Предпросмотр · '+items.length+' задач</div>';
   if(items.length){
     h+='<div class="prev-wrap"><div class="prev-scroll"><table class="prev"><thead><tr><th>Категория</th><th>Задача</th><th>Прогресс</th><th>Срок</th></tr></thead><tbody>'+
-      items.slice(0,6).map(x=>'<tr><td>'+esc(x.category)+'</td><td>'+esc(x.title)+'</td>'+
+      items.slice(0,6).map(x=>'<tr><td><b>'+esc(x.category)+'</b></td><td>'+esc(x.title)+'</td>'+
         '<td><span class="pbar"><span class="pfill" style="width:'+x.progress+'%;background:'+fillColor(x.progress)+'"></span></span><b>'+x.progress+'%</b></td>'+
         '<td>'+(x.dueDate?fmtDate(x.dueDate):'—')+'</td></tr>').join('')+
       '</tbody></table></div></div>';
@@ -956,11 +976,49 @@ window.addEventListener('drop',e=>{
 });
 
 /* ================= PDF ================= */
+function pdfFileName(){return 'Отчёт_Зимние_работы_26-27_'+todayStr()+'.pdf';}
+function pdfCaptureOpts(){
+  return {
+    scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,
+    scrollX:0,scrollY:0,windowWidth:Math.max(820,document.documentElement.clientWidth),
+    onclone:doc=>{
+      const el=doc.getElementById('pdf-report');
+      if(el)el.style.cssText+=';position:static !important;left:auto !important;top:auto !important;transform:none !important;display:block !important;visibility:visible !important;opacity:1 !important;width:794px;margin:0;';
+    }
+  };
+}
+function addPdfPageNumbers(pdf){
+  const total=pdf.internal.getNumberOfPages();
+  const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+  for(let i=1;i<=total;i++){
+    pdf.setPage(i);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(150);
+    pdf.text(i+' / '+total,pw/2,ph-5,{align:'center'});
+  }
+}
+async function fallbackPDF(report){
+  const canvas=await html2canvas(report,pdfCaptureOpts());
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+  const margin=8,iw=pw-margin*2,ih=canvas.height*iw/canvas.width,pageH=ph-margin*2;
+  const img=canvas.toDataURL('image/jpeg',0.95);
+  let left=ih;
+  pdf.addImage(img,'JPEG',margin,margin,iw,ih);left-=pageH;
+  while(left>0){pdf.addPage();pdf.addImage(img,'JPEG',margin,margin-(ih-left),iw,ih);left-=pageH;}
+  addPdfPageNumbers(pdf);
+  pdf.save(pdfFileName());
+}
 async function generatePDF(){
+  if(pdfBusy)return;
   if(typeof html2pdf==='undefined'||typeof Chart==='undefined'){toast('Библиотеки не загружены — нужен интернет');return;}
   if(!tasks.length){toast('Нет задач для отчёта');return;}
+  pdfBusy=true;
   const btn=$('pdfBtn');btn.disabled=true;
-  const report=$('pdf-report');
+  const report=$('pdf-report'),veil=$('pdfVeil');
+  const prevScroll=window.scrollY;
+  document.body.classList.add('locked');
+  veil.hidden=false;
+  window.scrollTo(0,0);
   try{
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     const cats=allCategories(),done=tasks.filter(t=>t.progress>=100).length,a=avg(tasks),now=new Date();
@@ -969,14 +1027,15 @@ async function generatePDF(){
     $('pdfFoot').textContent='Сформировано трекером проекта «Зимние работы 26–27» · '+now.toLocaleString('ru-RU');
     const bar=p=>'<span class="pbar"><span class="pfill" style="width:'+p+'%;background:'+fillColor(p)+'"></span></span><b>'+p+'%</b>';
     $('pdfCatsBody').innerHTML=cats.map(c=>{const l=inCat(c);
-      return'<tr><td>'+esc(c)+'</td><td>'+l.length+'</td><td>'+l.filter(t=>t.progress>=100).length+'</td><td>'+bar(avg(l))+'</td></tr>';}).join('');
+      return'<tr><td class="cat">'+esc(c)+'</td><td>'+l.length+'</td><td>'+l.filter(t=>t.progress>=100).length+'</td><td>'+bar(avg(l))+'</td></tr>';}).join('');
     let rows='';
     cats.forEach(c=>inCat(c).forEach(t=>{
       const od=t.dueDate&&t.dueDate<todayStr()&&t.progress<100;
-      rows+='<tr><td>'+esc(c)+'</td><td>'+esc(t.title)+'</td><td>'+(t.dueDate?fmtDate(t.dueDate)+(od?' <b>!</b>':''):'—')+'</td><td>'+bar(t.progress)+'</td></tr>';
+      rows+='<tr><td class="cat">'+esc(c)+'</td><td>'+esc(t.title)+'</td><td>'+(t.dueDate?fmtDate(t.dueDate)+(od?' <b>!</b>':''):'—')+'</td><td>'+bar(t.progress)+'</td></tr>';
     }));
     $('pdfTasksBody').innerHTML=rows;
     report.classList.add('build');
+    void report.offsetHeight;
     if(chStatus){chStatus.destroy();chStatus=null;}
     if(chCats){chCats.destroy();chCats=null;}
     const inWork=tasks.filter(t=>t.progress>0&&t.progress<100).length,notStarted=tasks.filter(t=>t.progress===0).length;
@@ -1000,21 +1059,31 @@ async function generatePDF(){
                 y:{grid:{display:false},ticks:{color:'#111',font:{size:9.5,family:'Inter'}}}},
         plugins:{legend:{display:false}}},
       plugins:[barLabels]});
-    await new Promise(r=>setTimeout(r,140));
-    await html2pdf().set({
+    await wait(180);
+    const worker=html2pdf().set({
       margin:[10,8,12,8],
-      filename:'Отчёт_Зимние_работы_26-27_'+todayStr()+'.pdf',
+      filename:pdfFileName(),
       image:{type:'jpeg',quality:.95},
-      html2canvas:{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0},
+      html2canvas:pdfCaptureOpts(),
       jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
       pagebreak:{mode:['css','legacy'],avoid:['tr','.pdf-avoid']}
-    }).from(report).save();
+    }).from(report).toPdf();
+    const pdf=await worker.get('pdf');
+    addPdfPageNumbers(pdf);
+    await worker.save();
     toast('PDF-отчёт сохранён');
-  }catch(err){toast('Не удалось сформировать PDF: '+err.message);}
-  finally{
+  }catch(err){
+    try{await fallbackPDF(report);toast('PDF-отчёт сохранён');}
+    catch(e2){toast('Не удалось сформировать PDF: '+e2.message);}
+  }finally{
     if(chStatus){chStatus.destroy();chStatus=null;}
     if(chCats){chCats.destroy();chCats=null;}
-    report.classList.remove('build');btn.disabled=false;
+    report.classList.remove('build');
+    veil.hidden=true;
+    btn.disabled=false;
+    pdfBusy=false;
+    window.scrollTo(0,prevScroll);
+    syncLock();
   }
 }
 

@@ -4,8 +4,8 @@ import os
 
 app = Flask(__name__)
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
-TASKS_FILE = 'task.json'        # только задачи
-CATS_FILE = 'categories.json'   # категории отдельно
+TASKS_FILE = 'task.json'
+CATS_FILE = 'categories.json'
 
 def read_json(path, default):
     try:

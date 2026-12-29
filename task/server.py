@@ -31,6 +31,7 @@ def update_tasks():
 
 if __name__ == '__main__':
     if not os.path.exists(TASK_FILE):
-        save_tasks([]) # Создаем пустой файл при первом запуске
-    print("Сервер запущен! Откройте в браузере: http://localhost:5000")
+        save_tasks([])
+    print("✅ Сервер запущен! Откройте в браузере: http://localhost:5000")
+    print("💡 Данные теперь сохраняются в файл task.json")
     app.run(port=5000, debug=True)

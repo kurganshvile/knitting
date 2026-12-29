@@ -14,8 +14,10 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 TASKS_FILE = os.path.join(BASE, 'task.json')        # только задачи
 CATS_FILE = os.path.join(BASE, 'categories.json')   # категории
 JOURNAL_FILE = os.path.join(BASE, 'journal.json')   # записи журнала
-PICTURES = os.path.join(BASE, 'pictures')           # фотографии
+PROJECT_FILE = os.path.join(BASE, 'project.json')   # название проекта
+PICTURES = os.path.join(BASE, 'pictures')           # фотографии задач и журнала
 
+DEFAULT_PROJECT = {"name": "Зимние работы 26–27"}
 ALLOWED_EXT = {'.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp'}
 
 
@@ -49,6 +51,10 @@ def safe_rel(path):
     return full
 
 
+def token(value):
+    return re.sub(r'[^0-9A-Za-z_-]', '', str(value or ''))[:24]
+
+
 @app.after_request
 def no_cache(resp):
     resp.headers['Cache-Control'] = 'no-store'
@@ -63,6 +69,27 @@ def index():
 @app.route('/pictures/<path:filename>')
 def pictures(filename):
     return send_from_directory(PICTURES, filename, conditional=True)
+
+
+# ---------- проект ----------
+@app.route('/api/project', methods=['GET'])
+def get_project():
+    data = read_json(PROJECT_FILE, DEFAULT_PROJECT)
+    if not isinstance(data, dict) or not str(data.get('name', '')).strip():
+        data = dict(DEFAULT_PROJECT)
+    return jsonify({"name": str(data['name'])})
+
+
+@app.route('/api/project', methods=['POST'])
+def set_project():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "expected object"}), 400
+    name = str(data.get('name', '')).strip()[:80]
+    if not name:
+        return jsonify({"error": "empty name"}), 400
+    write_json(PROJECT_FILE, {"name": name})
+    return jsonify({"status": "ok", "name": name})
 
 
 # ---------- данные ----------
@@ -111,12 +138,15 @@ def set_journal():
 # ---------- фотографии ----------
 @app.route('/api/photos', methods=['POST'])
 def upload_photos():
-    """pictures/ГГГГ-ММ-ДД/ЧЧ-ММ-СС-ммм__имя.jpg — сортировка по дате и времени добавления."""
+    """pictures/ГГГГ-ММ-ДД/ЧЧ-ММ-СС-ммм__t<id>|e<id>_имя.jpg"""
     files = request.files.getlist('files')
     if not files:
         return jsonify({"error": "no files"}), 400
 
-    entry = re.sub(r'[^0-9A-Za-z_-]', '', str(request.form.get('entry', '')))[:24]
+    task_id = token(request.form.get('task'))
+    entry_id = token(request.form.get('entry'))
+    owner = ('t' + task_id + '_') if task_id else (('e' + entry_id + '_') if entry_id else '')
+
     os.makedirs(PICTURES, exist_ok=True)
     saved = []
 
@@ -134,7 +164,7 @@ def upload_photos():
         folder = os.path.join(PICTURES, day)
         os.makedirs(folder, exist_ok=True)
 
-        prefix = clock + '__' + (('e' + entry + '_') if entry else '')
+        prefix = clock + '__' + owner
         name = prefix + stem + ext
         full = os.path.join(folder, name)
         while os.path.exists(full):
@@ -191,11 +221,13 @@ def photos_index():
             for name in sorted(os.listdir(folder)):
                 full = os.path.join(folder, name)
                 if os.path.isfile(full):
+                    owner = 'task' if '__t' in name else ('journal' if '__e' in name else '')
                     items.append({
                         "name": name,
                         "path": day + '/' + name,
                         "url": '/pictures/' + day + '/' + name,
                         "size": os.path.getsize(full),
+                        "owner": owner,
                     })
             tree.append({"date": day, "count": len(items), "files": items})
     return jsonify(tree)
@@ -206,7 +238,10 @@ if __name__ == '__main__':
     for path in (TASKS_FILE, CATS_FILE, JOURNAL_FILE):
         if not os.path.exists(path):
             write_json(path, [])
+    if not os.path.exists(PROJECT_FILE):
+        write_json(PROJECT_FILE, DEFAULT_PROJECT)
     print("Сервер запущен: http://localhost:5000")
     print("Задачи -> task.json | Категории -> categories.json | Журнал -> journal.json")
-    print("Фото -> pictures/ГГГГ-ММ-ДД/ЧЧ-ММ-СС-ммм__имя.jpg")
+    print("Проект -> project.json")
+    print("Фото -> pictures/ГГГГ-ММ-ДД/ЧЧ-ММ-СС-ммм__t<id>|e<id>_имя.jpg")
     app.run(port=5000, debug=True, threaded=True)

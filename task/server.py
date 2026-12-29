@@ -4,8 +4,9 @@ import os
 
 app = Flask(__name__)
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
-TASKS_FILE = 'task.json'
-CATS_FILE = 'categories.json'
+TASKS_FILE = 'task.json'          # только задачи
+CATS_FILE = 'categories.json'     # категории
+JOURNAL_FILE = 'journal.json'     # журнал: дата, тема, текст
 
 def read_json(path, default):
     try:
@@ -55,11 +56,22 @@ def set_categories():
     write_json(CATS_FILE, data)
     return jsonify({"status": "ok"})
 
+@app.route('/api/journal', methods=['GET'])
+def get_journal():
+    return jsonify(read_json(JOURNAL_FILE, []))
+
+@app.route('/api/journal', methods=['POST'])
+def set_journal():
+    data = request.get_json(silent=True)
+    if not isinstance(data, list):
+        return jsonify({"error": "expected list"}), 400
+    write_json(JOURNAL_FILE, data)
+    return jsonify({"status": "ok"})
+
 if __name__ == '__main__':
-    if not os.path.exists(TASKS_FILE):
-        write_json(TASKS_FILE, [])
-    if not os.path.exists(CATS_FILE):
-        write_json(CATS_FILE, [])
+    for path in (TASKS_FILE, CATS_FILE, JOURNAL_FILE):
+        if not os.path.exists(path):
+            write_json(path, [])
     print("Сервер запущен: http://localhost:5000")
-    print("Задачи -> task.json | Категории -> categories.json")
+    print("Задачи -> task.json | Категории -> categories.json | Журнал -> journal.json")
     app.run(port=5000, debug=True)
